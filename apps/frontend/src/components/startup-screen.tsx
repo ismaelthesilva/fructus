@@ -48,7 +48,7 @@ export function StartupScreen({ profile, message, error, children }: StartupScre
       ) : (
         <img
           src="/logo-gold.png"
-          alt="Wealthfolio"
+          alt="Frustus"
           className={`size-20 object-contain ${error ? "" : "splash-logo-pulse"}`}
         />
       )}

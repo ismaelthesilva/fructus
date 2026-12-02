@@ -39,7 +39,7 @@
       }
     }
   },
-  "productName": "Wealthfolio",
+  "productName": "Frustus",
   "mainBinaryName": "Wealthfolio",
   "version": "3.13.1",
   "identifier": "com.teymz.wealthfolio",
@@ -74,7 +74,7 @@
         "resizable": true,
         "titleBarStyle": "Overlay",
         "hiddenTitle": true,
-        "title": "Wealthfolio",
+        "title": "Frustus",
         "width": 1440,
         "height": 960
       }
