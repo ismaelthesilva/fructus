@@ -387,7 +387,7 @@
     "startupFailed": "無法開啟 Fructus",
     "reloadHelp": "請重新載入，再次嘗試開啟您的個人檔案。",
     "registryRecoveryTitle": "無法開啟 Fructus",
-    "registryRecoveryHelp": "無法讀取已儲存的個人檔案資訊。您的資料未被變更。請重試，或聯絡 support@wealthfolio.app 尋求協助。",
+    "registryRecoveryHelp": "無法讀取已儲存的個人檔案資訊。您的資料未被變更。請重試，或聯絡 me@ismaelsilva.com 尋求協助。",
     "openDataFolder": "開啟資料夾",
     "recoveryDetails": "技術詳細資料",
     "recoveryActionFailed": "無法完成此步驟，請重試。",

@@ -122,9 +122,10 @@ export default function AboutSettingsPage() {
                 href="https://github.com/wealthfolio/wealthfolio"
                 className="hover:text-foreground underline underline-offset-4"
               >
-                Fructus
+                Wealthfolio
               </ExternalLink>
-              , © Teymz Inc. Fructus is not affiliated with or endorsed by the Fructus project.
+              , © Teymz Inc. Fructus is not affiliated with or endorsed by the Wealthfolio project.
+              Wealthfolio is a trademark of Teymz Inc.
             </p>
           </div>
 

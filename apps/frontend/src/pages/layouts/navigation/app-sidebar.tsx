@@ -64,15 +64,10 @@ export function AppSidebar({ navigation }: AppSidebarProps) {
                     aria-label={t("common:app_name")}
                     className="group/logo block shrink-0 [perspective:400px]"
                   >
-                    {/* Collapsing flips the logo; hovering turns it a quarter clockwise, as on
-                        the website (mirrored while collapsed, hence -90deg). */}
+                    {/* The Fructus "F" is not symmetric, so it is never mirrored or turned;
+                        hovering only scales it up slightly. */}
                     <img
-                      className={cn(
-                        "h-10 w-10 rounded-full bg-transparent shadow-lg transition-transform duration-1000 ease-in-out motion-reduce:transition-none",
-                        collapsed
-                          ? "motion-safe:[transform:rotateY(180deg)] motion-safe:group-hover/logo:[transform:rotateY(180deg)_rotate(-90deg)]"
-                          : "motion-safe:[transform:rotateY(0deg)] motion-safe:group-hover/logo:[transform:rotateY(0deg)_rotate(90deg)]",
-                      )}
+                      className="h-10 w-10 rounded-xl bg-transparent shadow-lg transition-transform duration-300 ease-in-out group-hover/logo:scale-110 motion-reduce:transition-none motion-reduce:group-hover/logo:scale-100"
                       aria-hidden="true"
                       src={appUrl("/logo.png")}
                     />

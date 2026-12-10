@@ -387,7 +387,7 @@
     "startupFailed": "Couldn’t open Fructus",
     "reloadHelp": "Reload to try opening your profile again.",
     "registryRecoveryTitle": "We couldn’t open Fructus",
-    "registryRecoveryHelp": "We couldn’t read your saved profile information. Your data hasn’t been changed. Try again, or contact support@wealthfolio.app for help.",
+    "registryRecoveryHelp": "We couldn’t read your saved profile information. Your data hasn’t been changed. Try again, or contact me@ismaelsilva.com for help.",
     "openDataFolder": "Open data folder",
     "recoveryDetails": "Technical details",
     "recoveryActionFailed": "We couldn’t complete that step. Please try again.",

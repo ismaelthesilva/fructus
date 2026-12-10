@@ -862,7 +862,7 @@ export function ProfileShell({ children }: { children: ReactNode }) {
             <img
               src={appUrl("/logo.png")}
               alt=""
-              className="size-12 object-contain transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:[transform:rotateY(0deg)] motion-safe:group-hover/logo:[transform:rotateY(180deg)] motion-reduce:transition-none"
+              className="size-12 object-contain transition-transform duration-300 ease-in-out group-hover/logo:scale-110 motion-reduce:transition-none motion-reduce:group-hover/logo:scale-100"
             />
           </div>
         </div>

@@ -228,14 +228,14 @@ export function SubscriptionPlans({
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm">support@wealthfolio.app</span>
+                    <span className="text-sm">me@ismaelsilva.com</span>
                     <Button
                       size="icon"
                       variant="ghost"
                       className="size-11 sm:size-7"
                       aria-label={t("connect:subscription.copySupportEmail")}
                       onClick={() => {
-                        copyText("support@wealthfolio.app");
+                        copyText("me@ismaelsilva.com");
                         toast.success(t("connect:subscription.emailCopied"));
                       }}
                     >
@@ -294,14 +294,14 @@ export function SubscriptionPlans({
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-sm">support@wealthfolio.app</span>
+                    <span className="text-sm">me@ismaelsilva.com</span>
                     <Button
                       size="icon"
                       variant="ghost"
                       className="size-11 sm:size-7"
                       aria-label={t("connect:subscription.copySupportEmail")}
                       onClick={() => {
-                        copyText("support@wealthfolio.app");
+                        copyText("me@ismaelsilva.com");
                         toast.success(t("connect:subscription.emailCopied"));
                       }}
                     >
