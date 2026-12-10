@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="assets/brand/icon.png" alt="Fructus" width="96" height="96">
-
-  <h1>Fructus</h1>
+  <a href="https://ismaelsilva.com/fructus">
+    <img src="apps/frontend/public/fructus-social.webp" alt="Fructus: beautiful, simple and private finance and investment tracking" width="100%">
+  </a>
 
   <h3>Your money, in one private place.</h3>
 
