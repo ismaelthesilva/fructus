@@ -1,4 +1,4 @@
-# Wealthfolio Roadmap
+# Fructus Roadmap
 
 ## Vision
 
@@ -107,10 +107,9 @@ easy-to-use tool to track their investments, net worth, spending and goals.
 
 ---
 
-We're building Wealthfolio to be a great alternative to online investment
-trackers. Our plan might change based on what users tell us they want, but we'll
-always focus on keeping your data private and helping you manage your money
-better.
+We're building Fructus to be a great alternative to online investment trackers.
+Our plan might change based on what users tell us they want, but we'll always
+focus on keeping your data private and helping you manage your money better.
 
-Ideas and feedback welcome - open an issue or join our
-[Discord](https://discord.gg/WDMCY6aPWK).
+Ideas and feedback welcome - open an issue on
+[GitHub](https://github.com/ismaelthesilva/fructus/issues).

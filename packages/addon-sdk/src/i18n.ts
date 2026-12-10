@@ -58,7 +58,7 @@ export function registerTranslations(resources: AddonTranslationResources): void
   const runtime = globalThis.__wealthfolioAddonI18n;
   if (!runtime) {
     console.warn(
-      '[wealthfolio-sdk] registerTranslations is only available inside the Wealthfolio addon sandbox; ignoring call.',
+      '[wealthfolio-sdk] registerTranslations is only available inside the Fructus addon sandbox; ignoring call.',
     );
     return;
   }
@@ -73,7 +73,7 @@ export function useAddonTranslation(): AddonTranslationApi {
   const runtime = globalThis.__wealthfolioAddonI18n;
   if (!runtime) {
     throw new Error(
-      'useAddonTranslation is only available inside the Wealthfolio addon sandbox',
+      'useAddonTranslation is only available inside the Fructus addon sandbox',
     );
   }
   return runtime.useAddonTranslation();

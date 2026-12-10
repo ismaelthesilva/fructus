@@ -1,21 +1,20 @@
-# Contributing to Wealthfolio
+# Contributing to Fructus
 
-Thank you for your interest in contributing to Wealthfolio! We welcome
-contributions from the community.
+Thank you for your interest in contributing to Fructus! We welcome contributions
+from the community.
 
-## Contributor License Agreement (CLA)
-
-We require a CLA for all contributions.
+## Contribution licence
 
 By submitting a pull request, you confirm you have read and agree to
-[CLA.md](CLA.md). PRs without CLA agreement will not be merged.
+[CLA.md](CLA.md): contributions are licensed under the AGPL-3.0 and ownership
+stays with you.
 
 ## How to Contribute
 
 ### Reporting Bugs
 
 1. Check if the bug has already been reported in
-   [Issues](https://github.com/wealthfolio/wealthfolio/issues)
+   [Issues](https://github.com/ismaelthesilva/fructus/issues)
 2. If not, create a new issue with:
    - Clear, descriptive title
    - Steps to reproduce
@@ -83,15 +82,12 @@ something together!
 
 ## Questions?
 
-- Join our [Discord](https://discord.gg/WDMCY6aPWK)
-- Open a [Discussion](https://github.com/wealthfolio/wealthfolio/discussions)
-- Email: hello@wealthfolio.app
+- Open an [Issue](https://github.com/ismaelthesilva/fructus/issues)
 
 ## License
 
 By contributing, you agree that your contributions will be licensed under the
-project's [AGPL-3.0 license](LICENSE), subject to the terms of our
-[CLA](CLA.md).
+project's [AGPL-3.0 license](LICENSE) (see [CLA](CLA.md)).
 
 ---
 

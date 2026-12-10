@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { revokeProfileSession, hasProfileSession } from "@/features/profiles/session";
 import { isWeb } from "@/adapters";
 import { Button } from "@wealthfolio/ui/components/ui/button";
@@ -105,7 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let cancelled = false;
     const loadStatus = async () => {
       try {
-        const response = await fetch("/api/v1/auth/status", {
+        const response = await fetch(appUrl("/api/v1/auth/status"), {
           credentials: "same-origin",
         });
         if (cancelled) return;
@@ -127,7 +128,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setOidcEnabled(data.oidcEnabled);
 
         if (data.requiresPassword || data.oidcEnabled) {
-          const meRes = await fetch("/api/v1/auth/me", {
+          const meRes = await fetch(appUrl("/api/v1/auth/me"), {
             credentials: "same-origin",
           });
           if (cancelled) return;
@@ -200,7 +201,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setLoginLoading(true);
       setLoginError(null);
       try {
-        const response = await fetch("/api/v1/auth/login", {
+        const response = await fetch(appUrl("/api/v1/auth/login"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ password }),
@@ -251,11 +252,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       if (oidcEnabled) {
         // Full-page navigation: the server clears the session (and OIDC id-token
         // cookie) and may redirect to the IdP for single logout.
-        window.location.href = "/api/v1/auth/oidc/logout";
+        window.location.href = appUrl("/api/v1/auth/oidc/logout");
         return;
       }
       // Clear server-side cookie session
-      fetch("/api/v1/auth/logout", {
+      fetch(appUrl("/api/v1/auth/logout"), {
         method: "POST",
         credentials: "same-origin",
       }).catch(() => {});

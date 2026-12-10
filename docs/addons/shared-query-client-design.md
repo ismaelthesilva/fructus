@@ -46,7 +46,7 @@ local cache.
 ## Reacting to host changes
 
 Use the domain event APIs when addon data must react to work initiated elsewhere
-in Wealthfolio. Invalidate the addon's local query after receiving the event:
+in Fructus. Invalidate the addon's local query after receiving the event:
 
 ```typescript
 export async function enable(ctx: AddonContext) {

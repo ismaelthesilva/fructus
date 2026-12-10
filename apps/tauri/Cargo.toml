@@ -3,9 +3,9 @@ name = "wealthfolio-app"
 version.workspace = true
 edition.workspace = true
 description = "Portfolio tracker"
-authors = ["Aziz Fadil"]
+authors = ["Aziz Fadil", "Ismael Silva"]
 license = "AGPL-3.0"
-repository = "https://github.com/wealthfolio/wealthfolio"
+repository = "https://github.com/ismaelthesilva/fructus"
 
 [build-dependencies]
 tauri-build = { version = "2.5", features = [] }

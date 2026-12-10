@@ -14,18 +14,18 @@ npm install -g pnpm
 Requirements:
 
 - Node.js 20+ and pnpm
-- Wealthfolio desktop app (optional but recommended: running in development mode
-  for live reload and testing)
+- Fructus desktop app (optional but recommended: running in development mode for
+  live reload and testing)
 - Basic TypeScript and React knowledge
 - Code editor (VS Code recommended)
 
-## Start Wealthfolio (Recommended)
+## Start Fructus (Recommended)
 
-For the best development experience with live reload and testing, start
-Wealthfolio in addon development mode:
+For the best development experience with live reload and testing, start Fructus
+in addon development mode:
 
 ```bash
-# Clone Wealthfolio repository (if not already done)
+# Clone Fructus repository (if not already done)
 git clone https://github.com/wealthfolio/wealthfolio.git
 cd wealthfolio
 
@@ -96,7 +96,7 @@ permissions it needs:
   "id": "hello-world-addon",
   "name": "Hello World Addon",
   "version": "1.0.0",
-  "description": "My first Wealthfolio addon",
+  "description": "My first Fructus addon",
   "author": "Your Name",
   "main": "dist/addon.js",
   "sdkVersion": "3.8.0",
@@ -149,7 +149,7 @@ import type { AddonContext, AddonEnableFunction } from '@wealthfolio/addon-sdk';
 function HelloWorldPage() {
   return (
     <div className="p-6 max-w-4xl mx-auto">
-      <h1 className="text-4xl font-bold mb-4">Hello Wealthfolio</h1>
+      <h1 className="text-4xl font-bold mb-4">Hello Fructus</h1>
       <p className="text-xl mb-8">Your first addon is working.</p>
 
       <div className="border rounded-lg p-6">
@@ -197,8 +197,8 @@ export default enable;
 
 ## Add Packaged Assets
 
-Wealthfolio 3.7 automatically indexes `assets/**` and `dist/assets/**`; there is
-no `assets` manifest field or permission. Load a hand-authored image, JSON file,
+Fructus 3.7 automatically indexes `assets/**` and `dist/assets/**`; there is no
+`assets` manifest field or permission. Load a hand-authored image, JSON file,
 font, media file, or Wasm module through the private registry:
 
 ```typescript
@@ -213,8 +213,8 @@ stylesheet automatically, while remote CSS URLs and `@import` are rejected.
 JavaScript/JSX strings are not rewritten, so images rendered by components must
 use `getUrl()`.
 
-`ctx.assets` contains package files; `ctx.api.assets` manages Wealthfolio
-financial instruments. Addons using `ctx.assets` must set `sdkVersion` and
+`ctx.assets` contains package files; `ctx.api.assets` manages Fructus financial
+instruments. Addons using `ctx.assets` must set `sdkVersion` and
 `minWealthfolioVersion` to `3.7.0`. See the
 [v3.6 to v3.7 guide](./addon-migration-guide-v3.6-to-v3.7.md) for limits and
 compatibility.
@@ -237,7 +237,7 @@ pnpm dev:server
 Output:
 
 ```
-Wealthfolio Addon Development Server
+Fructus Addon Development Server
 Addon: hello-world-addon
 Server: http://localhost:3001
 Watching for changes...
@@ -248,7 +248,7 @@ Watching for changes...
 - File watching in `src/` directory
 - Fast rebuilds with Vite
 - Hot Module Replacement for component updates
-- Auto-discovery by Wealthfolio
+- Auto-discovery by Fructus
 - Error recovery with overlay messages
 
 ### Available Commands
@@ -262,9 +262,9 @@ pnpm format       # After adding a formatter; see recommended tooling below
 pnpm bundle       # Bundle addon for distribution
 ```
 
-Verify in Wealthfolio:
+Verify in Fructus:
 
-1. Open Wealthfolio in addon development mode with
+1. Open Fructus in addon development mode with
    `VITE_ENABLE_ADDON_DEV_MODE=true pnpm tauri dev`
 2. Check sidebar for "Hello World"
 3. Click to load addon page
@@ -318,7 +318,7 @@ function HelloWorldPage({ ctx }: { ctx: AddonContext }) {
 
   return (
     <div className="p-6 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6">Hello Wealthfolio</h1>
+      <h1 className="text-3xl font-bold mb-6">Hello Fructus</h1>
 
       <div className="border rounded-lg p-6 mb-8">
         <div className="flex justify-between items-center mb-4">
@@ -378,7 +378,7 @@ function HelloWorldPage({ ctx }: { ctx: AddonContext }) {
               </div>
             ) : (
               <p className="text-muted-foreground">
-                No accounts found. Add an account in Wealthfolio to see data.
+                No accounts found. Add an account in Fructus to see data.
               </p>
             )}
           </div>
@@ -426,7 +426,7 @@ declaring a data `category`, the `functions` you call, and a human-readable
   "id": "hello-world-addon",
   "name": "Hello World Addon",
   "version": "1.0.0",
-  "description": "My first Wealthfolio addon",
+  "description": "My first Fructus addon",
   "author": "Your Name",
   "main": "dist/addon.js",
   "sdkVersion": "3.8.0",
@@ -511,14 +511,14 @@ const enable: AddonEnableFunction = (ctx) => {
 ### Development Server Features
 
 - Port: `http://localhost:3001`
-- CORS configured for Wealthfolio
+- CORS configured for Fructus
 - Source maps for debugging
 - Real-time TypeScript checking
 - Hot Module Replacement
 - Coherent `/runtime-package` generations for code, CSS, and private assets
 
-Wealthfolio 3.7 requires `@wealthfolio/addon-dev-tools` 3.7 or newer. If the
-host reports that the server does not support v3.7 runtime packages, upgrade the
+Fructus 3.7 requires `@wealthfolio/addon-dev-tools` 3.7 or newer. If the host
+reports that the server does not support v3.7 runtime packages, upgrade the
 package and restart `pnpm dev:server`.
 
 ## IDE Setup
@@ -555,7 +555,7 @@ After installing the [recommended tooling](#recommended-tooling), create
 
 We recommend TypeScript 7, typed Oxlint, and Oxfmt for TypeScript/React addon
 projects too. These are development tools; an addon's compiler, linter, and
-formatter do not have to match the host app to run in Wealthfolio.
+formatter do not have to match the host app to run in Fructus.
 
 This setup is opt-in. The current CLI template still installs TypeScript 5.9,
 uses `tsc --noEmit` for both `lint` and `type-check`, and does not install a
@@ -605,7 +605,7 @@ ignores to `.oxfmtrc.json` before replacing Prettier; see
 ### Manual Testing
 
 1. Start development server
-2. Open Wealthfolio
+2. Open Fructus
 3. Navigate to your addon
 4. Test all features
 5. Check console for errors

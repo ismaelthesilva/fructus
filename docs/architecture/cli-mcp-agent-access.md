@@ -1,4 +1,4 @@
-# Wealthfolio CLI and MCP Agent Access Design
+# Fructus CLI and MCP Agent Access Design
 
 ## Spending access
 
@@ -24,19 +24,18 @@ tool.
 ## Overview
 
 This document defines how external AI agents and command line workflows interact
-with Wealthfolio. Two runtime scenarios are supported:
+with Fructus. Two runtime scenarios are supported:
 
-- **Desktop app**: Wealthfolio runs as the Tauri desktop app.
-- **Docker/self-hosted web**: Wealthfolio runs as the Axum server.
+- **Desktop app**: Fructus runs as the Tauri desktop app.
+- **Docker/self-hosted web**: Fructus runs as the Axum server.
 
 Mobile is excluded from local MCP support. Mobile users use the in-app assistant
 or connect through a synced desktop/server environment.
 
 The shipped feature is surfaced in settings as **AI Agent Access**.
 
-The core design decision: MCP access must go through an already-running
-Wealthfolio runtime. No standalone process opens or migrates the SQLite database
-directly.
+The core design decision: MCP access must go through an already-running Fructus
+runtime. No standalone process opens or migrates the SQLite database directly.
 
 A standalone CLI (`wealthfolio mcp serve` as an MCP stdio bridge) is a
 **deferred / future item** — it is NOT built today (there is no `apps/cli`).
@@ -68,7 +67,7 @@ audit logging it currently lacks.
   investment activities (drafts, commits, and CSV imports).
 - Support MCP clients that speak Streamable HTTP directly. (A stdio bridge for
   stdio-only clients is deferred.)
-- Reuse existing Wealthfolio business logic, validation, event handling, and
+- Reuse existing Fructus business logic, validation, event handling, and
   security boundaries.
 - Converge the in-app AI assistant and external agents on a single audited,
   scoped tool catalog.
@@ -271,8 +270,8 @@ wealthfolio mcp serve --server https://wealthfolio.example.com   (future)
 ```
 
 If/when built, local bridge mode would fail with a remediation message when the
-desktop app is not running ("Open Wealthfolio, enable the MCP server in
-Settings, then try again").
+desktop app is not running ("Open Fructus, enable the MCP server in Settings,
+then try again").
 
 ## Desktop Embedded MCP
 
@@ -332,9 +331,9 @@ directory:
 ```
 
 Tauri resolves the app data path for the desktop identifier
-`com.teymz.wealthfolio` (and any deferred CLI must resolve the same path) — via
-a shared helper or an explicitly tested `directories::ProjectDirs` mapping. If
-the app identifier changes, the lock-file convention migrates with it.
+`com.ismaelsilva.fructus` (and any deferred CLI must resolve the same path) —
+via a shared helper or an explicitly tested `directories::ProjectDirs` mapping.
+If the app identifier changes, the lock-file convention migrates with it.
 
 The file holds discovery data only — port, pid, and start time. It does **not**
 contain a token or a token fingerprint:
@@ -362,7 +361,7 @@ Settings section: **AI Agent Access**.
 Controls (as built):
 
 - **Enable** the feature (master flag, `mcp_server_enabled`) and **Start
-  automatically** with Wealthfolio (`mcp_server_auto_start`).
+  automatically** with Fructus (`mcp_server_auto_start`).
 - **Start / Stop** the server at runtime.
 - **Log agent activity** toggle (`mcp_audit_enabled`) controlling audit writes.
 - Show bind address and port.

@@ -3,14 +3,14 @@
   "private": true,
   "version": "3.13.1",
   "type": "module",
-  "homepage": "https://wealthfolio.app",
+  "homepage": "https://ismaelsilva.com/fructus",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wealthfolio/wealthfolio.git",
+    "url": "https://github.com/ismaelthesilva/fructus.git",
     "directory": "apps/frontend"
   },
   "bugs": {
-    "url": "https://github.com/wealthfolio/wealthfolio/issues"
+    "url": "https://github.com/ismaelthesilva/fructus/issues"
   },
   "scripts": {
     "dev": "cross-env BUILD_TARGET=web node scripts/dev-addon-sandbox.mjs",

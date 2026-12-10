@@ -201,6 +201,9 @@ fn normalize_arch(arch: Option<String>) -> String {
     }
 }
 
+/// Fructus has no release feed of its own yet; keep update checks off the network.
+const UPDATE_CHECKS_ENABLED: bool = false;
+
 #[derive(Deserialize)]
 struct CheckUpdateQuery {
     #[serde(default)]
@@ -221,6 +224,18 @@ async fn check_update(
     }
 
     let current_version_str = env!("CARGO_PKG_VERSION").to_string();
+    // Fork: the upstream release feed ships Wealthfolio builds, so never query it.
+    if !UPDATE_CHECKS_ENABLED {
+        return Ok(Json(UpdateCheckResponse {
+            update_available: false,
+            latest_version: current_version_str,
+            notes: None,
+            pub_date: None,
+            download_url: None,
+            changelog_url: None,
+            screenshots: None,
+        }));
+    }
     let target = normalize_target(None);
     let arch = normalize_arch(None);
     let request_url = format!(

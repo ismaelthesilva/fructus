@@ -32,7 +32,7 @@ impl DatabaseOwner {
             .open(lock_path)?;
         try_lock(&lock).map_err(|e| {
             Error::Database(DatabaseError::TransactionFailed(format!(
-                "Cannot acquire database ownership for {} ({e}). Stop the other Wealthfolio \
+                "Cannot acquire database ownership for {} ({e}). Stop the other Fructus \
                  instance or wait for database maintenance to finish.",
                 path.display()
             )))

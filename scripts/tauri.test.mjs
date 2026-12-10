@@ -53,7 +53,7 @@ test("development identity is applied after custom configs, including release-mo
     ["--verbose", "dev"],
     ["-vv", "--verbose", "dev"],
     ["dev", "--release"],
-    ["dev", "--config", '{"identifier":"com.teymz.wealthfolio"}'],
+    ["dev", "--config", '{"identifier":"com.ismaelsilva.fructus"}'],
     ["dev", "--config=custom.json"],
     ["dev", "-c", "custom.json", "--config", "another.json"],
   ]) {

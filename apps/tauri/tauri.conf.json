@@ -17,9 +17,8 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "copyright": "2026 Teymz Inc.",
+    "copyright": "2026 Ismael Silva. Based on Wealthfolio, Copyright Teymz Inc., AGPL-3.0.",
     "category": "public.app-category.finance",
-    "createUpdaterArtifacts": "v1Compatible",
     "iOS": {
       "bundleVersion": "1",
       "developmentTeam": "DYDJ2RNL5H",
@@ -39,14 +38,14 @@
       }
     }
   },
-  "productName": "Frustus",
+  "productName": "Fructus",
   "mainBinaryName": "Wealthfolio",
   "version": "3.13.1",
-  "identifier": "com.teymz.wealthfolio",
+  "identifier": "com.ismaelsilva.fructus",
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY0RjI4MkRFOUYwRDM3N0QKUldSOU53MmYzb0x5WlBySmErU21wcjVHZFNtMW9zdGcyZTBBRWpVcHRDMkoyKzF1bkQ1VmdKbkYK",
-      "endpoints": ["https://wealthfolio.app/releases/{{target}}/{{arch}}/{{current_version}}"],
+      "endpoints": [],
       "windows": {
         "installMode": "passive"
       }
@@ -74,14 +73,14 @@
         "resizable": true,
         "titleBarStyle": "Overlay",
         "hiddenTitle": true,
-        "title": "Frustus",
+        "title": "Fructus",
         "width": 1440,
         "height": 960
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self' 'sha256-s/UhdlprnzFxx+iXOtDj2n/Jk+MSRz1g/1lyBtFatVw=' 'wasm-unsafe-eval' blob: tauri: http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' blob: tauri: http://tauri.localhost https://tauri.localhost; img-src 'self' data: blob: https: tauri: http://tauri.localhost https://tauri.localhost; font-src 'self' data: blob: tauri: http://tauri.localhost https://tauri.localhost; media-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost https://wealthfolio.app https://auth.wealthfolio.app https://connect.wealthfolio.app https://connect-staging.wealthfolio.app; frame-src 'none'; child-src 'self' blob: about:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; worker-src 'self' blob:",
-      "devCsp": "default-src 'self' http://localhost:1420; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'sha256-s/UhdlprnzFxx+iXOtDj2n/Jk+MSRz1g/1lyBtFatVw=' 'wasm-unsafe-eval' blob: http://localhost:1420; style-src 'self' 'unsafe-inline' blob: http://localhost:1420; img-src 'self' data: blob: https: http://localhost:1420; font-src 'self' data: blob: http://localhost:1420; media-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420 http://localhost:3001 https://wealthfolio.app https://auth.wealthfolio.app https://connect.wealthfolio.app https://connect-staging.wealthfolio.app; frame-src 'none'; child-src 'self' blob: about:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; worker-src 'self' blob:"
+      "csp": "default-src 'self'; script-src 'self' 'sha256-s/UhdlprnzFxx+iXOtDj2n/Jk+MSRz1g/1lyBtFatVw=' 'wasm-unsafe-eval' blob: tauri: http://tauri.localhost https://tauri.localhost; style-src 'self' 'unsafe-inline' blob: tauri: http://tauri.localhost https://tauri.localhost; img-src 'self' data: blob: https: tauri: http://tauri.localhost https://tauri.localhost; font-src 'self' data: blob: tauri: http://tauri.localhost https://tauri.localhost; media-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost; frame-src 'none'; child-src 'self' blob: about:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; worker-src 'self' blob:",
+      "devCsp": "default-src 'self' http://localhost:1420; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'sha256-s/UhdlprnzFxx+iXOtDj2n/Jk+MSRz1g/1lyBtFatVw=' 'wasm-unsafe-eval' blob: http://localhost:1420; style-src 'self' 'unsafe-inline' blob: http://localhost:1420; img-src 'self' data: blob: https: http://localhost:1420; font-src 'self' data: blob: http://localhost:1420; media-src 'self' data: blob:; connect-src 'self' ipc: http://ipc.localhost http://localhost:1420 ws://localhost:1420 http://localhost:3001; frame-src 'none'; child-src 'self' blob: about:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; worker-src 'self' blob:"
     }
   }
 }

@@ -117,7 +117,7 @@ impl PublicError {
             )),
             ADDON_NEEDS_NEWER_VERSION => Some(Self::new(
                 ADDON_NEEDS_NEWER_VERSION,
-                "This add-on needs a newer version of Wealthfolio.",
+                "This add-on needs a newer version of Fructus.",
             )),
             AGENT_SCOPE_UNKNOWN => Some(Self::new(
                 AGENT_SCOPE_UNKNOWN,
@@ -162,7 +162,7 @@ impl Error {
             ),
             Self::SecretStoreUnavailable => PublicError::new(
                 crate::secrets::SECRET_STORE_UNAVAILABLE,
-                "Secure credential storage is unavailable or full. Check your system credential store or restart Wealthfolio, then try again.",
+                "Secure credential storage is unavailable or full. Check your system credential store or restart Fructus, then try again.",
             ),
             // LoanError is a closed enum of stable codes, with no user data.
             Self::Validation(ValidationError::Loan(error)) => PublicError {

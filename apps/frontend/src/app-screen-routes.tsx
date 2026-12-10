@@ -1,3 +1,4 @@
+import { CONNECT_UI_ENABLED } from "@/lib/connect-config";
 import { SPENDING_ENTRY_PATH } from "./features/spending/lib/activity-entry";
 import SpendingActivityPage from "./features/spending/pages/spending-activity-page";
 import { memo, useEffect, useState } from "react";
@@ -108,7 +109,7 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({ location }: AppSc
       <Route path="insights" element={<PortfolioInsightsPage />} />
       <Route path="health" element={<HealthPage />} />
       <Route path="assistant" element={<AiAssistantPage />} />
-      <Route path="connect" element={<ConnectPage />} />
+      {CONNECT_UI_ENABLED && <Route path="connect" element={<ConnectPage />} />}
       <Route path="allocation-targets" element={<Navigate to="/insights?tab=overview" replace />} />
       <Route path="goals" element={<GoalsDashboardPage />} />
       <Route path="goals/new" element={<GoalNewPage />} />
@@ -144,7 +145,7 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({ location }: AppSc
         <Route path="market-data/import" element={<MarketDataImportPage />} />
         <Route path="securities" element={<AssetsPage />} />
         <Route path="taxonomies" element={<TaxonomiesPage />} />
-        <Route path="connect" element={<ConnectSettingsPage />} />
+        {CONNECT_UI_ENABLED && <Route path="connect" element={<ConnectSettingsPage />} />}
         <Route path="ai-providers" element={<AiProvidersPage />} />
         <Route path="agent-access" element={<AgentAccessPage />} />
         <Route path="addons" element={<AddonSettingsPage />} />

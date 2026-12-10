@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { profileFetch } from "@/features/profiles/session";
 // Web adapter core - Internal invoke function, COMMANDS map, and helpers
 // This module exports invoke, logger, and platform constants for shared modules
@@ -15,7 +16,7 @@ export const isTauri = false;
 /** True when running in the web environment */
 export const isWeb = true;
 
-export const API_PREFIX = "/api/v1";
+export const API_PREFIX = appUrl("/api/v1");
 export const EVENTS_ENDPOINT = `${API_PREFIX}/events/stream`;
 export const AI_CHAT_STREAM_ENDPOINT = `${API_PREFIX}/ai/chat/stream`;
 

@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { classifyAuthResponse, notifyUnauthorized } from "@/lib/auth-token";
 import { isWeb } from "@/adapters";
 import { profileScope } from "./session";
@@ -104,7 +105,7 @@ async function webProfileCommand<T>(
     ? window.setTimeout(() => controller.abort(), PROFILE_STATE_TIMEOUT_MS)
     : undefined;
   try {
-    const res = await fetch(`/api/v1/profiles/${command}`, {
+    const res = await fetch(appUrl(`/api/v1/profiles/${command}`), {
       method: "POST",
       credentials: "include",
       headers: {

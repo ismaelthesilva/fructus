@@ -62,9 +62,9 @@ fn create_request_with_headers(
     // Always add User-Agent, with version if available
     let app_version = option_env!("CARGO_PKG_VERSION");
     let user_agent = if let Some(version) = app_version {
-        format!("Wealthfolio/{}", version)
+        format!("Fructus/{}", version)
     } else {
-        "Wealthfolio".to_string()
+        "Fructus".to_string()
     };
     request = request.header("User-Agent", user_agent);
 
@@ -1121,7 +1121,7 @@ fn enforce_min_wealthfolio_version(manifest: &AddonManifest) -> Result<(), Strin
         }
         if !version_meets_minimum(HOST_WEALTHFOLIO_VERSION, required) {
             return Err(format!(
-                "{ADDON_NEEDS_NEWER_VERSION}: Addon requires Wealthfolio {} or newer, but this version is {}. Update Wealthfolio to use this addon.",
+                "{ADDON_NEEDS_NEWER_VERSION}: Addon requires Fructus {} or newer, but this version is {}. Update Fructus to use this addon.",
                 required, HOST_WEALTHFOLIO_VERSION
             ));
         }
@@ -1761,9 +1761,9 @@ async fn download_addon_package_with_optional_sha256(
     // Always add User-Agent, with version if available
     let app_version = option_env!("CARGO_PKG_VERSION");
     let user_agent = if let Some(version) = app_version {
-        format!("Wealthfolio/{}", version)
+        format!("Fructus/{}", version)
     } else {
-        "Wealthfolio".to_string()
+        "Fructus".to_string()
     };
     request = request.header("User-Agent", user_agent);
 

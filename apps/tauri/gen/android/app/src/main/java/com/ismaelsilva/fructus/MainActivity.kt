@@ -1,4 +1,4 @@
-package com.teymz.wealthfolio
+package com.ismaelsilva.fructus
 
 import android.content.res.Configuration
 import android.os.Build

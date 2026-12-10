@@ -1,6 +1,6 @@
 # Addon Localization
 
-Wealthfolio addons run inside a sandboxed iframe that follows the host app's
+Fructus addons run inside a sandboxed iframe that follows the host app's
 language and regional formatting settings. This page covers the two halves of
 localization: **formatting** (numbers, currencies, dates — region-driven) and
 **translation** (your addon's own strings — language-driven).
@@ -8,9 +8,9 @@ localization: **formatting** (numbers, currencies, dates — region-driven) and
 Both follow the user's settings automatically and update live when the user
 changes them — no reload, no listeners to wire up.
 
-The sandbox localization runtime described here ships with Wealthfolio 3.8.
-Addons that use these APIs must set both `sdkVersion` and
-`minWealthfolioVersion` to `3.8.0` or newer.
+The sandbox localization runtime described here ships with Fructus 3.8. Addons
+that use these APIs must set both `sdkVersion` and `minWealthfolioVersion` to
+`3.8.0` or newer.
 
 ## Region formatting (numbers, currencies, dates)
 

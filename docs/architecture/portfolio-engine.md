@@ -1,6 +1,6 @@
 # Portfolio engine architecture
 
-How Wealthfolio turns activities, quotes and exchange rates into holdings,
+How Fructus turns activities, quotes and exchange rates into holdings,
 valuations and performance. The calculation path is split in two: a pure kernel
 crate that owns the mathematics, and a shell that owns everything the answer
 must not depend on — time, storage, network and scheduling.

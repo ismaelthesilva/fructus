@@ -14,17 +14,17 @@
     "cli",
     "hot-reload"
   ],
-  "author": "Wealthfolio Team",
+  "author": "Ismael Silva (based on Wealthfolio by Teymz Inc.)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wealthfolio/wealthfolio.git",
+    "url": "https://github.com/ismaelthesilva/fructus.git",
     "directory": "packages/addon-dev-tools"
   },
   "bugs": {
-    "url": "https://github.com/wealthfolio/wealthfolio/issues"
+    "url": "https://github.com/ismaelthesilva/fructus/issues"
   },
-  "homepage": "https://github.com/wealthfolio/wealthfolio/tree/main/packages/addon-dev-tools#readme",
+  "homepage": "https://github.com/ismaelthesilva/fructus/tree/main/packages/addon-dev-tools#readme",
   "files": [
     "cli.js",
     "dev-server.js",

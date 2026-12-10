@@ -26,8 +26,18 @@ it.each([
   ["", "synthetic", false],
   ["https://auth.test", "synthetic", true],
 ])("still requires both auth settings (%s, %s)", async (url, key, enabled) => {
+  vi.stubEnv("VITE_ENABLE_CONNECT", "true");
   vi.stubEnv("CONNECT_AUTH_URL", url);
   vi.stubEnv("CONNECT_AUTH_PUBLISHABLE_KEY", key);
   const config = await import("./connect-config");
   expect(config.CONNECT_ENABLED).toBe(enabled);
+});
+
+it("keeps Connect off unless the fork build flag is set", async () => {
+  vi.stubEnv("VITE_ENABLE_CONNECT", "");
+  vi.stubEnv("CONNECT_AUTH_URL", "https://auth.test");
+  vi.stubEnv("CONNECT_AUTH_PUBLISHABLE_KEY", "synthetic");
+  const config = await import("./connect-config");
+  expect(config.CONNECT_UI_ENABLED).toBe(false);
+  expect(config.CONNECT_ENABLED).toBe(false);
 });

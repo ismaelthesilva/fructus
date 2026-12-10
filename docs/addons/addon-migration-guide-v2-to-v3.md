@@ -1,9 +1,9 @@
-# Migration Guide: Wealthfolio Addons v2 to v3
+# Migration Guide: Fructus Addons v2 to v3
 
-This guide covers all changes needed to migrate your Wealthfolio addon from v2
-to v3.
+This guide covers all changes needed to migrate your Fructus addon from v2 to
+v3.
 
-> **Targeting Wealthfolio 3.6 or later?** The addon runtime moved to an isolated
+> **Targeting Fructus 3.6 or later?** The addon runtime moved to an isolated
 > sandbox iframe in 3.6, which changed route registration (`component` →
 > `render`), React access, and bundling. After finishing this v2 → v3 migration,
 > follow the
@@ -118,7 +118,7 @@ Key changes:
 
 ## 3. Tailwind CSS v4 Changes
 
-Wealthfolio v3 uses Tailwind CSS v4. While the addon system uses the host app's
+Fructus v3 uses Tailwind CSS v4. While the addon system uses the host app's
 Tailwind configuration, there are some important considerations:
 
 ### 3.1 CSS Import Syntax

@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import SpendingActivityPage from "@/features/spending/pages/spending-activity-page";
 import { getSpendingBackgroundLocation } from "@/features/spending/lib/activity-entry";
 import { AppScreenRoutes } from "@/app-screen-routes";
@@ -97,7 +98,7 @@ const AppLayoutContent = () => {
 
   return (
     // Catches errors outside a page. Going home reloads at the root, away from a route that keeps failing.
-    <ErrorBoundary onGoHome={() => window.location.assign("/")}>
+    <ErrorBoundary onGoHome={() => window.location.assign(appUrl("/"))}>
       <ApplicationShell
         className="app-shell h-screen overflow-x-hidden supports-[height:100dvh]:h-dvh"
         data-mobile-navigation={shouldUseMobileNavigation ? "true" : undefined}

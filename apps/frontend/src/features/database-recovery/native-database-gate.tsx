@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { DATABASE_STATE_CHANGED } from "../../adapters/tauri/events";
 import { StartupScreen } from "@/components/startup-screen";
 import { useProfile } from "@/features/profiles/profile-context";
@@ -224,7 +225,7 @@ function NativeStartup({ children }: { children: ReactNode }) {
       <div data-tauri-drag-region className="absolute inset-x-0 top-0 h-8" />
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-6 pt-[calc(3rem+env(safe-area-inset-top,0px))] pb-[calc(3rem+var(--inset-bottom))]">
         <header className="flex flex-col items-center gap-5 text-center">
-          <img src="/logo.png" alt="Frustus" className="size-16 object-contain" />
+          <img src={appUrl("/logo.png")} alt="Fructus" className="size-16 object-contain" />
           <div className="space-y-2">
             <h1 className="text-2xl font-semibold tracking-tight text-balance">
               {t("settings:recovery_title")}

@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Shared instructions for agents working on Wealthfolio, a local-first finance app
+Shared instructions for agents working on Fructus, a local-first finance app
 with a React frontend, Tauri desktop/mobile runtime, and Axum web server.
 
 ## Working agreements

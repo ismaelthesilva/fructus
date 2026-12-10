@@ -1,6 +1,6 @@
 name: wealthfolio-app
 options:
-  bundleIdPrefix: com.teymz.wealthfolio
+  bundleIdPrefix: com.ismaelsilva.fructus
   deploymentTarget:
     iOS: 16.0
 fileGroups: [../../src]
@@ -11,7 +11,7 @@ settingGroups:
   app:
     base:
       PRODUCT_NAME: Wealthfolio
-      PRODUCT_BUNDLE_IDENTIFIER: com.teymz.wealthfolio
+      PRODUCT_BUNDLE_IDENTIFIER: com.ismaelsilva.fructus
 targetTemplates:
   app:
     type: application

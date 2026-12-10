@@ -1,7 +1,7 @@
 use std::{ffi::OsString, path::PathBuf};
 
 /// Persisted production identity; retain its database and credential compatibility.
-pub const PRODUCTION_APP_IDENTIFIER: &str = "com.teymz.wealthfolio";
+pub const PRODUCTION_APP_IDENTIFIER: &str = "com.ismaelsilva.fructus";
 
 /// Resolve both the profile registry root and the legacy database at the native
 /// boundary. Non-production identities never adopt DATABASE_URL from the shell.
@@ -52,7 +52,7 @@ mod tests {
         let root = std::env::temp_dir().join("wealthfolio-dev");
         let (registry, legacy) = profile_paths(
             root.to_string_lossy().into_owned(),
-            "com.teymz.wealthfolio.dev",
+            "com.ismaelsilva.fructus.dev",
             None,
         )
         .unwrap();
@@ -66,7 +66,7 @@ mod tests {
         let custom = std::env::temp_dir().join("wealthfolio-custom");
         let (registry, legacy) = profile_paths(
             root.to_string_lossy().into_owned(),
-            "com.teymz.wealthfolio.dev",
+            "com.ismaelsilva.fructus.dev",
             Some(custom.clone().into_os_string()),
         )
         .unwrap();

@@ -1,6 +1,6 @@
 # API Reference
 
-Complete reference for Wealthfolio addon APIs. Data APIs require an appropriate
+Complete reference for Fructus addon APIs. Data APIs require an appropriate
 permission entry in `manifest.json`. The baseline capabilities — `query`,
 `storage`, `toast`, `logger`, navigation, UI integration, and packaged assets —
 are available to every addon and need no declaration.
@@ -120,7 +120,7 @@ imports are intentionally unavailable inside the addon sandbox.
 
 ## Navigation API
 
-Navigate programmatically within the Wealthfolio application.
+Navigate programmatically within the Fructus application.
 
 ### Methods
 
@@ -375,8 +375,8 @@ console.log(meta.totalRowCount);
 
 #### `create(activity: ActivityCreate): Promise<Activity>`
 
-Creates an activity. Wealthfolio 3.8 adds the optional `status` and
-`needsReview` fields to `ActivityCreate`.
+Creates an activity. Fructus 3.8 adds the optional `status` and `needsReview`
+fields to `ActivityCreate`.
 
 ```typescript
 const activity = await ctx.api.activities.create({
@@ -394,9 +394,9 @@ const activity = await ctx.api.activities.create({
 
 #### `update(activity: ActivityUpdate): Promise<Activity>`
 
-Updates an activity. Wealthfolio 3.8 adds the optional `status` and
-`needsReview` fields. Omit `asset` to preserve the current asset association;
-pass `asset: {}` to clear it.
+Updates an activity. Fructus 3.8 adds the optional `status` and `needsReview`
+fields. Omit `asset` to preserve the current asset association; pass `asset: {}`
+to clear it.
 
 ```typescript
 const updated = await ctx.api.activities.update({
@@ -443,8 +443,8 @@ const result = await ctx.api.activities.import(checkedActivities);
 ```
 
 Use `isExternal` to identify whether a transfer or credit crosses the tracked
-Wealthfolio portfolio boundary. For example, an internal transfer can be
-imported explicitly as:
+Fructus portfolio boundary. For example, an internal transfer can be imported
+explicitly as:
 
 ```typescript
 const internalTransfer: ActivityImport = {
@@ -548,9 +548,9 @@ stored with `sourceRecordId` `addon:<your add-on id>:<ID>` and the metadata
 under `metadata.addons[<your add-on id>]`. Matching by ID is scoped to your
 add-on; the values fallback can match any older import without an ID in the
 account, including CSV or another add-on's imports. Your metadata can't change
-the metadata keys Wealthfolio reads. `checkImport` and `import` return these
-fields without the host namespace. IDs are trimmed; blank IDs and null or
-omitted fields are omitted.
+the metadata keys Fructus reads. `checkImport` and `import` return these fields
+without the host namespace. IDs are trimmed; blank IDs and null or omitted
+fields are omitted.
 
 ```typescript
 const row: ActivityImport = {
@@ -895,7 +895,7 @@ const performance = await ctx.api.performance.calculateAccountsSimple([
 ## Allocation Targets API
 
 Read the user's allocation targets and how their holdings compare to them.
-Read-only: targets are created and edited only in the Wealthfolio UI. Requires a
+Read-only: targets are created and edited only in the Fructus UI. Requires a
 release shipping the Allocation Targets API. Both methods use the high-risk
 `allocation-targets` permission; declare only the methods your addon calls.
 
@@ -990,15 +990,15 @@ const newRate = await ctx.api.exchangeRates.add({
 #### `getRatesForDates(pairs: ExchangeRateDateQuery[]): Promise<ExchangeRateDateResult[]>`
 
 Gets one resolved exchange rate for each requested currency pair and date. Dates
-must use `YYYY-MM-DD`. Resolution follows Wealthfolio's standard FX rules,
-including currency normalization, inverse and triangulated rates, nearest-date
-lookup, and latest-rate fallback. The returned rate is therefore not guaranteed
-to come from an exact quote on the requested date.
+must use `YYYY-MM-DD`. Resolution follows Fructus's standard FX rules, including
+currency normalization, inverse and triangulated rates, nearest-date lookup, and
+latest-rate fallback. The returned rate is therefore not guaranteed to come from
+an exact quote on the requested date.
 
 Results preserve the input order. A pair that cannot be resolved returns
 `rate: null` and an `error` without failing the rest of the batch.
 
-This method requires Wealthfolio 3.8 or newer. Addons using it must set
+This method requires Fructus 3.8 or newer. Addons using it must set
 `minWealthfolioVersion` to `3.8.0` or newer.
 
 ```typescript
@@ -1022,17 +1022,17 @@ for (const result of results) {
 
 Read aggregate spending reports and categorized cash activities, or classify
 activities (e.g. `WITHDRAWAL`s) into the user's existing spend-category taxonomy
-via Wealthfolio's categorization-rules engine. A rule is reusable — it keeps
+via Fructus's categorization-rules engine. A rule is reusable — it keeps
 applying to future matching imports, not just the activities that exist when
 it's created.
 
-The categorization methods require Wealthfolio 3.8 or newer. `getReport` and
-`searchCashActivities` require Wealthfolio 3.9 or newer. Most methods use the
+The categorization methods require Fructus 3.8 or newer. `getReport` and
+`searchCashActivities` require Fructus 3.9 or newer. Most methods use the
 medium-risk `spending` permission. Transaction-level `searchCashActivities` uses
 the high-risk `activities` permission because it returns transaction records.
 Declare only the methods your addon calls.
 
-`kind` selects which of Wealthfolio's three fixed activity-scope taxonomies a
+`kind` selects which of Fructus's three fixed activity-scope taxonomies a
 category or rule belongs to: `"expense"`, `"income"`, or `"saving"`. Asset
 classification taxonomies aren't reachable through this API.
 
@@ -1080,7 +1080,7 @@ amount. Filters supplied in `accountIds` are intersected with the configured
 Spending accounts. This method requires the high-risk
 `activities.searchCashActivities` permission.
 
-Split `amount` values are exact decimal strings. Wealthfolio 3.11.0 returned
+Split `amount` values are exact decimal strings. Fructus 3.11.0 returned
 numbers; consumers should use explicit decimal arithmetic when totaling them.
 
 `netAmount` and `visibleSpendingAmount` use the activity's own `currency`.
@@ -1146,8 +1146,8 @@ const categories = await ctx.api.spending.getCategories("expense");
 #### `getRules(): Promise<CategorizationRule[]>`
 
 Lists this addon's own categorization rules — the ones created via `saveRule`.
-Use this to reconcile after a user deletes one of your rules from Wealthfolio's
-own Settings → Spending → Rules UI.
+Use this to reconcile after a user deletes one of your rules from Fructus's own
+Settings → Spending → Rules UI.
 
 ```typescript
 const rules = await ctx.api.spending.getRules();
@@ -1517,7 +1517,7 @@ Prefer brokered `ctx.api.network.request()` over reading a secret into addon
 JavaScript. The request host must be declared in `network.allowedHosts` and
 approved by the user at install time, and its response body is text, not a
 binary transport. An addon loaded from a dev server into a debug build of
-Wealthfolio uses its dev `manifest.json` instead: every declared host counts as
+Fructus uses its dev `manifest.json` instead: every declared host counts as
 approved while the dev runtime is active. Successfully loaded dev addons take
 precedence over an installed copy of the same addon. If dev activation fails,
 its authorization is removed before the installed copy can load.

@@ -1,4 +1,4 @@
-# Wealthfolio - Production Docker Compose
+# Fructus - Production Docker Compose
 #
 # Usage: docker compose --env-file .env.docker up -d
 # Reverse proxy overlay: docker compose --env-file .env.docker -f compose.yml -f compose.proxy.yml up -d
@@ -7,20 +7,20 @@
 # Publishes port 8088 for direct browser access.
 
 services:
-  wealthfolio:
-    image: wealthfolio/wealthfolio:latest
-    container_name: wealthfolio
+  fructus:
+    image: ghcr.io/ismaelthesilva/fructus:latest
+    container_name: fructus
     restart: unless-stopped
     ports:
       - "${WF_PORT:-8088}:8088"
     volumes:
-      - wealthfolio-data:/data
+      - fructus-data:/data
     environment:
       WF_LISTEN_ADDR: "0.0.0.0:8088"
       # Optional installation root; empty uses the database's parent directory.
       WF_DATA_DIR: "${WF_DATA_DIR:-}"
       # Preserve the legacy filename by default and honor an explicitly empty path.
-      WF_DB_PATH: "${WF_DB_PATH-/data/wealthfolio.db}"
+      WF_DB_PATH: "${WF_DB_PATH-/data/fructus.db}"
       # Required — generate with: openssl rand -base64 32
       WF_SECRET_KEY: "${WF_SECRET_KEY:-}"
       # Alternative: path inside the container to a separately mounted secret.
@@ -74,11 +74,11 @@ services:
       WF_OIDC_CA_FILE: "${WF_OIDC_CA_FILE:-}"
 
       # ── AI Agent Access / MCP (optional) ────────────────────────────────
-      # Requires Wealthfolio authentication via password or OIDC.
+      # Requires Fructus authentication via password or OIDC.
       WF_MCP_ENABLED: "${WF_MCP_ENABLED:-false}"
       WF_MCP_AUDIT_ENABLED: "${WF_MCP_AUDIT_ENABLED:-true}"
 
-      # Required when auth is enabled — set to your app's origin, e.g. https://wealthfolio.example.com
+      # Required when auth is enabled — set to your app's origin, e.g. https://fructus.example.com
       WF_CORS_ALLOW_ORIGINS: "${WF_CORS_ALLOW_ORIGINS:-}"
       # Empty uses the shared timeout matrix; overrides apply to routine routes.
       WF_REQUEST_TIMEOUT_MS: "${WF_REQUEST_TIMEOUT_MS:-}"
@@ -102,5 +102,5 @@ services:
       - /tmp:size=64M
 
 volumes:
-  wealthfolio-data:
+  fructus-data:
     driver: local

@@ -1,4 +1,4 @@
-# Wealthfolio AI Assistant Architecture
+# Fructus AI Assistant Architecture
 
 ## Overview
 

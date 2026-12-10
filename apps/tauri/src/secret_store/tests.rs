@@ -1,7 +1,7 @@
 use super::*;
 use wealthfolio_core::secrets::format_service_id;
 
-const DEV_IDENTIFIER: &str = "com.teymz.wealthfolio.dev";
+const DEV_IDENTIFIER: &str = "com.ismaelsilva.fructus.dev";
 
 #[test]
 fn native_failures_keep_safe_codes_without_private_diagnostics() {

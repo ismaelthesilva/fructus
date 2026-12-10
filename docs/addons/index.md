@@ -1,7 +1,7 @@
-# Wealthfolio Addons Documentation Index
+# Fructus Addons Documentation Index
 
-> This page lists all documentation files in this directory for Wealthfolio
-> addon development. Use the links below to navigate to the relevant guide or
+> This page lists all documentation files in this directory for Fructus addon
+> development. Use the links below to navigate to the relevant guide or
 > reference.
 
 ## 📄 Documentation Files

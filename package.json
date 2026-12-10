@@ -1,5 +1,5 @@
 {
-  "name": "wealthfolio-app",
+  "name": "fructus-app",
   "private": true,
   "version": "3.13.1",
   "packageManager": "pnpm@10.34.9",
@@ -44,9 +44,6 @@
     "type-check": "pnpm run build:types && pnpm -r type-check",
     "type-check:root": "pnpm --filter frontend type-check",
     "check": "pnpm themes:check && pnpm format:check && pnpm lint:quiet && pnpm type-check",
-    "publish:sdk": "cd packages/addon-sdk && npm publish --access public",
-    "publish:ui": "cd packages/ui && npm publish --access public",
-    "publish:addon-dev-tools": "cd packages/addon-dev-tools && npm publish --access public",
     "addon:create": "cd packages/addon-dev-tools && node cli.js create",
     "addon:dev": "cd packages/addon-dev-tools && node dev-server.js"
   },

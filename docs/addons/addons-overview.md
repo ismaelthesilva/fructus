@@ -1,19 +1,19 @@
-Wealthfolio addons are TypeScript modules that extend the application's
+Fructus addons are TypeScript modules that extend the application's
 functionality. This guide covers how to build, test, and distribute addons.
 
 **New to addon development?** Start with our
 [Quick Start Guide](/docs/addons/getting-started) to create your first addon.
 
-## What are Wealthfolio Addons?
+## What are Fructus Addons?
 
-Addons are TypeScript/React-based extensions that provide access to
-Wealthfolio's financial data and UI system.
+Addons are TypeScript/React-based extensions that provide access to Fructus's
+financial data and UI system.
 
 **Technical Foundation** Each addon is a JavaScript function that receives an
 `AddonContext` object with access to APIs, UI components, and event system.
 
 **Integration Capabilities** Addons can register new navigation items, routes,
-and components that integrate directly into Wealthfolio's interface.
+and components that integrate directly into Fructus's interface.
 
 **Development Environment** Built with TypeScript, React, and modern web APIs.
 Includes hot-reload development server and comprehensive type definitions.
@@ -22,7 +22,7 @@ Includes hot-reload development server and comprehensive type definitions.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Wealthfolio Host Application                 │
+│                    Fructus Host Application                 │
 ├─────────────────────────────────────────────────────────────────┤
 │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  │
 │  │  Addon Runtime  │  │  Permission     │  │   API Bridge    │  │
@@ -207,7 +207,7 @@ The development tools include a hot-reload server:
 npm run dev:server
 
 # Available on localhost:3001
-# Auto-discovered by Wealthfolio
+# Auto-discovered by Fructus
 ```
 
 ```
@@ -219,9 +219,9 @@ Development Server Structure:
 └─ /runtime-assets/:id?generation= # Lazy asset bytes
 ```
 
-Wealthfolio 3.7 requires `@wealthfolio/addon-dev-tools` 3.7 or newer. Each
-published runtime package is an immutable generation, preventing hot reload from
-mixing asset metadata and bytes from different builds.
+Fructus 3.7 requires `@wealthfolio/addon-dev-tools` 3.7 or newer. Each published
+runtime package is an immutable generation, preventing hot reload from mixing
+asset metadata and bytes from different builds.
 
 ## Project Structure
 
@@ -342,7 +342,7 @@ await ctx.api.secrets.set("api-key", "value");
 
 ## UI Components
 
-Addons have access to Wealthfolio's UI component library:
+Addons have access to Fructus's UI component library:
 
 ```typescript
 import { Button, Card, Dialog, Input, Table } from '@wealthfolio/ui';
@@ -486,7 +486,7 @@ frame:
 ## Publishing
 
 Users can install addons directly from ZIP files. To publish your addon in the
-Wealthfolio Store, contact **support@wealthfolio.app**.
+Fructus Store, contact **support@wealthfolio.app**.
 
 ## Quick Start
 

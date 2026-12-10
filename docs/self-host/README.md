@@ -1,11 +1,12 @@
-# Self-Hosting Wealthfolio
+# Self-Hosting Fructus
 
-Wealthfolio ships an official Docker image so you can run the web edition on
-your own hardware.
+Fructus ships an official Docker image so you can run the web edition on your
+own hardware.
 
-For more documentation, including platform setup, configuration, reverse
-proxies, and troubleshooting, see the
-**[full self-hosting guides on the Wealthfolio website](https://wealthfolio.app/docs/guide/self-hosting/)**.
+The upstream project's self-hosting guides (platform setup, configuration,
+reverse proxies, troubleshooting) mostly still apply:
+[wealthfolio.app/docs/guide/self-hosting](https://wealthfolio.app/docs/guide/self-hosting/).
+Image names, container names and the default database file differ in Fructus.
 
 This guide covers shared deployment configuration. Platform-specific pointers
 are below; artifacts such as the Unraid Community Apps template live in their
@@ -13,28 +14,26 @@ own repositories.
 
 ## Image
 
-Multi-arch (`linux/amd64`, `linux/arm64`), published on every `v*.*.*` tag:
+Multi-arch (`linux/amd64`, `linux/arm64`), published to GHCR on every `v*.*.*`
+tag of the Fructus repository:
 
-| Registry   | Image                                         |
-| ---------- | --------------------------------------------- |
-| Docker Hub | `wealthfolio/wealthfolio:latest` _(primary)_  |
-| Docker Hub | `afadil/wealthfolio:latest` _(legacy mirror)_ |
-| GHCR       | `ghcr.io/wealthfolio/wealthfolio:latest`      |
+| Registry | Image                                   |
+| -------- | --------------------------------------- |
+| GHCR     | `ghcr.io/ismaelthesilva/fructus:latest` |
 
 ```bash
-docker pull wealthfolio/wealthfolio:latest
+docker pull ghcr.io/ismaelthesilva/fructus:latest
 ```
 
-Existing deployments that pin `afadil/wealthfolio:latest` keep working — both
-Docker Hub repos receive the same multi-arch build from CI. New deployments
-should prefer `wealthfolio/wealthfolio`.
+To serve the app under a subpath such as `https://example.com/fructus`, see
+[subpath-proxy.md](subpath-proxy.md).
 
 ## Reverse proxies and profile startup
 
 Serve the frontend and API through the same public URL. Set
 `WF_CORS_ALLOW_ORIGINS` to that HTTP(S) origin, including any nonstandard port,
-for example `https://wealthfolio.example.com:8443` (no path or trailing slash).
-Keep this setting explicit even when the proxy handles authentication.
+for example `https://fructus.example.com:8443` (no path or trailing slash). Keep
+this setting explicit even when the proxy handles authentication.
 
 Profile requests accept a browser origin that matches the forwarded `Host`, or
 an explicit origin in `WF_CORS_ALLOW_ORIGINS`. This lets proxies rewrite `Host`
@@ -157,13 +156,13 @@ Keep any existing `WF_SECRET_FILE` and legacy `WF_ADDONS_DIR` overrides when
 upgrading.
 
 For Docker, keep the container directory at `/data` and select host storage
-through its volume mapping. The image retains `WF_DB_PATH=/data/wealthfolio.db`.
-The supplied Compose files forward `WF_DATA_DIR` and `WF_DB_PATH` from
+through its volume mapping. The image retains `WF_DB_PATH=/data/fructus.db`. The
+supplied Compose files forward `WF_DATA_DIR` and `WF_DB_PATH` from
 `.env.docker`, preserving that legacy database default and leaving `WF_DATA_DIR`
 empty unless explicitly set. An explicitly empty `WF_DB_PATH=` is honored when
 opting into `WF_DATA_DIR`; the legacy candidate then becomes `<root>/app.db`.
 Keep the existing legacy database filename when first adopting an installation,
-so `/data/wealthfolio.db` is not missed by switching to `/data/app.db`.
+so `/data/fructus.db` is not missed by switching to `/data/app.db`.
 
 To select a different container root, update `WF_DATA_DIR` and point
 `WF_DB_PATH` into it, or clear the database path intentionally. Ensure that root
@@ -398,12 +397,12 @@ existing-installation steps instead.
 ### Enable encryption on an existing installation
 
 **1. Stop the server and close external SQLite tools.** Conversion replaces the
-database file. Wealthfolio holds an OS-backed `<database-path>.lock` ownership
-lock for the server lifetime and throughout conversion, so maintenance against a
+database file. Fructus holds an OS-backed `<database-path>.lock` ownership lock
+for the server lifetime and throughout conversion, so maintenance against a
 running instance is rejected before cleanup or migration. External SQLite tools
-and older Wealthfolio versions do not honor this lock and must be stopped
-manually. Keep the lock file in the shared data volume and do not delete it; the
-OS releases the lock when its process exits, including after a crash. If the
+and older Fructus versions do not honor this lock and must be stopped manually.
+Keep the lock file in the shared data volume and do not delete it; the OS
+releases the lock when its process exits, including after a crash. If the
 database filename is a symbolic link, use the real database path for conversion;
 maintenance refuses to replace the link itself.
 
@@ -459,12 +458,12 @@ With plain Docker, run a one-shot container over the same volume and the same
 database the server cannot open:
 
 ```bash
-docker run --rm -v wealthfolio-data:/data -e WF_SECRET_KEY='<your-secret>' wealthfolio/wealthfolio:latest wealthfolio-server db encrypt
+docker run --rm -v fructus-data:/data -e WF_SECRET_KEY='<your-secret>' wealthfolio/wealthfolio:latest wealthfolio-server db encrypt
 ```
 
-Expect `Database at /data/wealthfolio.db is now encrypted`. The command refuses
-to run when there is no database at `WF_DB_PATH` instead of creating an empty
-one, so a mistyped path or an unmounted volume is a clear error rather than a
+Expect `Database at /data/fructus.db is now encrypted`. The command refuses to
+run when there is no database at `WF_DB_PATH` instead of creating an empty one,
+so a mistyped path or an unmounted volume is a clear error rather than a
 silently empty database. Allow space for at least three additional
 database-sized copies, plus WAL and filesystem headroom, on the volume while it
 runs. Before replacement, the command requires free space for a rollback copy

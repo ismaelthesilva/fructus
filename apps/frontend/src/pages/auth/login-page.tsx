@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { SSO_REDIRECT_GUARD_STORAGE_KEY, useAuth } from "@/context/auth-context";
 import {
   ApplicationShell,
@@ -13,7 +14,7 @@ import {
 import { FormEvent, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const SSO_LOGIN_URL = "/api/v1/auth/oidc/login";
+const SSO_LOGIN_URL = appUrl("/api/v1/auth/oidc/login");
 
 /**
  * Arm the one-shot redirect guard before navigating. Returns false when the
@@ -75,13 +76,13 @@ export function LoginPage() {
           <CardHeader className="space-y-4 text-center">
             <div className="flex justify-center">
               <img
-                src="/logo-vantage.png"
+                src={appUrl("/logo-vantage.png")}
                 alt={t("auth:login.logoAlt")}
                 className="h-16 w-16 sm:h-20 sm:w-20"
               />
             </div>
             <div className="space-y-2">
-              <CardTitle>Wealthfolio</CardTitle>
+              <CardTitle>Fructus</CardTitle>
               <CardDescription>{t("auth:login.description")}</CardDescription>
             </div>
           </CardHeader>

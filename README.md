@@ -1,71 +1,37 @@
 <div align="center">
-  <a href="https://github.com/wealthfolio/wealthfolio">
-    <img src="assets/brand/icon.png" alt="Logo" width="80" height="80">
-  </a>
+  <img src="assets/brand/icon.png" alt="Fructus logo (provisional)" width="80" height="80">
 
-  <h3 align="center">Wealthfolio</h3>
+  <h3 align="center">Fructus</h3>
 
   <p align="center">
-    The open-source, private portfolio tracker — investments, net worth, spending, and simulations.
+    A private, local-first app for personal finance and investments — multi-currency,
+    spending and income, and portfolio tracking.
     <br />
-    Local-first: your data lives on your device.
     <br />
-    <br />
-    <a href="https://wealthfolio.app?utm_source=github&utm_medium=readme">Website</a>
+    <a href="https://ismaelsilva.com/fructus">Website</a>
     ·
-    <a href="https://discord.gg/WDMCY6aPWK">Discord</a>
+    <a href="https://github.com/ismaelthesilva/fructus/issues">Issues</a>
     ·
-    <a href="https://x.com/intent/follow?screen_name=WealthfolioApp">Twitter</a>
-    ·
-    <a href="https://github.com/wealthfolio/wealthfolio/releases">Releases</a>
-  </p>
-
-  <p align="center">
-    <a href="https://wealthfolio.app/download?utm_source=github&utm_medium=readme&utm_campaign=cta"><strong>⬇️&nbsp;&nbsp;Download for macOS · Windows · Linux</strong></a>
-    &nbsp;·&nbsp;
-    <a href="https://apps.apple.com/us/app/wealthfolio-private-finance/id6732888445">📱&nbsp;iOS&nbsp;App</a>
-    &nbsp;·&nbsp;
-    <a href="https://play.google.com/store/apps/details?id=com.teymz.wealthfolio">🤖&nbsp;Android&nbsp;App</a>
-    &nbsp;·&nbsp;
-    <a href="https://wealthfolio.app/docs/guide/self-hosting/docker?utm_source=github&utm_medium=readme">🐳&nbsp;Docker</a>
+    <a href="https://github.com/ismaelthesilva/fructus">Source code</a>
   </p>
 </div>
-<div align="center">
 
-[<img src="./apps/frontend/public/button-buy-me-a-coffee.png" width="180" alt="Buy me a coffee button"/>](https://www.buymeacoffee.com/afadil)
-
-</div>
-
-<div align="center">
-<a href="https://news.ycombinator.com/item?id=41465735">
-  <img
-    alt="Featured on Hacker News"
-    src="https://hackerbadge.now.sh/api?id=41465735"
-    style="width: 250px; height: 55px;" width="250" height="55"
-  />
-</a>
-  <a href="https://www.producthunt.com/posts/wealthfolio?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_souce=badge-wealthfolio" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=461640&amp;theme=light" alt="Wealthfolio - A beautiful, local-first personal finance tracker | Product Hunt" class="h-[55px] w-[250px]" width="250" height="55"></a>
-
-  <a href="https://trendshift.io/repositories/11701" target="_blank">
-  <img src="https://trendshift.io/api/badge/repositories/11701" alt="wealthfolio%2Fwealthfolio | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
-
-</div>
+> **Based on [Wealthfolio](https://github.com/wealthfolio/wealthfolio).**
+> Fructus is a modified fork of Wealthfolio, licensed under the
+> [GNU AGPL-3.0](LICENSE). It is not affiliated with or endorsed by the
+> Wealthfolio project. Wealthfolio is a trademark of Teymz Inc. See
+> [NOTICE.md](NOTICE.md) for the list of modifications and
+> [TRADEMARKS.md](TRADEMARKS.md) for the upstream trademark policy.
 
 ## Introduction
 
-**Wealthfolio** is an open-source, private portfolio tracker — investments, net
+**Fructus** is an open-source, private portfolio tracker — investments, net
 worth, spending, and simulations. All your data is stored locally on your
 device: no cloud database, no account required, free forever.
 
-For automatic brokerage syncing (30+ institutions, read-only) and encrypted
-multi-device sync, there's
-**[Wealthfolio Connect](https://wealthfolio.app/connect?utm_source=github&utm_medium=readme)**
-— an optional subscription that covers the real cost of the brokerage data
-connections. The app never requires it: manual tracking and CSV import are free,
-forever.
-
-Visit the website at
-[wealthfolio.app](https://wealthfolio.app/?utm_source=github&utm_medium=readme).
+Fructus does not use the upstream Wealthfolio Connect cloud service: it is
+hidden in this build (see `VITE_ENABLE_CONNECT`). Manual tracking and CSV import
+work without any account.
 
 ![Screenshot](apps/frontend/public/screenshot.webp)
 
@@ -89,9 +55,6 @@ Visit the website at
   through MCP
 - **🔒 Private by Design** - All data stored locally, with optional database
   encryption, app lock, and separate profiles
-- **🔄 Optional Broker Sync** - Auto-sync 30+ brokerages with
-  [Wealthfolio Connect](https://wealthfolio.app/connect?utm_source=github&utm_medium=readme)
-  (read-only, entirely optional)
 - **🧩 Extensible** - Powerful addon system for custom functionality
 - **🌍 Multi-Currency** - Support for multiple currencies with exchange rate
   management
@@ -100,15 +63,15 @@ Visit the website at
 - **📱 Cross-Platform** - Desktop (Windows, macOS, Linux), iOS, Android, and
   self-hosted Docker/web
 
-Wealthfolio requires macOS 12 or newer, iOS/iPadOS 16 or newer, or Android 7.0
-or newer. macOS 12 installations should apply current macOS and Safari updates
-so the system WKWebView meets the Safari 16 browser floor. Windows uses the
+Fructus requires macOS 12 or newer, iOS/iPadOS 16 or newer, or Android 7.0 or
+newer. macOS 12 installations should apply current macOS and Safari updates so
+the system WKWebView meets the Safari 16 browser floor. Windows uses the
 evergreen WebView2 runtime; Linux and self-hosted installations should keep
 WebKitGTK or their browser updated.
 
 ### 🧩 Addon System
 
-Wealthfolio features a powerful addon system that allows developers to extend
+Fructus features a powerful addon system that allows developers to extend
 functionality:
 
 - **🔌 Easy Development** - TypeScript SDK with full type safety and hot reload
@@ -204,8 +167,8 @@ of the one in `rust-toolchain.toml`.
 1. **Clone the repository**:
 
    ```bash
-   git clone https://github.com/wealthfolio/wealthfolio.git
-   cd wealthfolio
+   git clone https://github.com/ismaelthesilva/fructus.git
+   cd fructus
    ```
 
 2. **Install dependencies using pnpm**:
@@ -226,14 +189,15 @@ of the one in `rust-toolchain.toml`.
    cp .env.example .env
    ```
 
-   For optional Connect setup, see
-   [Wealthfolio Connect in source builds](docs/connect-source-builds.md#desktop).
+   The upstream Wealthfolio Connect service is hidden unless you build with
+   `VITE_ENABLE_CONNECT=true` (see
+   [Wealthfolio Connect in source builds](docs/connect-source-builds.md#desktop)).
 
    Desktop development uses a separate application identity and profile
    directory. On macOS, the default layout is:
 
    ```text
-   ~/Library/Application Support/com.teymz.wealthfolio.dev/
+   ~/Library/Application Support/com.ismaelsilva.fructus.dev/
    ├── profiles.json
    └── profiles/<uuid>/app.db
    ```
@@ -256,9 +220,9 @@ pnpm tauri dev
 ```
 
 The command automatically applies `apps/tauri/tauri.dev.conf.json`, which sets
-`com.teymz.wealthfolio.dev` and `Wealthfolio (Development)`. This identity
-remains in effect when additional `--config` overrides are supplied, including
-when running `pnpm tauri dev --release`. Production builds (`pnpm tauri build`)
+`com.ismaelsilva.fructus.dev` and `Fructus (Development)`. This identity remains
+in effect when additional `--config` overrides are supplied, including when
+running `pnpm tauri dev --release`. Production builds (`pnpm tauri build`)
 retain the production identity. For an isolated packaged debug build, select the
 same configuration explicitly:
 
@@ -283,7 +247,7 @@ If a package manager delivers updates, set `WEALTHFOLIO_UPDATE_EXPLANATION` to
 the message users should see when building:
 
 ```bash
-WEALTHFOLIO_UPDATE_EXPLANATION="Update Wealthfolio with your package manager." pnpm tauri build
+WEALTHFOLIO_UPDATE_EXPLANATION="Update Fructus with your package manager." pnpm tauri build
 ```
 
 The desktop app still announces new releases with their notes, but shows this
@@ -367,7 +331,7 @@ All configuration is done via environment variables in `.env.web`.
   for Docker and upgrade behavior.
 - `WF_CORS_ALLOW_ORIGINS` - Comma-separated list of allowed CORS origins
   (default: `*`). **Required when auth is enabled** — wildcard `*` is rejected.
-  - Example: `https://wealthfolio.example.com`
+  - Example: `https://fructus.example.com`
 - `WF_REQUEST_TIMEOUT_MS` - Request timeout in milliseconds (default: `300000`)
 - `WF_STATIC_DIR` - Directory for serving static frontend assets (default:
   `dist`)
@@ -529,22 +493,18 @@ You can either pull the official Docker image or build it yourself locally.
 The latest server build is published to Docker Hub.
 
 ```bash
-docker pull wealthfolio/wealthfolio:latest
+docker pull ghcr.io/ismaelthesilva/fructus:latest
 ```
 
-After pulling, use `wealthfolio/wealthfolio:latest` in the run commands below.
-If you build the image locally, swap the image name back to `wealthfolio`.
-
-> **Legacy image:** the same build is also mirrored to `afadil/wealthfolio` so
-> existing `compose.yml` files keep working. New deployments should prefer
-> `wealthfolio/wealthfolio`.
+After pulling, use `ghcr.io/ismaelthesilva/fructus:latest` in the run commands
+below. If you build the image locally, swap the image name back to `fructus`.
 
 ### Building the Image
 
 Build the Docker image directly from source (no pre-build required):
 
 ```bash
-docker build -t wealthfolio .
+docker build -t fructus .
 ```
 
 The build process:
@@ -576,7 +536,7 @@ HASH=$(printf 'your-password' | argon2 yoursalt16chars! -id -e)
 
 cat > .env.docker << EOF
 WF_LISTEN_ADDR=0.0.0.0:8088
-WF_DB_PATH=/data/wealthfolio.db
+WF_DB_PATH=/data/fructus.db
 WF_SECRET_KEY='${SECRET}'
 WF_AUTH_PASSWORD_HASH='${HASH}'
 WF_CORS_ALLOW_ORIGINS=http://localhost:8088
@@ -586,7 +546,7 @@ EOF
 ```
 
 Set `WF_CORS_ALLOW_ORIGINS` to the exact URL you will use in your browser, such
-as `http://192.168.1.10:8088` or `https://wealthfolio.example.com`.
+as `http://192.168.1.10:8088` or `https://fructus.example.com`.
 
 **Option 2: Use inline environment variables** (simpler for testing):
 
@@ -594,8 +554,9 @@ See examples below for inline configuration.
 
 ### Running the Container
 
-All examples below use the published image (`wealthfolio/wealthfolio:latest`).
-If you built locally, substitute your local tag (e.g., `wealthfolio`).
+All examples below use the published image
+(`ghcr.io/ismaelthesilva/fructus:latest`). If you built locally, substitute your
+local tag (e.g., `fructus`).
 
 **Docker Compose** (recommended):
 
@@ -617,7 +578,7 @@ docker compose --env-file .env.docker -f compose.yml -f compose.proxy.yml up -d
 ```
 
 Use this when the proxy runs on the same Docker network and forwards traffic to
-`http://wealthfolio:8088`.
+`http://fructus:8088`.
 
 Set `WF_CORS_ALLOW_ORIGINS` to the public HTTP(S) origin, including any custom
 port. Profile startup accepts that explicit origin even if the proxy rewrites
@@ -635,7 +596,7 @@ HASH=$(printf 'your-password' | argon2 yoursalt16chars! -id -e)
 
 cat > .env.docker-run << EOF
 WF_LISTEN_ADDR=0.0.0.0:8088
-WF_DB_PATH=/data/wealthfolio.db
+WF_DB_PATH=/data/fructus.db
 WF_SECRET_KEY=${SECRET}
 WF_AUTH_PASSWORD_HASH=${HASH}
 WF_CORS_ALLOW_ORIGINS=http://localhost:8088
@@ -646,55 +607,55 @@ EOF
 
 ```bash
 docker run --rm -d \
-  --name wealthfolio \
+  --name fructus \
   --env-file .env.docker-run \
   -p 8088:8088 \
-  -v wealthfolio-data:/data \
-  wealthfolio/wealthfolio:latest
+  -v fructus-data:/data \
+  ghcr.io/ismaelthesilva/fructus:latest
 ```
 
 **Basic usage** (inline environment variables, testing only):
 
 ```bash
 docker run --rm -d \
-  --name wealthfolio \
+  --name fructus \
   -e WF_LISTEN_ADDR=0.0.0.0:8088 \
-  -e WF_DB_PATH=/data/wealthfolio.db \
+  -e WF_DB_PATH=/data/fructus.db \
   -e WF_SECRET_KEY="$(openssl rand -base64 32)" \
   -e WF_AUTH_REQUIRED=false \
   -p 8088:8088 \
-  -v wealthfolio-data:/data \
-  wealthfolio/wealthfolio:latest
+  -v fructus-data:/data \
+  ghcr.io/ismaelthesilva/fructus:latest
 ```
 
 **Development mode** (with CORS for local Vite dev server, no built-in auth):
 
 ```bash
 docker run --rm -it \
-  --name wealthfolio \
+  --name fructus \
   -e WF_LISTEN_ADDR=0.0.0.0:8088 \
-  -e WF_DB_PATH=/data/wealthfolio.db \
+  -e WF_DB_PATH=/data/fructus.db \
   -e WF_CORS_ALLOW_ORIGINS=http://localhost:1420 \
   -e WF_SECRET_KEY="$(openssl rand -base64 32)" \
   -e WF_AUTH_REQUIRED=false \
   -p 8088:8088 \
-  -v wealthfolio-data:/data \
-  wealthfolio/wealthfolio:latest
+  -v fructus-data:/data \
+  ghcr.io/ismaelthesilva/fructus:latest
 ```
 
 **Production with encryption** (recommended):
 
 ```bash
 docker run --rm -d \
-  --name wealthfolio \
+  --name fructus \
   -e WF_LISTEN_ADDR=0.0.0.0:8088 \
-  -e WF_DB_PATH=/data/wealthfolio.db \
+  -e WF_DB_PATH=/data/fructus.db \
   -e WF_SECRET_KEY="$(openssl rand -base64 32)" \
   -e WF_AUTH_PASSWORD_HASH="$(printf 'your-password' | argon2 yoursalt16chars! -id -e)" \
-  -e WF_CORS_ALLOW_ORIGINS=https://wealthfolio.example.com \
+  -e WF_CORS_ALLOW_ORIGINS=https://fructus.example.com \
   -p 8088:8088 \
-  -v wealthfolio-data:/data \
-  wealthfolio/wealthfolio:latest
+  -v fructus-data:/data \
+  ghcr.io/ismaelthesilva/fructus:latest
 ```
 
 ### Environment Variables
@@ -704,7 +665,7 @@ The container supports all `WF_*` environment variables documented in the
 
 - `WF_LISTEN_ADDR` - Bind address (**must use `0.0.0.0:PORT` for Docker**, not
   `127.0.0.1`)
-- `WF_DB_PATH` - Database path (typically `/data/wealthfolio.db`)
+- `WF_DB_PATH` - Database path (typically `/data/fructus.db`)
 - `WF_CORS_ALLOW_ORIGINS` - CORS origins (set for dev/frontend access)
 - `WF_SECRET_KEY` - 32-byte key used for secrets encryption and JWT signing
   (required unless `WF_SECRET_KEY_FILE` is set)
@@ -724,7 +685,7 @@ Existing-file updates retain their previous in-place write behavior and are not
 crash-atomic.
 
 - `/data` - Persistent storage for database and secrets
-  - Database: `/data/wealthfolio.db`
+  - Database: `/data/fructus.db`
   - Secrets: `/data/secrets.json` (encrypted with `WF_SECRET_KEY`)
 
 ### Ports
@@ -763,13 +724,13 @@ steps and provides an isolated environment with all necessary dependencies.
 
 1. **Clone the repository** (if you haven't already):
    ```bash
-   git clone https://github.com/wealthfolio/wealthfolio.git
-   cd wealthfolio
+   git clone https://github.com/ismaelthesilva/fructus.git
+   cd fructus
    ```
 2. **Open in VS Code**:
    - Open VS Code
    - Go to File > Open Folder
-   - Select the wealthfolio directory
+   - Select the fructus directory
 
 3. **Launch DevContainer**:
    - Press `F1` or `Ctrl+Shift+P`
@@ -786,7 +747,7 @@ steps and provides an isolated environment with all necessary dependencies.
 
 ## Addon Development
 
-Wealthfolio supports a powerful addon ecosystem that allows developers to extend
+Fructus supports a powerful addon ecosystem that allows developers to extend
 functionality with custom features.
 
 ### Quick Start with Addons
@@ -805,7 +766,7 @@ functionality with custom features.
    npm run dev:server
    ```
 
-3. **Start Wealthfolio in addon development mode** (in another terminal):
+3. **Start Fructus in addon development mode** (in another terminal):
    ```bash
    VITE_ENABLE_ADDON_DEV_MODE=true pnpm tauri dev
    ```
@@ -882,7 +843,7 @@ for maintained addon examples including:
 ## Folder Structure
 
 ```
-wealthfolio/
+fructus/
 ├── apps/                        # Application packages
 │   ├── frontend/                # React frontend application
 │   │   ├── src/                 # Source code
@@ -978,8 +939,8 @@ Addons operate under a comprehensive permission system:
 ## Contributing
 
 Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to
-report bugs, suggest features, and submit code. All contributions require
-agreeing to the [Contributor License Agreement](CLA.md).
+report bugs, suggest features, and submit code. All contributions require under
+the project's AGPL-3.0 license (see [CLA.md](CLA.md)).
 
 ## License
 
@@ -994,8 +955,4 @@ Brand assets in `assets/brand/` are trademarks; see
 Wealthfolio and the Wealthfolio logo are trademarks of Teymz Inc. The code is
 licensed under AGPL-3.0; trademarks are not granted under that license.
 
-## 🌟 Star History
-
-## [![Star History Chart](https://api.star-history.com/svg?repos=wealthfolio/wealthfolio&type=Timeline)](https://star-history.com/#wealthfolio/wealthfolio&Date)
-
-Enjoy managing your wealth with **Wealthfolio**! 🚀
+Enjoy managing your wealth with **Fructus**! 🚀

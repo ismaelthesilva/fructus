@@ -91,7 +91,7 @@ Include that file in your existing `server` block. Define the upstream in the
 
 ```nginx
 upstream wealthfolio_backend {
-    server wealthfolio:8088;
+    server fructus:8088;
 }
 ```
 

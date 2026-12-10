@@ -1,4 +1,4 @@
-# Wealthfolio - Development overrides
+# Fructus - Development overrides
 #
 # Usage: docker compose --env-file .env.docker -f compose.yml -f compose.dev.yml up
 #
@@ -7,7 +7,7 @@
 #   docker compose --env-file .env.docker -f compose.yml -f compose.dev.yml up
 
 services:
-  wealthfolio:
+  fructus:
     # Build from source instead of pulling from Docker Hub
     build:
       context: .

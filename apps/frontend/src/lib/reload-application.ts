@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 let executed = false;
 let deferred = false;
 let pending = false;
@@ -11,7 +12,7 @@ export function reloadApplication(options: { dashboard?: boolean } = {}) {
   if (!deferred) dashboard ||= options.dashboard === true;
   if (deferred) return;
   executed = true;
-  if (dashboard) window.location.replace("/");
+  if (dashboard) window.location.replace(appUrl("/"));
   else window.location.reload();
 }
 

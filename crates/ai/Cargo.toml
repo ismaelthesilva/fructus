@@ -3,9 +3,9 @@ name = "wealthfolio-ai"
 version.workspace = true
 edition.workspace = true
 description = "AI assistant with LLM orchestration using rig-core for Wealthfolio"
-authors = ["Aziz Fadil"]
+authors = ["Aziz Fadil", "Ismael Silva"]
 license = "AGPL-3.0"
-repository = "https://github.com/wealthfolio/wealthfolio"
+repository = "https://github.com/ismaelthesilva/fructus"
 
 [features]
 default = []

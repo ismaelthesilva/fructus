@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 description = "Runtime-neutral agent tool catalog shared by the in-app AI assistant and MCP"
 license = "AGPL-3.0"
-repository = "https://github.com/wealthfolio/wealthfolio"
+repository = "https://github.com/ismaelthesilva/fructus"
 
 [features]
 test-utils = []

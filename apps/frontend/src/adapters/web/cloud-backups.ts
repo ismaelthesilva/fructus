@@ -1,8 +1,9 @@
+import { appUrl } from "@/lib/base-path";
 import { profileFetch } from "@/features/profiles/session";
 import type { BackupImportPreview } from "../types";
 export const downloadCloudBackup = async (backupId: string): Promise<boolean> => {
   const response = await profileFetch(
-    `/api/v1/cloud-backups/${encodeURIComponent(backupId)}/package`,
+    appUrl(`/api/v1/cloud-backups/${encodeURIComponent(backupId)}/package`),
     { credentials: "same-origin" },
   );
   if (!response.ok) throw new Error("Cloud recovery package download failed");

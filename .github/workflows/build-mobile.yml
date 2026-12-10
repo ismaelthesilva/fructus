@@ -51,11 +51,11 @@ jobs:
           --locked
       - name: Upload simulator archive
         run:
-          tar -czf "$RUNNER_TEMP/wealthfolio-ios-simulator.tar.gz" -C apps/tauri/gen/apple/build
+          tar -czf "$RUNNER_TEMP/fructus-ios-simulator.tar.gz" -C apps/tauri/gen/apple/build
           wealthfolio-app_iOS.xcarchive
       - uses: actions/upload-artifact@v4
         with:
-          name: wealthfolio-ios-simulator-${{ github.sha }}
-          path: ${{ runner.temp }}/wealthfolio-ios-simulator.tar.gz
+          name: fructus-ios-simulator-${{ github.sha }}
+          path: ${{ runner.temp }}/fructus-ios-simulator.tar.gz
           if-no-files-found: error
           retention-days: 7

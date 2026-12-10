@@ -47,6 +47,8 @@ const intendedMixedImports = [
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  // Subpath hosting (e.g. VITE_BASE_PATH=/fructus/). Defaults to the domain root.
+  base: process.env.VITE_BASE_PATH ?? "/",
   envDir: "../..",
   plugins: [react(), tailwindcss()],
   publicDir: "public",

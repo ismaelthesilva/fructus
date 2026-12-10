@@ -1,7 +1,6 @@
 # Addon Development Packages
 
-A comprehensive guide to the packages available for developing Wealthfolio
-addons.
+A comprehensive guide to the packages available for developing Fructus addons.
 
 ## Core Packages
 
@@ -48,7 +47,7 @@ npm install @wealthfolio/ui
 
 **What it provides:**
 
-- Pre-built UI components consistent with Wealthfolio's design
+- Pre-built UI components consistent with Fructus's design
 - Radix UI primitives
 - Tailwind CSS utilities
 - Financial-specific components
@@ -328,7 +327,7 @@ Template for addon package.json:
 {
   "name": "my-addon",
   "version": "1.0.0",
-  "description": "My Wealthfolio addon",
+  "description": "My Fructus addon",
   "type": "module",
   "main": "dist/addon.js",
   "keywords": ["wealthfolio", "addon"],
@@ -409,23 +408,23 @@ export default defineConfig({
 
 Always use compatible versions:
 
-| SDK Version | Wealthfolio Version | React Version |
-| ----------- | ------------------- | ------------- |
-| 3.8.x       | 3.8.0+              | ^19.2.4       |
-| 3.7.x       | 3.7.0+              | ^19.2.4       |
-| 3.6.x       | 3.6.0+              | ^19.2.4       |
+| SDK Version | Fructus Version | React Version |
+| ----------- | --------------- | ------------- |
+| 3.8.x       | 3.8.0+          | ^19.2.4       |
+| 3.7.x       | 3.7.0+          | ^19.2.4       |
+| 3.6.x       | 3.6.0+          | ^19.2.4       |
 
 ### Breaking Changes
 
 Major version increments indicate breaking changes:
 
-- Addons using `ctx.assets` require SDK and Wealthfolio 3.7 or newer.
-- Existing v3.6 addons remain supported by Wealthfolio 3.7.
+- Addons using `ctx.assets` require SDK and Fructus 3.7 or newer.
+- Existing v3.6 addons remain supported by Fructus 3.7.
 
 ## Packaged Asset Support
 
-Wealthfolio indexes files below `assets/**` and `dist/assets/**` without an
-`assets` manifest field. Use `ctx.assets.getBlob(path)` for bytes and
+Fructus indexes files below `assets/**` and `dist/assets/**` without an `assets`
+manifest field. Use `ctx.assets.getBlob(path)` for bytes and
 `ctx.assets.getUrl(path)` for images, fonts, media, and Wasm-compatible Blob
 URLs. Local CSS `url(...)` references are rewritten automatically.
 
@@ -498,7 +497,7 @@ The development server automatically:
 
 1. **Watches for file changes** in your addon source code
 2. **Rebuilds the addon** when changes are detected
-3. **Notifies Wealthfolio** to reload the addon
+3. **Notifies Fructus** to reload the addon
 4. **Preserves application state** where possible
 
 **Supported file types:**
@@ -514,7 +513,7 @@ The development server runs on port 3001 by default. The host discovers it via
 `/health`, loads one coherent `/runtime-package` generation, and lazily requests
 asset bytes from that same generation.
 
-Use `@wealthfolio/addon-dev-tools` 3.7 or newer with Wealthfolio 3.7.
+Use `@wealthfolio/addon-dev-tools` 3.7 or newer with Fructus 3.7.
 
 #### Package.json Scripts
 
@@ -537,13 +536,13 @@ Standard development scripts setup:
 **Instant Feedback:**
 
 - Component changes reflect immediately
-- No need to manually reload Wealthfolio
+- No need to manually reload Fructus
 - Preserves addon state when possible
 
 **Error Handling:**
 
 - Build errors shown in terminal
-- Runtime errors displayed in Wealthfolio dev console
+- Runtime errors displayed in Fructus dev console
 - Graceful fallback on reload failures
 
 **Development Utilities:**
@@ -563,11 +562,11 @@ __ADDON_DEV__.discoverAddons(); // Force addon discovery
    npm run dev:server
    ```
 
-2. **Open Wealthfolio** - addons are auto-discovered
+2. **Open Fructus** - addons are auto-discovered
 
 3. **Make changes** to your addon code
 
-4. **See changes instantly** in Wealthfolio
+4. **See changes instantly** in Fructus
 
 5. **Check terminal** for build status and errors
 
@@ -598,13 +597,13 @@ kill -9 <PID>
 
 **Hot reload not working:**
 
-Wealthfolio 3.7 requires `@wealthfolio/addon-dev-tools` 3.7 or newer. A 404/405
-for `/runtime-package` means the running development server must be upgraded and
+Fructus 3.7 requires `@wealthfolio/addon-dev-tools` 3.7 or newer. A 404/405 for
+`/runtime-package` means the running development server must be upgraded and
 restarted. Runtime packages are immutable generation snapshots; the server
 retains the four most recent generations for lazy asset requests.
 
 ```bash
-# Check Wealthfolio console for discovery logs
+# Check Fructus console for discovery logs
 # Verify addon manifest is valid
 cat manifest.json | jq .
 

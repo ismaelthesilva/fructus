@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { isWeb } from "@/adapters";
 import { isAppleDevice } from "@/lib/device-utils";
 import { useAuth } from "@/context/auth-context";
@@ -17,6 +18,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useLocation } from "react-router-dom";
 import { type NavLink, type NavigationProps, isPathActive } from "./app-navigation";
+import { CONNECT_UI_ENABLED } from "@/lib/connect-config";
 import { ConnectNavItem } from "./connect-nav-item";
 import { resolveNavigationIcon } from "./navigation-icons";
 
@@ -72,7 +74,7 @@ export function AppSidebar({ navigation }: AppSidebarProps) {
                           : "motion-safe:[transform:rotateY(0deg)] motion-safe:group-hover/logo:[transform:rotateY(0deg)_rotate(90deg)]",
                       )}
                       aria-hidden="true"
-                      src="/logo.png"
+                      src={appUrl("/logo.png")}
                     />
                   </Link>
 
@@ -85,7 +87,7 @@ export function AppSidebar({ navigation }: AppSidebarProps) {
                       },
                     )}
                   >
-                    Wealthfolio
+                    Fructus
                   </span>
                 </div>
 
@@ -157,7 +159,7 @@ export function AppSidebar({ navigation }: AppSidebarProps) {
             </div>
 
             <div className="flex shrink-0 flex-col p-2">
-              <ConnectNavItem collapsed={collapsed} />
+              {CONNECT_UI_ENABLED && <ConnectNavItem collapsed={collapsed} />}
               {navigation?.secondary?.map((item) => (
                 <NavItem key={item.title} item={item} collapsed={collapsed} />
               ))}

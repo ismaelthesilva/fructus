@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@wealthfolio/ui";
 import { useEffect, useState } from "react";
@@ -6,7 +7,6 @@ import { useTranslation } from "react-i18next";
 import { getAppInfo } from "@/adapters";
 import { ExternalLink } from "@/components/external-link";
 import { usePlatform } from "@/hooks/use-platform";
-import { useCheckForUpdates } from "@/hooks/use-updater";
 import { Button } from "@wealthfolio/ui/components/ui/button";
 import {
   Card,
@@ -27,7 +27,6 @@ export default function AboutSettingsPage() {
   const [dbPath, setDbPath] = useState<string>("");
   const [logsDir, setLogsDir] = useState<string>("");
   const { isMobile } = usePlatform();
-  const checkUpdateMutation = useCheckForUpdates();
 
   useEffect(() => {
     // Use unified command for both desktop and web
@@ -45,12 +44,6 @@ export default function AboutSettingsPage() {
       });
     }
   }, [isMobile]);
-
-  const handleCheckForUpdates = () => {
-    checkUpdateMutation.mutate();
-  };
-
-  const isCheckingUpdate = checkUpdateMutation.isPending;
 
   const handleCopy = async (value: string, label: string) => {
     try {
@@ -80,12 +73,12 @@ export default function AboutSettingsPage() {
       <Card>
         <CardHeader className="flex flex-row items-center gap-4">
           <img
-            src="/app-icon-192.png"
+            src={appUrl("/app-icon-192.png")}
             alt={t("settings:about_logo_alt")}
             className="h-12 w-12 rounded-md shadow"
           />
           <div className="flex flex-col">
-            <CardTitle className="text-xl">Wealthfolio</CardTitle>
+            <CardTitle className="text-xl">Fructus</CardTitle>
             <CardDescription>
               {t("settings:about_version", { version: version || "N/A" })}
             </CardDescription>
@@ -95,13 +88,8 @@ export default function AboutSettingsPage() {
           <div className="space-y-4">
             <p className="text-muted-foreground text-sm">{t("settings:about_tagline")}</p>
             <div className="flex flex-wrap items-center gap-2">
-              {!isMobile && (
-                <Button size="sm" onClick={handleCheckForUpdates} disabled={isCheckingUpdate}>
-                  {t("settings:about_check_update_button")}
-                </Button>
-              )}
               <ExternalLink
-                href="https://wealthfolio.app"
+                href="https://ismaelsilva.com/fructus"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
                   "inline-flex items-center gap-2",
@@ -111,17 +99,7 @@ export default function AboutSettingsPage() {
                 {t("settings:about_website_button")}
               </ExternalLink>
               <ExternalLink
-                href="https://wealthfolio.app/docs/introduction/"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "inline-flex items-center gap-2",
-                )}
-              >
-                <Icons.FileText className="h-4 w-4" />
-                {t("settings:about_docs_button")}
-              </ExternalLink>
-              <ExternalLink
-                href="https://github.com/wealthfolio/wealthfolio"
+                href="https://github.com/ismaelthesilva/fructus"
                 className={cn(
                   buttonVariants({ variant: "outline", size: "sm" }),
                   "inline-flex items-center gap-2",
@@ -131,6 +109,23 @@ export default function AboutSettingsPage() {
                 {t("settings:about_github_button")}
               </ExternalLink>
             </div>
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              Fructus is free software under the GNU AGPL-3.0. Source code:{" "}
+              <ExternalLink
+                href="https://github.com/ismaelthesilva/fructus"
+                className="hover:text-foreground underline underline-offset-4"
+              >
+                github.com/ismaelthesilva/fructus
+              </ExternalLink>
+              . Based on{" "}
+              <ExternalLink
+                href="https://github.com/wealthfolio/wealthfolio"
+                className="hover:text-foreground underline underline-offset-4"
+              >
+                Fructus
+              </ExternalLink>
+              , © Teymz Inc. Fructus is not affiliated with or endorsed by the Fructus project.
+            </p>
           </div>
 
           {!isMobile && (
@@ -192,58 +187,17 @@ export default function AboutSettingsPage() {
 
           <Separator />
 
-          <div className="space-y-4">
-            <p className="text-muted-foreground text-sm">
-              {t("settings:about_support_message")}{" "}
-              <span className="font-mono font-semibold select-all">support@wealthfolio.app</span>
-            </p>
-            <div className="flex flex-wrap items-center gap-2">
-              <ExternalLink
-                href="mailto:support@wealthfolio.app"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "inline-flex items-center gap-2",
-                )}
-              >
-                <Icons.ExternalLink className="h-4 w-4" />
-                {t("settings:about_email_button")}
-              </ExternalLink>
-              <ExternalLink
-                href="https://github.com/wealthfolio/wealthfolio/issues"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "inline-flex items-center gap-2",
-                )}
-              >
-                <Icons.AlertCircle className="h-4 w-4" />
-                {t("settings:about_report_issue_button")}
-              </ExternalLink>
-            </div>
-
-            <Separator />
-
-            <p className="text-muted-foreground text-sm">
-              <ExternalLink
-                href="https://wealthfolio.app/legal/privacy-policy"
-                className="hover:text-foreground underline underline-offset-4"
-              >
-                {t("settings:about_privacy_policy")}
-              </ExternalLink>
-              <span className="mx-2">•</span>
-              <ExternalLink
-                href="https://wealthfolio.app/legal/terms-of-use"
-                className="hover:text-foreground underline underline-offset-4"
-              >
-                {t("settings:about_terms_of_use")}
-              </ExternalLink>
-              <span className="mx-2">•</span>
-              <ExternalLink
-                href="https://wealthfolio.app"
-                className="hover:text-foreground underline underline-offset-4"
-              >
-                {t("settings:about_website_button")}
-              </ExternalLink>
-            </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <ExternalLink
+              href="https://github.com/ismaelthesilva/fructus/issues"
+              className={cn(
+                buttonVariants({ variant: "outline", size: "sm" }),
+                "inline-flex items-center gap-2",
+              )}
+            >
+              <Icons.AlertCircle className="h-4 w-4" />
+              {t("settings:about_report_issue_button")}
+            </ExternalLink>
           </div>
         </CardContent>
       </Card>

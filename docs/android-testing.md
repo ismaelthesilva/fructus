@@ -21,8 +21,8 @@ pnpm install --frozen-lockfile
 
 [Tauri's Android prerequisites](https://v2.tauri.app/start/prerequisites/#android)
 cover the SDK, NDK, Java, Rust targets, and their environment variables; they do
-not prescribe a custom ranlib launcher. Wealthfolio has an additional native
-build requirement: [the workspace Cargo manifest](../Cargo.toml) enables
+not prescribe a custom ranlib launcher. Fructus has an additional native build
+requirement: [the workspace Cargo manifest](../Cargo.toml) enables
 `bundled-sqlcipher-vendored-openssl` on `libsqlite3-sys` for database
 encryption. This builds OpenSSL from source and requires Perl and the NDK
 toolchain.
@@ -75,7 +75,7 @@ Prefer a 16 KB system image to exercise native-library alignment;
 ```sh
 pnpm tauri android build --debug --apk --target aarch64
 adb install -r apps/tauri/gen/android/app/build/outputs/apk/universal/debug/app-universal-debug.apk
-adb shell am start -n com.teymz.wealthfolio/.MainActivity
+adb shell am start -n com.ismaelsilva.fructus/.MainActivity
 ```
 
 This APK bundles the frontend and does not need a running Vite server. It uses

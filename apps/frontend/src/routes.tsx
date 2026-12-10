@@ -1,3 +1,4 @@
+import { CONNECT_UI_ENABLED } from "@/lib/connect-config";
 import { RestoredPortfolioNotice } from "@/features/database-recovery/restored-portfolio-notice";
 import { BrowserRouter, Route, Routes, matchPath, useLocation } from "react-router-dom";
 
@@ -33,7 +34,7 @@ function AppRouteSwitch() {
       {/* <Route path="/qr-scanner" element={<QRScannerPage />} /> */}
 
       {/* Auth callback - No layout needed */}
-      <Route path="/auth/callback" element={<AuthCallbackPage />} />
+      {CONNECT_UI_ENABLED && <Route path="/auth/callback" element={<AuthCallbackPage />} />}
 
       {/* Onboarding with dedicated layout */}
       <Route path="/onboarding" element={<OnboardingLayout />}>
@@ -47,7 +48,7 @@ export function AppRoutes() {
   return (
     // Navigations render at once, not in a transition: the first tap's screen is
     // on its way (and taps are off) before a second tap can push it again.
-    <BrowserRouter useTransitions={false}>
+    <BrowserRouter basename={import.meta.env.BASE_URL} useTransitions={false}>
       <NavigationEventBridge />
       <RestoredPortfolioNotice />
       <AppRouteSwitch />

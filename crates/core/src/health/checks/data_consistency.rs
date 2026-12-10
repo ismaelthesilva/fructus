@@ -891,7 +891,7 @@ impl DataConsistencyCheck {
                 Severity::Error,
                 "Transfer date needs review",
                 "transfer dates need review",
-                "Some transfers are unclear: Wealthfolio cannot tell if money moved between your own accounts or entered/left your portfolio. Review those transfers so returns are not overstated or understated.",
+                "Some transfers are unclear: Fructus cannot tell if money moved between your own accounts or entered/left your portfolio. Review those transfers so returns are not overstated or understated.",
             ));
         }
 
@@ -1067,14 +1067,14 @@ fn value_issue_copy(issues: &[&ConsistencyIssueInfo]) -> IssueCopy {
         return IssueCopy {
             title: "Exchange rate is missing",
             plural_title: "exchange rates are missing",
-            message: "Some holdings need exchange rates before Wealthfolio can convert them to your base currency.",
+            message: "Some holdings need exchange rates before Fructus can convert them to your base currency.",
         };
     }
 
     IssueCopy {
         title: "Holding value is missing",
         plural_title: "prices or values are missing",
-        message: "Some holdings are missing a market price, manual value, or exchange rate. Add the missing data so Wealthfolio can calculate their value and returns.",
+        message: "Some holdings are missing a market price, manual value, or exchange rate. Add the missing data so Fructus can calculate their value and returns.",
     }
 }
 
@@ -1091,7 +1091,7 @@ fn basis_issue_copy(issues: &[&ConsistencyIssueInfo]) -> IssueCopy {
         return IssueCopy {
             title: "Transaction is missing a purchase price",
             plural_title: "transactions are missing purchase prices",
-            message: "Some buys or transfer-ins are missing the price paid. Add the price to each transaction so Wealthfolio can calculate cost basis, gains/losses, and returns.",
+            message: "Some buys or transfer-ins are missing the price paid. Add the price to each transaction so Fructus can calculate cost basis, gains/losses, and returns.",
         };
     }
 
@@ -1099,7 +1099,7 @@ fn basis_issue_copy(issues: &[&ConsistencyIssueInfo]) -> IssueCopy {
         return IssueCopy {
             title: "Holding is missing cost basis",
             plural_title: "holdings are missing cost basis",
-            message: "Some holdings are missing what you paid for them. Add the cost basis so Wealthfolio can calculate gains/losses and returns.",
+            message: "Some holdings are missing what you paid for them. Add the cost basis so Fructus can calculate gains/losses and returns.",
         };
     }
 
@@ -1533,7 +1533,7 @@ fn valuation_diagnostic(
     let (title, explanation) = match reason {
         ValuationIssueReason::MissingMarketQuote => (
             "No price found",
-            "Wealthfolio has no market price for this holding on or before the affected dates. \
+            "Fructus has no market price for this holding on or before the affected dates. \
              Until one is available the holding is valued at its cost; an option contract, a holding without a cost, or one whose cost has no exchange rate is left out instead. \
              Check the symbol so prices can sync, or switch the holding to manual pricing and add a price.",
         ),
@@ -1547,7 +1547,7 @@ fn valuation_diagnostic(
         ),
         ValuationIssueReason::Unavailable => (
             "Account value is missing",
-            "This account could not be valued on the affected date. Wealthfolio hides returns for that period instead of showing a misleading number.",
+            "This account could not be valued on the affected date. Fructus hides returns for that period instead of showing a misleading number.",
         ),
         ValuationIssueReason::Unknown => (
             "Holding value needs review",
@@ -1555,12 +1555,12 @@ fn valuation_diagnostic(
         ),
         ValuationIssueReason::IncompleteBasisActivity => (
             "Missing purchase price",
-            "This transaction has no price, so Wealthfolio cannot calculate what you paid or your gain/loss. \
+            "This transaction has no price, so Fructus cannot calculate what you paid or your gain/loss. \
              Add the price you paid. If the shares were free, record them as a Transfer In.",
         ),
         ValuationIssueReason::IncompleteBasisSnapshot => (
             "Missing cost basis",
-            "This holding has no cost basis, so Wealthfolio cannot calculate gain/loss. \
+            "This holding has no cost basis, so Fructus cannot calculate gain/loss. \
              Add what you paid in the holdings entry.",
         ),
     };

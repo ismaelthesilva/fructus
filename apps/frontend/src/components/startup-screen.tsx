@@ -1,3 +1,4 @@
+import { appUrl } from "@/lib/base-path";
 import { ProfileAvatar } from "@/features/profiles/profile-avatar";
 import type { ReactNode } from "react";
 import "@/features/profiles/profile-shell.css";
@@ -20,10 +21,10 @@ export function StartupScreen({ profile, message, error, children }: StartupScre
   const label =
     message ??
     (error
-      ? t("profiles.startupFailed", { defaultValue: "Couldn’t open Wealthfolio" })
+      ? t("profiles.startupFailed", { defaultValue: "Couldn’t open Fructus" })
       : identity
         ? t("profiles.openingProfile", { name: identity.name, defaultValue: "Opening {{name}}…" })
-        : t("profiles.opening", { defaultValue: "Opening Wealthfolio…" }));
+        : t("profiles.opening", { defaultValue: "Opening Fructus…" }));
   return (
     <main
       className={
@@ -47,8 +48,8 @@ export function StartupScreen({ profile, message, error, children }: StartupScre
         </span>
       ) : (
         <img
-          src="/logo-gold.png"
-          alt="Frustus"
+          src={appUrl("/logo-gold.png")}
+          alt="Fructus"
           className={`size-20 object-contain ${error ? "" : "splash-logo-pulse"}`}
         />
       )}

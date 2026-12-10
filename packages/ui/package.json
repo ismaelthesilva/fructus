@@ -31,17 +31,17 @@
     "react",
     "components"
   ],
-  "author": "Wealthfolio Team",
+  "author": "Ismael Silva (based on Wealthfolio by Teymz Inc.)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wealthfolio/wealthfolio.git",
+    "url": "https://github.com/ismaelthesilva/fructus.git",
     "directory": "packages/ui"
   },
   "bugs": {
-    "url": "https://github.com/wealthfolio/wealthfolio/issues"
+    "url": "https://github.com/ismaelthesilva/fructus/issues"
   },
-  "homepage": "https://github.com/wealthfolio/wealthfolio/tree/main/packages/ui#readme",
+  "homepage": "https://github.com/ismaelthesilva/fructus/tree/main/packages/ui#readme",
   "publishConfig": {
     "access": "public"
   },

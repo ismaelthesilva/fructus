@@ -1,19 +1,18 @@
-# Wealthfolio Addon Architecture
+# Fructus Addon Architecture
 
-A straightforward explanation of how Wealthfolio's addon system works.
+A straightforward explanation of how Fructus's addon system works.
 
-## What Are Wealthfolio Addons?
+## What Are Fructus Addons?
 
-Addons are TypeScript modules that extend Wealthfolio's functionality. Each
-addon is a JavaScript function that receives an `AddonContext` object and can
-register UI components, add navigation items, and access financial data through
-APIs.
+Addons are TypeScript modules that extend Fructus's functionality. Each addon is
+a JavaScript function that receives an `AddonContext` object and can register UI
+components, add navigation items, and access financial data through APIs.
 
 ## Basic Structure
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                    Wealthfolio Host Application                 │
+│                    Fructus Host Application                 │
 ├─────────────────────────────────────────────────────────────────┤
 │  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  │
 │  │  Addon Runtime  │  │  Permission     │  │   API Bridge    │  │
@@ -307,7 +306,7 @@ Development addons run from local servers:
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
 │  ┌─────────────────┐              ┌─────────────────┐           │
-│  │ Wealthfolio App │◀─ discover ─▶│ Dev Server      │           │
+│  │ Fructus App │◀─ discover ─▶│ Dev Server      │           │
 │  │                 │              │ localhost:3001  │           │
 │  │ • Auto-discover │              │                 │           │
 │  │ • Load addons   │              │ /health    ✓    │           │
@@ -335,9 +334,9 @@ Development Server (localhost:3001)
 └─ /runtime-assets/:id?generation= # Lazy asset bytes from that snapshot
 ```
 
-The host application discovers the development server on port 3001. Wealthfolio
-3.7 requires `@wealthfolio/addon-dev-tools` 3.7 or newer because earlier servers
-do not publish `/runtime-package`.
+The host application discovers the development server on port 3001. Fructus 3.7
+requires `@wealthfolio/addon-dev-tools` 3.7 or newer because earlier servers do
+not publish `/runtime-package`.
 
 ### Build Process
 

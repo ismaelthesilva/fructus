@@ -28,11 +28,11 @@ extra["wealthfolioAndroidNdkVersion"] = wealthfolioAndroidNdkVersion
 
 android {
     compileSdk = 36
-    namespace = "com.teymz.wealthfolio"
+    namespace = "com.ismaelsilva.fructus"
     ndkVersion = wealthfolioAndroidNdkVersion
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
-        applicationId = "com.teymz.wealthfolio"
+        applicationId = "com.ismaelsilva.fructus"
         minSdk = wealthfolioAndroidMinSdk
         targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()

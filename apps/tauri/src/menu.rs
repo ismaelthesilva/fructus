@@ -18,7 +18,7 @@ pub fn set_menu_visibility<R: Runtime>(
 }
 
 pub fn create_menu<R: Runtime>(app: &AppHandle<R>) -> Result<Menu<R>, tauri::Error> {
-    let app_menu = SubmenuBuilder::new(app, "Wealthfolio")
+    let app_menu = SubmenuBuilder::new(app, "Fructus")
         .item(&MenuItemBuilder::with_id("open_settings", "Settings...").build(app)?)
         .separator();
     // Only macOS gets the predefined Hide, Hide Others and Show All. On Windows,
@@ -84,9 +84,8 @@ pub fn create_menu<R: Runtime>(app: &AppHandle<R>) -> Result<Menu<R>, tauri::Err
         .item(&MenuItemBuilder::with_id("report_issue", "Report Issue").build(app)?)
         .separator()
         // Add the new menu item for checking updates
-        .item(&MenuItemBuilder::with_id("check_for_update", "Check for Update").build(app)?)
         .separator()
-        .item(&MenuItemBuilder::with_id("show_about_dialog", "About Wealthfolio").build(app)?)
+        .item(&MenuItemBuilder::with_id("show_about_dialog", "About Fructus").build(app)?)
         .build()?;
 
     let menu = MenuBuilder::new(app)
@@ -125,7 +124,7 @@ pub fn handle_menu_event(app: &AppHandle, event_id: &str) {
         }
         "report_issue" => {
             app.dialog()
-                .message("If you encounter any issues, please email us at support@wealthfolio.app")
+                .message("If you encounter any issues, please open an issue at https://github.com/ismaelthesilva/fructus/issues")
                 .title("Report Issue")
                 .show(|_| {});
         }
@@ -151,7 +150,7 @@ pub fn handle_menu_event(app: &AppHandle, event_id: &str) {
                         // Already up-to-date - show native dialog
                         app_handle
                             .dialog()
-                            .message("You're already running the latest version of Wealthfolio.")
+                            .message("You're already running the latest version of Fructus.")
                             .title("No Updates Available")
                             .show(|_| {});
                     }

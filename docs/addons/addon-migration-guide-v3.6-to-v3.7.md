@@ -1,12 +1,12 @@
 # Addon migration guide: v3.6 to v3.7
 
-Wealthfolio 3.7 keeps the documented v3.6 sandbox API compatible and adds a
-private packaged-asset registry. Existing v3.6 addons that only contain their
+Fructus 3.7 keeps the documented v3.6 sandbox API compatible and adds a private
+packaged-asset registry. Existing v3.6 addons that only contain their
 JavaScript/CSS bundle can continue to install, load, disable, and uninstall.
 
 ## Compatibility matrix
 
-| Addon or tool                      | Wealthfolio 3.7                | Earlier Wealthfolio versions                          |
+| Addon or tool                      | Fructus 3.7                    | Earlier Fructus versions                              |
 | ---------------------------------- | ------------------------------ | ----------------------------------------------------- |
 | Existing v3.6 addon                | Supported                      | Supported according to its existing minimum version   |
 | v3.7 addon using `ctx.assets`      | Supported                      | Not supported; set `minWealthfolioVersion` to `3.7.0` |
@@ -19,7 +19,7 @@ must set both fields to `3.7.0` or newer.
 
 ## Runtime compatibility
 
-Wealthfolio 3.7 pins both the host and addon build target instead of inheriting
+Fructus 3.7 pins both the host and addon build target instead of inheriting
 Vite's changing default:
 
 | Runtime                                 | Minimum supported version |
@@ -27,8 +27,8 @@ Vite's changing default:
 | Chrome, Edge, WebView2, Android WebView | 107                       |
 | Firefox                                 | 104                       |
 | Safari and WKWebView                    | 16                        |
-| Wealthfolio for macOS                   | macOS 12                  |
-| Wealthfolio for iPhone and iPad         | iOS/iPadOS 16             |
+| Fructus for macOS                       | macOS 12                  |
+| Fructus for iPhone and iPad             | iOS/iPadOS 16             |
 
 On macOS 12, apply current macOS and Safari updates so the system WKWebView
 meets the Safari 16 floor. Linux and Android use the WebKitGTK and Android
@@ -95,8 +95,8 @@ export async function enable(ctx: AddonContext) {
 ```
 
 `ctx.assets` is the addon's private package registry. It is unrelated to
-`ctx.api.assets`, which reads and updates financial instruments in Wealthfolio.
-The registry exposes logical paths and metadata, never host filesystem paths or
+`ctx.api.assets`, which reads and updates financial instruments in Fructus. The
+registry exposes logical paths and metadata, never host filesystem paths or
 opaque asset identifiers.
 
 ### CSS and JavaScript behavior
@@ -144,7 +144,7 @@ supported browser engines.
    regular browser page.
 4. Confirm disable/reload releases UI roots, listeners, and references to Blob
    URLs.
-5. Before publishing a Wealthfolio release, smoke-test one addon on Windows
+5. Before publishing a Fructus release, smoke-test one addon on Windows
    WebView2, macOS WKWebView, iOS WKWebView (including an input with the
    keyboard open), Linux WebKitGTK, and Android WebView when addons are
    available there.

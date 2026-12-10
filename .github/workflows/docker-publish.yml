@@ -29,6 +29,7 @@ permissions:
 
 jobs:
   build:
+    if: github.repository == 'ismaelthesilva/fructus'
     strategy:
       fail-fast: false
       matrix:
@@ -55,14 +56,14 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: wealthfolio/wealthfolio
+          images: ghcr.io/ismaelthesilva/fructus
       - name: Build native image once
         uses: docker/build-push-action@v5
         with:
           context: .
           platforms: linux/${{ matrix.arch }}
           load: true
-          tags: wealthfolio-smoke:ci
+          tags: fructus-smoke:ci
           labels: ${{ steps.meta.outputs.labels }}
           # Third-party Rust dependencies exported by cache-warm.yml. Read before
           # any registry login, so PRs (including forks') import it anonymously.
@@ -70,7 +71,7 @@ jobs:
           # images compile their dependencies here.
           cache-from:
             ${{ !startsWith(github.ref, 'refs/tags/') &&
-            format('type=registry,ref=ghcr.io/{0}/wealthfolio-build-cache:deps-{1}',
+            format('type=registry,ref=ghcr.io/{0}/fructus-build-cache:deps-{1}',
             github.repository_owner, matrix.arch) || '' }}
           # Secret values do not invalidate Docker's cache; compile current destinations.
           no-cache-filters: backend
@@ -82,14 +83,8 @@ jobs:
             CONNECT_API_URL=${{ vars.CONNECT_API_URL }}
       - name: Test runtime compatibility and encryption in the built image
         run: |
-          python3 .github/scripts/encryption_smoke.py --image wealthfolio-smoke:ci
-          python3 .github/scripts/encryption_smoke.py --image wealthfolio-smoke:ci --user 99:100
-      - name: Log into Docker Hub
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
+          python3 .github/scripts/encryption_smoke.py --image fructus-smoke:ci
+          python3 .github/scripts/encryption_smoke.py --image fructus-smoke:ci --user 99:100
       - name: Log into GHCR
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         uses: docker/login-action@v3
@@ -100,11 +95,11 @@ jobs:
       - name: Upload tested image under a staging tag
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
         env:
-          GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/wealthfolio
+          GHCR_IMAGE: ghcr.io/${{ github.repository_owner }}/fructus
           STAGING_TAG: ci-${{ github.run_id }}-${{ matrix.arch }}
         run: |
-          for image in docker.io/wealthfolio/wealthfolio docker.io/afadil/wealthfolio "$GHCR_IMAGE"; do
-            docker tag wealthfolio-smoke:ci "$image:$STAGING_TAG"
+          for image in "$GHCR_IMAGE"; do
+            docker tag fructus-smoke:ci "$image:$STAGING_TAG"
             docker push "$image:$STAGING_TAG"
           done
 
@@ -121,10 +116,6 @@ jobs:
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - uses: docker/login-action@v3
-        with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
@@ -133,9 +124,7 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: |
-            docker.io/wealthfolio/wealthfolio
-            docker.io/afadil/wealthfolio
-            ghcr.io/${{ github.repository_owner }}/wealthfolio
+            ghcr.io/${{ github.repository_owner }}/fructus
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}

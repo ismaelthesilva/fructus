@@ -58,7 +58,7 @@ impl WealthfolioMcpHandler {
             .ok_or_else(|| {
                 McpError::invalid_request(
                     "missing authentication context; the MCP endpoint must be served behind \
-                     Wealthfolio's auth middleware",
+                     Fructus's auth middleware",
                     None,
                 )
             })

@@ -320,7 +320,7 @@ fn inventory_and_delete_preserve_other_profiles_apps_and_neighboring_keys() {
     let neighbors = [
         "wealthfolio_profile:one:addon:example:api_key",
         "wealthfolio_profile:two:addon:example:api.key",
-        "com.teymz.wealthfolio.dev:profile:one:addon:example:api.key",
+        "com.ismaelsilva.fructus.dev:profile:one:addon:example:api.key",
     ];
     for service in neighbors.iter().copied().chain([SERVICE]) {
         ChunkedCredential::new(&store, service)

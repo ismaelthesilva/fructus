@@ -3,7 +3,7 @@ name = "wealthfolio-storage-sqlite"
 version.workspace = true
 edition.workspace = true
 description = "SQLite storage implementation for Wealthfolio"
-authors = ["Aziz Fadil"]
+authors = ["Aziz Fadil", "Ismael Silva"]
 license = "AGPL-3.0"
 
 [features]

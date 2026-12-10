@@ -111,7 +111,7 @@ jobs:
       - name: Upload installer artifact
         uses: actions/upload-artifact@v4
         with:
-          name: wealthfolio-${{ env.TARGET }}-nsis
+          name: fructus-${{ env.TARGET }}-nsis
           path: target/${{ env.TARGET }}/release/bundle/nsis/*.exe
           if-no-files-found: error
           retention-days: 7

@@ -30,10 +30,10 @@ impl ExternalUpdateSource {
         match self {
             Self::Packager { explanation } => explanation,
             Self::Flatpak => {
-                "This copy of Wealthfolio was installed with Flatpak. Update it with Flatpak or your software center."
+                "This copy of Fructus was installed with Flatpak. Update it with Flatpak or your software center."
             }
             Self::PackageManager => {
-                "This installation can't be updated from within Wealthfolio. Update it the same way you installed it."
+                "This installation can't be updated from within Fructus. Update it the same way you installed it."
             }
         }
     }
@@ -160,10 +160,17 @@ fn extract_screenshots(raw_json: &serde_json::Value) -> Option<Vec<String>> {
     })
 }
 
+/// Fructus has no release feed of its own yet, and the upstream feed ships
+/// Wealthfolio builds that would replace this app. Keep the updater off the network.
+const UPDATES_ENABLED: bool = false;
+
 /// Check for updates and return update info if available.
 /// Returns `Ok(Some(UpdateInfo))` if an update is available,
 /// `Ok(None)` if already up-to-date.
 pub async fn check_for_update(app_handle: AppHandle) -> Result<Option<UpdateInfo>, String> {
+    if !UPDATES_ENABLED {
+        return Ok(None);
+    }
     let is_appstore = is_app_store_build();
 
     let update = app_handle
@@ -223,6 +230,9 @@ struct UpdateDownloadProgress {
 /// Emits `app:update-download-progress` events so the frontend can show progress.
 /// Returns `Err` on failure so the frontend can display the error inline.
 pub async fn install_update(app_handle: AppHandle) -> Result<(), String> {
+    if !UPDATES_ENABLED {
+        return Err("Updates are not available for this build.".to_string());
+    }
     // The update dialog offers no install for these, but refuse any request.
     if let Some(source) = external_update_source().await? {
         return Err(source.message().to_string());
