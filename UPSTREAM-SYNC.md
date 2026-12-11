@@ -51,12 +51,9 @@ After a merge also re-check by hand:
 
 ## Pending
 
-- Final Fructus logo and icons. The web logos in `apps/frontend/public/`
-  (`logo*.png`, `app-icon*.png`, `apple-touch-icon.png`, `splashscreen.png`)
-  already show a provisional Fructus "F". Still Wealthfolio artwork and to be
-  replaced before any public release: `apps/tauri/icons/` (desktop/mobile bundle
-  icons, including `AppIcon.icon` and the Android/iOS sets). Review
-  `apps/frontend/public/screenshot.webp` (new Fructus mockup with garbled text,
-  not part of the rebrand commit). Re-check `apps/frontend/public/wf-vector2.png` too.
+- The Fructus logo and icons are final and in place on every platform (web,
+  desktop, iOS, Android, `AppIcon.icon`); see `BRANDING.md` for their rights.
+  Still to decide: `apps/frontend/public/screenshot.webp` (mockup with garbled
+  text) and the unused upstream flourish `apps/frontend/public/wf-vector2.png`.
 - Apple signing identity and team in `tauri.conf.json`/`Entitlements.plist`
   still name upstream's team.

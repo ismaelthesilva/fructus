@@ -1,26 +1,24 @@
-# Brand Assets (Trademarks)
+# Fructus Brand Assets
 
-This directory contains Wealthfolio brand assets (names, logos, wordmarks,
-icons).
+This directory contains the Fructus brand assets: the logo, app icon and
+variations used across the app and its documentation.
 
-These assets are **not** licensed under the project's software license
-(AGPL-3.0). No trademark rights are granted to use these assets except as
-permitted by [TRADEMARKS.md](../../TRADEMARKS.md).
+These assets are © 2026 Ismael Silva, **all rights reserved**. They are **not**
+licensed under the project's software licence (AGPL-3.0) and may not be used by
+anyone without written permission. See [BRANDING.md](../../BRANDING.md).
 
-## For Forks and Modified Distributions
+## For forks and modified distributions
 
-Forks and modified distributions must:
+Remove or replace these assets, and use a different name. You may say "based on
+Fructus" or "a fork of Fructus" with a link to
+<https://github.com/ismaelthesilva/fructus>.
 
-- Remove or replace these brand assets
-- Use a different name (not "Wealthfolio" or confusingly similar)
-- Not use "Wealthfolio" branding in a way that implies the fork is the official
-  project
+## Wealthfolio
 
-You may say: "Forked from Wealthfolio (https://wealthfolio.app/)" or "Based on
-Wealthfolio", prominently, with a disclaimer.
+Fructus is based on Wealthfolio. The Wealthfolio name and logos are trademarks of
+Teymz Inc. and are not part of this directory; see
+[TRADEMARKS.md](../../TRADEMARKS.md).
 
 ## Contact
 
-For trademark permission requests: hello@wealthfolio.app
-
-See: [TRADEMARKS.md](../../TRADEMARKS.md)
+For permission requests: me@ismaelsilva.com

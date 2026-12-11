@@ -32,7 +32,8 @@ Changes made to the upstream code, 10 December 2026, by Ismael Silva:
 - Release, signing and publishing workflows are restricted to the Fructus
   repository; upstream funding file removed; contributor agreement rewritten (no
   rights assigned).
-- Brand images are provisional placeholders (see `UPSTREAM-SYNC.md`).
+- Wealthfolio artwork replaced by the Fructus brand assets, which are © Ismael
+  Silva and are not licensed under the AGPL (see [BRANDING.md](BRANDING.md)).
 
 Internal identifiers (Rust crate names `wealthfolio-*`, npm scope
 `@wealthfolio/*`, `WF_*` environment variables) are intentionally unchanged.

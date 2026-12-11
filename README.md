@@ -95,6 +95,17 @@ available at <https://github.com/ismaelthesilva/fructus>. Technical
 documentation for developers and self-hosters is in
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
+## License
+
+- **Software.** The code is licensed under the [GNU AGPL-3.0](LICENSE). Code
+  that comes from Wealthfolio keeps its original licence and credits (see
+  [NOTICE.md](NOTICE.md)); the changes made for Fructus are released under the
+  same licence.
+- **Brand and images.** The Fructus name, logo, icons, banner and other images
+  and brand assets are © 2026 Ismael Silva, **all rights reserved**. They are
+  not covered by the AGPL and cannot be used by anyone without written
+  permission. See [BRANDING.md](BRANDING.md).
+
 ---
 
 > **Based on [Wealthfolio](https://github.com/wealthfolio/wealthfolio).**

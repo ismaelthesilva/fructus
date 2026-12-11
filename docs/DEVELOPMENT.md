@@ -952,8 +952,9 @@ the project's AGPL-3.0 license (see [CLA.md](CLA.md)).
 This project is licensed under the AGPL-3.0 license. See the `LICENSE` file for
 details.
 
-Brand assets in `assets/brand/` are trademarks; see
-[TRADEMARKS.md](TRADEMARKS.md).
+The Fructus brand assets (name, logos, icons and images) are © Ismael Silva and
+are not covered by the AGPL; see [BRANDING.md](../BRANDING.md). The upstream
+Wealthfolio trademark policy is in [TRADEMARKS.md](../TRADEMARKS.md).
 
 ---
 
