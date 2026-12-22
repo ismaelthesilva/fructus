@@ -6,6 +6,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["run", "dev:web"],
       "port": 1430
+    },
+    {
+      "name": "demo",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [".demo/start.sh"],
+      "port": 1421
     }
   ]
 }
