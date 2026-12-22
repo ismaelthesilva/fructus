@@ -36,6 +36,7 @@ vi.mock("./assets-table", () => ({
     return null;
   },
 }));
+vi.mock("./assets-card-grid", () => ({ AssetsCardGrid: () => null }));
 vi.mock("./assets-table-mobile", () => ({ AssetsTableMobile: () => null }));
 vi.mock("./asset-edit-sheet", () => ({ AssetEditSheet: () => null }));
 // The dialog's own fields have their coverage; what matters here is when it closes.
@@ -89,6 +90,7 @@ it("closes the new security dialog when its save ends while the screen is out of
 it("gives the table the same row callbacks and quotes across re-renders", () => {
   // The table builds its columns from these; a new function or object on a re-render
   // (a holdings refetch) would remount the rows and close an open row menu.
+  localStorage.setItem("securities-view", JSON.stringify("table"));
   const client = new QueryClient();
   const page = () => (
     <QueryClientProvider client={client}>

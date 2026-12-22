@@ -18,7 +18,22 @@
     "delete_description_named": "Tem certeza de que deseja excluir {{name}}? Isso também excluirá a cotação associada e não pode ser desfeito.",
     "delete_description_generic": "Tem certeza de que deseja excluir este ativo? Isso também excluirá as cotações associadas e não pode ser desfeito.",
     "delete_fallback_name": "este ativo",
-    "deleting": "Excluindo..."
+    "deleting": "Excluindo...",
+    "view_cards": "Cartões",
+    "view_table": "Tabela",
+    "filter_by_class": "Filtrar por classe",
+    "held_only": "Só na carteira",
+    "empty": "Nenhum ativo encontrado.",
+    "classes": {
+      "all": "Todos",
+      "equity": "Ações e fundos",
+      "crypto": "Cripto",
+      "bond": "Títulos",
+      "option": "Opções",
+      "fx": "Moedas",
+      "metal": "Metais",
+      "other": "Outros"
+    }
   },
   "refreshDialog": {
     "title": "Atualizar todo o histórico",

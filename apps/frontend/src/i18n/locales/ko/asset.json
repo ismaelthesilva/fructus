@@ -18,7 +18,22 @@
     "delete_description_named": "정말로 {{name}}을(를) 삭제하시겠습니까? 관련된 시세 정보도 함께 삭제되며 되돌릴 수 없습니다.",
     "delete_description_generic": "정말로 이 종목을 삭제하시겠습니까? 관련된 시세 정보도 함께 삭제되며 되돌릴 수 없습니다.",
     "delete_fallback_name": "이 종목",
-    "deleting": "삭제하는 중..."
+    "deleting": "삭제하는 중...",
+    "view_cards": "카드",
+    "view_table": "표",
+    "filter_by_class": "자산군으로 필터",
+    "held_only": "보유 종목만",
+    "empty": "일치하는 종목이 없습니다.",
+    "classes": {
+      "all": "전체",
+      "equity": "주식 및 펀드",
+      "crypto": "암호화폐",
+      "bond": "채권",
+      "option": "옵션",
+      "fx": "통화",
+      "metal": "귀금속",
+      "other": "기타"
+    }
   },
   "refreshDialog": {
     "title": "전체 기록 새로고침",

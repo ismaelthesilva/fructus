@@ -18,7 +18,22 @@
     "delete_description_named": "Sei sicuro di voler eliminare {{name}}? Questo rimuoverà anche la relativa quotazione e non può essere annullato.",
     "delete_description_generic": "Sei sicuro di voler eliminare questo titolo? Questo rimuoverà anche le quotazioni correlate e non può essere annullato.",
     "delete_fallback_name": "questo titolo",
-    "deleting": "Eliminazione..."
+    "deleting": "Eliminazione...",
+    "view_cards": "Schede",
+    "view_table": "Tabella",
+    "filter_by_class": "Filtra per classe",
+    "held_only": "Solo in portafoglio",
+    "empty": "Nessun titolo corrisponde.",
+    "classes": {
+      "all": "Tutti",
+      "equity": "Azioni e fondi",
+      "crypto": "Cripto",
+      "bond": "Obbligazioni",
+      "option": "Opzioni",
+      "fx": "Valute",
+      "metal": "Metalli",
+      "other": "Altro"
+    }
   },
   "refreshDialog": {
     "title": "Aggiorna tutta la cronologia",

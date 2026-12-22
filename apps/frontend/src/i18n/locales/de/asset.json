@@ -18,7 +18,22 @@
     "delete_description_named": "Möchten Sie {{name}} wirklich löschen? Dadurch wird auch die zugehörige Kursnotierung entfernt und kann nicht rückgängig gemacht werden.",
     "delete_description_generic": "Möchten Sie dieses Wertpapier wirklich löschen? Dadurch werden auch die zugehörigen Kursnotierungen entfernt und kann nicht rückgängig gemacht werden.",
     "delete_fallback_name": "dieses Wertpapier",
-    "deleting": "Wird gelöscht..."
+    "deleting": "Wird gelöscht...",
+    "view_cards": "Karten",
+    "view_table": "Tabelle",
+    "filter_by_class": "Nach Klasse filtern",
+    "held_only": "Nur aktuelle Positionen",
+    "empty": "Keine Wertpapiere gefunden.",
+    "classes": {
+      "all": "Alle",
+      "equity": "Aktien & Fonds",
+      "crypto": "Krypto",
+      "bond": "Anleihen",
+      "option": "Optionen",
+      "fx": "Währungen",
+      "metal": "Metalle",
+      "other": "Sonstige"
+    }
   },
   "refreshDialog": {
     "title": "Gesamten Verlauf aktualisieren",

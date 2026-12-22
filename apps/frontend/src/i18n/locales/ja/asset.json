@@ -18,7 +18,22 @@
     "delete_description_named": "{{name}}を削除してもよろしいですか?関連する価格データも削除され、元に戻せません。",
     "delete_description_generic": "この銘柄を削除してもよろしいですか?関連する価格データも削除され、元に戻せません。",
     "delete_fallback_name": "この銘柄",
-    "deleting": "削除中..."
+    "deleting": "削除中...",
+    "view_cards": "カード",
+    "view_table": "表",
+    "filter_by_class": "クラスで絞り込む",
+    "held_only": "保有中のみ",
+    "empty": "該当する銘柄はありません。",
+    "classes": {
+      "all": "すべて",
+      "equity": "株式・ファンド",
+      "crypto": "暗号資産",
+      "bond": "債券",
+      "option": "オプション",
+      "fx": "通貨",
+      "metal": "金属",
+      "other": "その他"
+    }
   },
   "refreshDialog": {
     "title": "全履歴を更新",

@@ -59,9 +59,9 @@ interface QuoteState {
 // DataTable renders each `cell` as a component, so new columns remount every cell: an open
 // row menu closes and a focused button loses focus. Cells read the quotes and the running
 // quote actions from here, so the columns stay the same when these change.
-const QuoteStateContext = createContext<QuoteState>({ latestQuotes: {} });
+export const QuoteStateContext = createContext<QuoteState>({ latestQuotes: {} });
 
-function LatestQuoteCell({ asset }: { asset: ParsedAsset }) {
+export function LatestQuoteCell({ asset }: { asset: ParsedAsset }) {
   const { latestQuotes } = useContext(QuoteStateContext);
   const formatting = useAmountFormatting();
   const dateFormatting = useDateFormatting();
@@ -141,6 +141,53 @@ function QuoteMenuItems({
         {t("asset:table.refetch_price_history")}
       </DropdownMenuItem>
     </>
+  );
+}
+
+export function AssetActionsMenu({
+  asset,
+  onEdit,
+  onDelete,
+  onUpdateQuotes,
+  onRefetchQuotes,
+}: {
+  asset: ParsedAsset;
+  onEdit: (asset: ParsedAsset) => void;
+  onDelete: (asset: ParsedAsset) => void;
+  onUpdateQuotes: (asset: ParsedAsset) => void;
+  onRefetchQuotes: (asset: ParsedAsset) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <button
+            type="button"
+            className="hover:bg-muted text-muted-foreground inline-flex h-9 w-9 items-center justify-center rounded-md border transition"
+            aria-label={t("asset:table.open_actions")}
+          />
+        }
+      >
+        <Icons.MoreVertical className="h-4 w-4" />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => onEdit(asset)}>{t("asset:table.edit")}</DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <QuoteMenuItems
+          asset={asset}
+          onUpdateQuotes={onUpdateQuotes}
+          onRefetchQuotes={onRefetchQuotes}
+        />
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          onClick={() => onDelete(asset)}
+        >
+          {t("asset:table.delete")}
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -341,37 +388,14 @@ export function AssetsTable({
             <div className="flex justify-end">
               {/* Rows are keyed by position: keyed by the asset, an open menu never
                   acts on another security that a refetch moves into its row. */}
-              <DropdownMenu key={asset.id}>
-                <DropdownMenuTrigger
-                  render={
-                    <button
-                      type="button"
-                      className="hover:bg-muted text-muted-foreground inline-flex h-9 w-9 items-center justify-center rounded-md border transition"
-                      aria-label={t("asset:table.open_actions")}
-                    />
-                  }
-                >
-                  <Icons.MoreVertical className="h-4 w-4" />
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem onClick={() => onEdit(asset)}>
-                    {t("asset:table.edit")}
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <QuoteMenuItems
-                    asset={asset}
-                    onUpdateQuotes={onUpdateQuotes}
-                    onRefetchQuotes={onRefetchQuotes}
-                  />
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    className="text-destructive focus:text-destructive"
-                    onClick={() => onDelete(asset)}
-                  >
-                    {t("asset:table.delete")}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <AssetActionsMenu
+                key={asset.id}
+                asset={asset}
+                onEdit={onEdit}
+                onDelete={onDelete}
+                onUpdateQuotes={onUpdateQuotes}
+                onRefetchQuotes={onRefetchQuotes}
+              />
             </div>
           );
         },

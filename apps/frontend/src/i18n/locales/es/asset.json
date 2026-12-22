@@ -18,7 +18,22 @@
     "delete_description_named": "¿Seguro que quieres eliminar {{name}}? Esto también eliminará su cotización asociada y no se puede deshacer.",
     "delete_description_generic": "¿Seguro que quieres eliminar este valor? Esto también eliminará las cotizaciones asociadas y no se puede deshacer.",
     "delete_fallback_name": "este valor",
-    "deleting": "Eliminando..."
+    "deleting": "Eliminando...",
+    "view_cards": "Tarjetas",
+    "view_table": "Tabla",
+    "filter_by_class": "Filtrar por clase",
+    "held_only": "Solo en cartera",
+    "empty": "Ningún valor coincide.",
+    "classes": {
+      "all": "Todos",
+      "equity": "Acciones y fondos",
+      "crypto": "Cripto",
+      "bond": "Bonos",
+      "option": "Opciones",
+      "fx": "Divisas",
+      "metal": "Metales",
+      "other": "Otros"
+    }
   },
   "refreshDialog": {
     "title": "Actualizar historial completo",

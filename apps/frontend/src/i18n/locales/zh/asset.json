@@ -18,7 +18,22 @@
     "delete_description_named": "确定要删除 {{name}} 吗？这也将移除其相关报价且无法撤销。",
     "delete_description_generic": "确定要删除此证券吗？这也将移除相关报价且无法撤销。",
     "delete_fallback_name": "此证券",
-    "deleting": "正在删除……"
+    "deleting": "正在删除……",
+    "view_cards": "卡片",
+    "view_table": "表格",
+    "filter_by_class": "按类别筛选",
+    "held_only": "仅当前持仓",
+    "empty": "没有匹配的证券。",
+    "classes": {
+      "all": "全部",
+      "equity": "股票和基金",
+      "crypto": "加密货币",
+      "bond": "债券",
+      "option": "期权",
+      "fx": "货币",
+      "metal": "金属",
+      "other": "其他"
+    }
   },
   "refreshDialog": {
     "title": "刷新全部历史",

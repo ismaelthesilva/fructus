@@ -247,7 +247,7 @@ export function AssetsTableMobile({
                               {t("asset:mobileTable.option")}
                             </Badge>
                           ) : null}
-                          <Badge variant="secondary" className="text-2xs uppercase">
+                          <Badge variant="secondary" className="bg-info/10 text-info text-2xs uppercase">
                             {asset.quoteCcy}
                           </Badge>
                         </div>

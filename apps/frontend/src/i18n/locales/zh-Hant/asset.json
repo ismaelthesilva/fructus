@@ -18,7 +18,22 @@
     "delete_description_named": "確定要刪除 {{name}} 嗎？系統也會移除相關報價，而且無法復原。",
     "delete_description_generic": "確定要刪除此有價證券嗎？系統也會移除相關報價，而且無法復原。",
     "delete_fallback_name": "此有價證券",
-    "deleting": "正在刪除……"
+    "deleting": "正在刪除……",
+    "view_cards": "卡片",
+    "view_table": "表格",
+    "filter_by_class": "依類別篩選",
+    "held_only": "僅目前持股",
+    "empty": "沒有符合的證券。",
+    "classes": {
+      "all": "全部",
+      "equity": "股票與基金",
+      "crypto": "加密貨幣",
+      "bond": "債券",
+      "option": "選擇權",
+      "fx": "貨幣",
+      "metal": "金屬",
+      "other": "其他"
+    }
   },
   "refreshDialog": {
     "title": "重新整理全部歷史",
