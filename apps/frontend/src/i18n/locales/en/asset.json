@@ -1097,5 +1097,42 @@
     "paused": "Sync paused after repeated errors",
     "pending": "No provider quote has been synced yet",
     "no_data": "No data available from provider yet"
+  },
+  "fundamentals": {
+    "load": "Load from SEC",
+    "loading": "Loading…",
+    "retry": "Try again",
+    "error": "Could not reach the SEC. Try again later.",
+    "intro": "Load the public filings of {{symbol}} from SEC EDGAR. Only the symbol's company number is requested.",
+    "not_found": "The SEC has no US GAAP filings for this symbol.",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "Annual",
+    "quarterly": "Quarterly",
+    "income": "Income and cash flow",
+    "balance": "Balance sheet",
+    "indicators": "Indicators",
+    "valuation_note": "Latest price over the last full fiscal year. Check the official report before deciding.",
+    "tabs": {
+      "statements": "Statements",
+      "kpis": "KPIs",
+      "valuation": "Valuation"
+    },
+    "rows": {
+      "revenue": "Revenue",
+      "operatingIncome": "Operating income",
+      "netIncome": "Net income",
+      "epsDiluted": "Diluted EPS",
+      "operatingCashFlow": "Operating cash flow",
+      "assets": "Total assets",
+      "liabilities": "Total liabilities",
+      "equity": "Equity",
+      "revenueGrowth": "Revenue growth",
+      "operatingMargin": "Operating margin",
+      "netMargin": "Net margin",
+      "returnOnEquity": "Return on equity",
+      "liabilitiesToEquity": "Liabilities / equity",
+      "marketCap": "Market cap"
+    },
+    "not_configured": "This installation has no SEC contact set (FRUCTUS_SEC_USER_AGENT), so nothing was requested."
   }
 }

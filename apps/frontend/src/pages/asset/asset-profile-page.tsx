@@ -73,6 +73,7 @@ import AssetLotsTable from "./asset-lots-table";
 import { assetClassOf } from "./asset-classes";
 import { ASSET_SECTION_ICONS, AssetSectionTabs } from "./asset-section-tabs";
 import { AssetStatCards } from "./asset-stat-cards";
+import { FundamentalsTab, type FundamentalsView } from "./fundamentals/fundamentals-tab";
 import { useAssetProfile } from "./hooks/use-asset-profile";
 import { useAssetProfileMutations } from "./hooks/use-asset-profile-mutations";
 import { useQuoteMutations } from "./hooks/use-quote-mutations";
@@ -154,7 +155,13 @@ interface AssetDetailData {
 }
 
 type AssetTab = "overview" | "history";
-type OverviewSubTab = "about" | "holdings" | "activities" | "snapshots" | "quotes";
+type OverviewSubTab =
+  | "about"
+  | "holdings"
+  | "activities"
+  | "snapshots"
+  | "quotes"
+  | FundamentalsView;
 type AssetHealthContext = "price" | "basis" | "activity";
 
 const REGULAR_SUB_TAB_VALUES: OverviewSubTab[] = [
@@ -163,6 +170,9 @@ const REGULAR_SUB_TAB_VALUES: OverviewSubTab[] = [
   "activities",
   "snapshots",
   "quotes",
+  "statements",
+  "kpis",
+  "valuation",
 ];
 
 const parseSubTabParam = (param: string | null): OverviewSubTab => {
@@ -641,6 +651,12 @@ export const AssetProfilePage = () => {
     [accounts],
   );
 
+  // SEC filings exist for US listings, priced here in dollars.
+  const filingSymbol =
+    assetProfile?.instrumentType === "EQUITY" && assetProfile.quoteCcy === "USD"
+      ? assetProfile.displayCode
+      : null;
+
   const overviewSubTabs = useMemo(() => {
     const items: { value: OverviewSubTab; label: string }[] = [
       { value: "about", label: t("asset:profile.about") },
@@ -653,8 +669,15 @@ export const AssetProfilePage = () => {
       items.push({ value: "snapshots", label: t("asset:profile.snapshots") });
     }
     items.push({ value: "quotes", label: t("asset:profile.quotes") });
+    if (filingSymbol) {
+      items.push(
+        { value: "statements", label: t("asset:fundamentals.tabs.statements") },
+        { value: "kpis", label: t("asset:fundamentals.tabs.kpis") },
+        { value: "valuation", label: t("asset:fundamentals.tabs.valuation") },
+      );
+    }
     return items.map((item) => ({ ...item, icon: ASSET_SECTION_ICONS[item.value] }));
-  }, [hasManualSnapshots, assetLots.length, t]);
+  }, [hasManualSnapshots, assetLots.length, filingSymbol, t]);
 
   const overviewSubTabIndex = Math.max(
     0,
@@ -1014,7 +1037,19 @@ export const AssetProfilePage = () => {
       />
     );
 
+    const filingContent = (view: FundamentalsView) =>
+      filingSymbol ? (
+        <FundamentalsTab
+          symbol={filingSymbol}
+          view={view}
+          price={Number(profile?.marketPrice ?? 0)}
+        />
+      ) : null;
+
     return {
+      statements: filingContent("statements"),
+      kpis: filingContent("kpis"),
+      valuation: filingContent("valuation"),
       about: aboutContent,
       holdings: lotsContent,
       activities: activitiesContent,
@@ -1043,6 +1078,7 @@ export const AssetProfilePage = () => {
     handleActivityEdit,
     handleActivityDelete,
     handleActivityDuplicate,
+    filingSymbol,
     t,
   ]);
 

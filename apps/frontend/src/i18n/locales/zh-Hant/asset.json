@@ -1097,5 +1097,42 @@
     "paused": "同步因多次錯誤而暫停",
     "pending": "尚未同步資料來源報價",
     "no_data": "資料來源尚未提供資料"
+  },
+  "fundamentals": {
+    "load": "從 SEC 載入",
+    "loading": "載入中…",
+    "retry": "重試",
+    "error": "無法連線至 SEC，請稍後再試。",
+    "intro": "從 SEC EDGAR 載入 {{symbol}} 的公開報告。僅查詢公司編號。",
+    "not_found": "SEC 沒有此代號的 US GAAP 報告。",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "年度",
+    "quarterly": "季度",
+    "income": "損益與現金流",
+    "balance": "資產負債表",
+    "indicators": "指標",
+    "valuation_note": "目前價格相對於最近一個完整會計年度。決策前請核對官方報告。",
+    "tabs": {
+      "statements": "財務報表",
+      "kpis": "指標",
+      "valuation": "估值"
+    },
+    "rows": {
+      "revenue": "營業收入",
+      "operatingIncome": "營業利益",
+      "netIncome": "淨利",
+      "epsDiluted": "稀釋每股盈餘",
+      "operatingCashFlow": "營業現金流",
+      "assets": "總資產",
+      "liabilities": "總負債",
+      "equity": "股東權益",
+      "revenueGrowth": "營收成長",
+      "operatingMargin": "營業利益率",
+      "netMargin": "淨利率",
+      "returnOnEquity": "股東權益報酬率",
+      "liabilitiesToEquity": "負債/權益",
+      "marketCap": "市值"
+    },
+    "not_configured": "此安裝未設定 SEC 聯絡方式（FRUCTUS_SEC_USER_AGENT），因此未發出任何請求。"
   }
 }

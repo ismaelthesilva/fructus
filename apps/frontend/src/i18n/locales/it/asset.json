@@ -1113,5 +1113,42 @@
     "paused": "Sincronizzazione sospesa dopo errori ripetuti",
     "pending": "Nessuna quotazione del fornitore è stata ancora sincronizzata",
     "no_data": "Nessun dato ancora disponibile dal fornitore"
+  },
+  "fundamentals": {
+    "load": "Carica dalla SEC",
+    "loading": "Caricamento…",
+    "retry": "Riprova",
+    "error": "Impossibile raggiungere la SEC. Riprova più tardi.",
+    "intro": "Carica i documenti pubblici di {{symbol}} da SEC EDGAR. Si richiede solo il numero della società.",
+    "not_found": "La SEC non ha documenti US GAAP per questo simbolo.",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "Annuale",
+    "quarterly": "Trimestrale",
+    "income": "Conto economico e cassa",
+    "balance": "Stato patrimoniale",
+    "indicators": "Indicatori",
+    "valuation_note": "Prezzo attuale sull'ultimo esercizio completo. Controlla il bilancio ufficiale prima di decidere.",
+    "tabs": {
+      "statements": "Bilanci",
+      "kpis": "Indicatori",
+      "valuation": "Valutazione"
+    },
+    "rows": {
+      "revenue": "Ricavi",
+      "operatingIncome": "Utile operativo",
+      "netIncome": "Utile netto",
+      "epsDiluted": "EPS diluito",
+      "operatingCashFlow": "Flusso di cassa operativo",
+      "assets": "Attivo totale",
+      "liabilities": "Passivo totale",
+      "equity": "Patrimonio netto",
+      "revenueGrowth": "Crescita dei ricavi",
+      "operatingMargin": "Margine operativo",
+      "netMargin": "Margine netto",
+      "returnOnEquity": "Redditività del patrimonio",
+      "liabilitiesToEquity": "Passivo / patrimonio",
+      "marketCap": "Capitalizzazione"
+    },
+    "not_configured": "Questa installazione non ha un contatto per la SEC (FRUCTUS_SEC_USER_AGENT), quindi non è stato richiesto nulla."
   }
 }

@@ -1161,5 +1161,42 @@
     "paused": "تم إيقاف المزامنة مؤقتًا بعد أخطاء متكررة",
     "pending": "لم تتم مزامنة أي سعر من مزود البيانات بعد",
     "no_data": "لا تتوفر بيانات من المزود بعد"
+  },
+  "fundamentals": {
+    "load": "تحميل من SEC",
+    "loading": "جارٍ التحميل…",
+    "retry": "أعد المحاولة",
+    "error": "تعذر الوصول إلى SEC. حاول لاحقًا.",
+    "intro": "حمّل الإفصاحات العامة لـ {{symbol}} من SEC EDGAR. لا يُطلب سوى رقم الشركة.",
+    "not_found": "لا توجد لدى SEC إفصاحات US GAAP لهذا الرمز.",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "سنوي",
+    "quarterly": "ربع سنوي",
+    "income": "الدخل والتدفق النقدي",
+    "balance": "الميزانية العمومية",
+    "indicators": "المؤشرات",
+    "valuation_note": "السعر الحالي مقابل آخر سنة مالية كاملة. راجع التقرير الرسمي قبل اتخاذ القرار.",
+    "tabs": {
+      "statements": "القوائم المالية",
+      "kpis": "المؤشرات",
+      "valuation": "التقييم"
+    },
+    "rows": {
+      "revenue": "الإيرادات",
+      "operatingIncome": "الربح التشغيلي",
+      "netIncome": "صافي الربح",
+      "epsDiluted": "ربحية السهم المخففة",
+      "operatingCashFlow": "التدفق النقدي التشغيلي",
+      "assets": "إجمالي الأصول",
+      "liabilities": "إجمالي الخصوم",
+      "equity": "حقوق الملكية",
+      "revenueGrowth": "نمو الإيرادات",
+      "operatingMargin": "الهامش التشغيلي",
+      "netMargin": "هامش صافي الربح",
+      "returnOnEquity": "العائد على حقوق الملكية",
+      "liabilitiesToEquity": "الخصوم / حقوق الملكية",
+      "marketCap": "القيمة السوقية"
+    },
+    "not_configured": "لم يُضبط عنوان تواصل لـ SEC في هذا التثبيت (FRUCTUS_SEC_USER_AGENT)، لذا لم يُطلب شيء."
   }
 }

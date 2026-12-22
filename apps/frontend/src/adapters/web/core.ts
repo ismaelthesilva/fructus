@@ -188,6 +188,7 @@ export const COMMANDS: CommandMap = {
   reset_provider_history: { method: "POST", path: "/market-data/quotes" },
   sync_market_data: { method: "POST", path: "/market-data/sync" },
   // Secrets
+  get_fundamentals: { method: "GET", path: "/fundamentals" },
   fructus_account: { method: "POST", path: "/fructus-account" },
   set_secret: { method: "POST", path: "/secrets" },
   get_secret: { method: "GET", path: "/secrets" },
@@ -1203,6 +1204,11 @@ export const invoke = async <T>(command: string, payload?: Record<string, unknow
     }
     case "sync_market_data": {
       body = JSON.stringify(payload);
+      break;
+    }
+    case "get_fundamentals": {
+      const { symbol } = payload as { symbol: string };
+      url += `?${new URLSearchParams({ symbol }).toString()}`;
       break;
     }
     case "fructus_account": {

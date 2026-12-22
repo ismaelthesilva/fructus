@@ -50,6 +50,7 @@ mod device_sync;
 pub(crate) mod device_sync_engine;
 mod exchange_rates;
 mod fructus_account;
+mod fundamentals;
 mod goals;
 mod health;
 mod holdings;
@@ -209,6 +210,7 @@ fn app_router_with_profiles(
         .merge(assets::router())
         .merge(secrets::router())
         .merge(fructus_account::router())
+        .merge(fundamentals::router())
         .merge(addon_network::router())
         .merge(limits::router())
         .merge(addons::router())

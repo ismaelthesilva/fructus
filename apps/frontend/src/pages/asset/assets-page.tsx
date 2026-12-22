@@ -148,43 +148,43 @@ export default function AssetsPage() {
           )}
           {isCompactTableViewport ? (
             <AssetsTableMobile
-            assets={classAssets}
-            latestQuotes={latestQuotes}
-            heldAssetIds={heldAssetIds}
-            isLoading={isLoading || isQuotesLoading}
-            onEdit={setEditingAsset}
-            onDelete={setAssetPendingDelete}
-            onUpdateQuotes={updateAssetQuotes}
-            onRefetchQuotes={setAssetPendingRefetch}
-            isUpdatingQuotes={updateQuotesMutation.isPending}
-            isRefetchingQuotes={refetchQuotesMutation.isPending}
-          />
+              assets={classAssets}
+              latestQuotes={latestQuotes}
+              heldAssetIds={heldAssetIds}
+              isLoading={isLoading || isQuotesLoading}
+              onEdit={setEditingAsset}
+              onDelete={setAssetPendingDelete}
+              onUpdateQuotes={updateAssetQuotes}
+              onRefetchQuotes={setAssetPendingRefetch}
+              isUpdatingQuotes={updateQuotesMutation.isPending}
+              isRefetchingQuotes={refetchQuotesMutation.isPending}
+            />
           ) : view === "cards" ? (
             <AssetsCardGrid
-            assets={classAssets}
-            latestQuotes={latestQuotes}
-            heldAssetIds={heldAssetIds}
-            isLoading={isLoading || isQuotesLoading}
-            onEdit={setEditingAsset}
-            onDelete={setAssetPendingDelete}
-            onUpdateQuotes={updateAssetQuotes}
-            onRefetchQuotes={setAssetPendingRefetch}
-            isUpdatingQuotes={updateQuotesMutation.isPending}
-            isRefetchingQuotes={refetchQuotesMutation.isPending}
-          />
+              assets={classAssets}
+              latestQuotes={latestQuotes}
+              heldAssetIds={heldAssetIds}
+              isLoading={isLoading || isQuotesLoading}
+              onEdit={setEditingAsset}
+              onDelete={setAssetPendingDelete}
+              onUpdateQuotes={updateAssetQuotes}
+              onRefetchQuotes={setAssetPendingRefetch}
+              isUpdatingQuotes={updateQuotesMutation.isPending}
+              isRefetchingQuotes={refetchQuotesMutation.isPending}
+            />
           ) : (
             <AssetsTable
-            assets={classAssets}
-            latestQuotes={latestQuotes}
-            heldAssetIds={heldAssetIds}
-            isLoading={isLoading || isQuotesLoading}
-            onEdit={setEditingAsset}
-            onDelete={setAssetPendingDelete}
-            onUpdateQuotes={updateAssetQuotes}
-            onRefetchQuotes={setAssetPendingRefetch}
-            isUpdatingQuotes={updateQuotesMutation.isPending}
-            isRefetchingQuotes={refetchQuotesMutation.isPending}
-          />
+              assets={classAssets}
+              latestQuotes={latestQuotes}
+              heldAssetIds={heldAssetIds}
+              isLoading={isLoading || isQuotesLoading}
+              onEdit={setEditingAsset}
+              onDelete={setAssetPendingDelete}
+              onUpdateQuotes={updateAssetQuotes}
+              onRefetchQuotes={setAssetPendingRefetch}
+              isUpdatingQuotes={updateQuotesMutation.isPending}
+              isRefetchingQuotes={refetchQuotesMutation.isPending}
+            />
           )}
         </div>
       </div>

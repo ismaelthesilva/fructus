@@ -1097,5 +1097,42 @@
     "paused": "Synchronisierung nach wiederholten Fehlern pausiert",
     "pending": "Noch kein Anbieterkurs synchronisiert",
     "no_data": "Noch keine Daten vom Anbieter verfügbar"
+  },
+  "fundamentals": {
+    "load": "Von der SEC laden",
+    "loading": "Wird geladen…",
+    "retry": "Erneut versuchen",
+    "error": "Die SEC ist nicht erreichbar. Versuchen Sie es später.",
+    "intro": "Laden Sie die öffentlichen Berichte von {{symbol}} aus SEC EDGAR. Abgefragt wird nur die Unternehmensnummer.",
+    "not_found": "Die SEC hat für dieses Symbol keine US-GAAP-Berichte.",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "Jährlich",
+    "quarterly": "Quartalsweise",
+    "income": "Ergebnis und Cashflow",
+    "balance": "Bilanz",
+    "indicators": "Kennzahlen",
+    "valuation_note": "Aktueller Kurs im Verhältnis zum letzten vollen Geschäftsjahr. Prüfen Sie den offiziellen Bericht.",
+    "tabs": {
+      "statements": "Abschlüsse",
+      "kpis": "Kennzahlen",
+      "valuation": "Bewertung"
+    },
+    "rows": {
+      "revenue": "Umsatz",
+      "operatingIncome": "Betriebsergebnis",
+      "netIncome": "Nettogewinn",
+      "epsDiluted": "Verwässertes EPS",
+      "operatingCashFlow": "Operativer Cashflow",
+      "assets": "Bilanzsumme",
+      "liabilities": "Verbindlichkeiten",
+      "equity": "Eigenkapital",
+      "revenueGrowth": "Umsatzwachstum",
+      "operatingMargin": "Operative Marge",
+      "netMargin": "Nettomarge",
+      "returnOnEquity": "Eigenkapitalrendite",
+      "liabilitiesToEquity": "Verbindlichkeiten / Eigenkapital",
+      "marketCap": "Marktkapitalisierung"
+    },
+    "not_configured": "Für diese Installation ist kein SEC-Kontakt gesetzt (FRUCTUS_SEC_USER_AGENT), daher wurde nichts abgefragt."
   }
 }

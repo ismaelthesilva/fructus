@@ -1097,5 +1097,42 @@
     "paused": "반복된 오류로 동기화가 일시 중지되었습니다",
     "pending": "데이터 제공업체의 시세가 아직 동기화되지 않았습니다",
     "no_data": "데이터 제공업체의 데이터가 아직 없습니다"
+  },
+  "fundamentals": {
+    "load": "SEC에서 불러오기",
+    "loading": "불러오는 중…",
+    "retry": "다시 시도",
+    "error": "SEC에 연결할 수 없습니다. 나중에 다시 시도하세요.",
+    "intro": "SEC EDGAR에서 {{symbol}}의 공시를 불러옵니다. 회사 번호만 요청합니다.",
+    "not_found": "이 종목의 US GAAP 공시가 SEC에 없습니다.",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "연간",
+    "quarterly": "분기",
+    "income": "손익 및 현금흐름",
+    "balance": "재무상태표",
+    "indicators": "지표",
+    "valuation_note": "마지막 회계연도 대비 현재 주가입니다. 결정하기 전에 공식 보고서를 확인하세요.",
+    "tabs": {
+      "statements": "재무제표",
+      "kpis": "지표",
+      "valuation": "가치평가"
+    },
+    "rows": {
+      "revenue": "매출",
+      "operatingIncome": "영업이익",
+      "netIncome": "순이익",
+      "epsDiluted": "희석 EPS",
+      "operatingCashFlow": "영업현금흐름",
+      "assets": "총자산",
+      "liabilities": "총부채",
+      "equity": "자본",
+      "revenueGrowth": "매출 성장률",
+      "operatingMargin": "영업이익률",
+      "netMargin": "순이익률",
+      "returnOnEquity": "자기자본이익률",
+      "liabilitiesToEquity": "부채/자본",
+      "marketCap": "시가총액"
+    },
+    "not_configured": "SEC 연락처(FRUCTUS_SEC_USER_AGENT)가 설정되지 않아 아무것도 요청하지 않았습니다."
   }
 }

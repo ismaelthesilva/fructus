@@ -1,7 +1,15 @@
 import type { ParsedAsset } from "./asset-utils";
 
 /** Classes the securities list filters by, in display order. */
-export const ASSET_CLASSES = ["equity", "crypto", "bond", "option", "fx", "metal", "other"] as const;
+export const ASSET_CLASSES = [
+  "equity",
+  "crypto",
+  "bond",
+  "option",
+  "fx",
+  "metal",
+  "other",
+] as const;
 
 export type AssetClass = (typeof ASSET_CLASSES)[number];
 export type AssetClassFilterValue = AssetClass | "all";
