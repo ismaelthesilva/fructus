@@ -2012,5 +2012,62 @@
       "internalTransfer": "Transferência interna",
       "notExternal": "Não marcado como externo"
     }
+  },
+  "fructusAccount": {
+    "title": "Conta",
+    "subtitle": "Sua conta e seu plano do Fructus. Os dados financeiros ficam neste aparelho.",
+    "not_configured": "Esta instalação não tem serviço de contas, então nenhum limite de plano se aplica.",
+    "email": "E-mail",
+    "password": "Senha (10 caracteres ou mais)",
+    "code": "Código de 6 dígitos",
+    "code_sent": "Enviamos um código para {{email}}.",
+    "resend": "Enviar novo código",
+    "renews_on": "Renova em {{date}}",
+    "ends_on": "Termina em {{date}}",
+    "stale": "Não deu para confirmar seu plano. Mostrando o último conhecido.",
+    "manage": "Gerenciar assinatura",
+    "subscribe_monthly": "Assinar mensal",
+    "subscribe_annual": "Assinar anual",
+    "refresh": "Atualizar plano",
+    "logout": "Sair",
+    "delete": "Excluir conta",
+    "delete_warning": "Isso cancela sua assinatura e exclui sua conta. Os dados neste aparelho ficam.",
+    "pro_feature": "Este recurso faz parte do Fructus Pro.",
+    "view_plan": "Ver plano",
+    "account_limit": "O plano Free tem até {{count}} contas.",
+    "steps": {
+      "login": "Entrar",
+      "register": "Criar conta",
+      "verify": "Confirme seu e-mail",
+      "forgot": "Esqueci minha senha",
+      "reset": "Criar nova senha"
+    },
+    "submit": {
+      "login": "Entrar",
+      "register": "Criar conta",
+      "verify": "Confirmar",
+      "forgot": "Enviar código",
+      "reset": "Salvar senha"
+    },
+    "invalid": {
+      "email": "Informe um e-mail válido.",
+      "password": "Use pelo menos 10 caracteres.",
+      "code": "Informe os 6 dígitos."
+    },
+    "errors": {
+      "invalid_credentials": "E-mail ou senha incorretos.",
+      "email_taken": "Este e-mail já tem conta.",
+      "invalid_code": "Código incorreto.",
+      "expired_code": "O código expirou. Peça um novo.",
+      "too_many_attempts": "Muitas tentativas. Peça um novo código.",
+      "rate_limited": "Muitos pedidos. Espere alguns minutos.",
+      "email_not_sent": "Não foi possível enviar o e-mail. Tente de novo.",
+      "offline": "Sem conexão com o serviço de contas.",
+      "unauthorized": "Sua sessão terminou. Entre de novo.",
+      "already_subscribed": "Esta conta já tem o Pro.",
+      "billing_unavailable": "Pagamentos indisponíveis no momento.",
+      "no_billing_account": "Ainda não há conta de cobrança.",
+      "request_failed": "Algo deu errado. Tente de novo."
+    }
   }
 }

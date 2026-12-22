@@ -2012,5 +2012,62 @@
       "internalTransfer": "Virement interne",
       "notExternal": "Non marqué comme externe"
     }
+  },
+  "fructusAccount": {
+    "title": "Compte",
+    "subtitle": "Votre compte et votre offre Fructus. Vos données financières restent sur cet appareil.",
+    "not_configured": "Cette installation n'a pas de service de comptes : aucune limite d'offre ne s'applique.",
+    "email": "E-mail",
+    "password": "Mot de passe (10 caractères ou plus)",
+    "code": "Code à 6 chiffres",
+    "code_sent": "Nous avons envoyé un code à {{email}}.",
+    "resend": "Envoyer un nouveau code",
+    "renews_on": "Renouvellement le {{date}}",
+    "ends_on": "Fin le {{date}}",
+    "stale": "Impossible de confirmer votre offre. La dernière connue est affichée.",
+    "manage": "Gérer l'abonnement",
+    "subscribe_monthly": "S'abonner au mois",
+    "subscribe_annual": "S'abonner à l'année",
+    "refresh": "Actualiser l'offre",
+    "logout": "Se déconnecter",
+    "delete": "Supprimer le compte",
+    "delete_warning": "Votre abonnement est résilié et votre compte supprimé. Les données de cet appareil sont conservées.",
+    "pro_feature": "Cette fonction fait partie de Fructus Pro.",
+    "view_plan": "Voir l'offre",
+    "account_limit": "L'offre Free permet jusqu'à {{count}} comptes.",
+    "steps": {
+      "login": "Se connecter",
+      "register": "Créer un compte",
+      "verify": "Confirmez votre e-mail",
+      "forgot": "Mot de passe oublié",
+      "reset": "Nouveau mot de passe"
+    },
+    "submit": {
+      "login": "Se connecter",
+      "register": "Créer le compte",
+      "verify": "Confirmer",
+      "forgot": "Envoyer le code",
+      "reset": "Enregistrer"
+    },
+    "invalid": {
+      "email": "Saisissez un e-mail valide.",
+      "password": "Utilisez au moins 10 caractères.",
+      "code": "Saisissez les 6 chiffres."
+    },
+    "errors": {
+      "invalid_credentials": "E-mail ou mot de passe incorrect.",
+      "email_taken": "Cet e-mail a déjà un compte.",
+      "invalid_code": "Code incorrect.",
+      "expired_code": "Le code a expiré. Demandez-en un nouveau.",
+      "too_many_attempts": "Trop de tentatives. Demandez un nouveau code.",
+      "rate_limited": "Trop de requêtes. Patientez quelques minutes.",
+      "email_not_sent": "L'e-mail n'a pas pu être envoyé. Réessayez.",
+      "offline": "Pas de connexion au service de comptes.",
+      "unauthorized": "Votre session est terminée. Reconnectez-vous.",
+      "already_subscribed": "Ce compte a déjà Pro.",
+      "billing_unavailable": "Les paiements sont indisponibles pour le moment.",
+      "no_billing_account": "Pas encore de compte de facturation.",
+      "request_failed": "Une erreur est survenue. Réessayez."
+    }
   }
 }

@@ -1960,5 +1960,62 @@
       "internalTransfer": "Internal transfer",
       "notExternal": "Not marked external"
     }
+  },
+  "fructusAccount": {
+    "title": "Account",
+    "subtitle": "Your Fructus account and plan. Your financial data stays on this device.",
+    "not_configured": "This installation has no accounts service, so no plan limits apply.",
+    "email": "Email",
+    "password": "Password (10 characters or more)",
+    "code": "6-digit code",
+    "code_sent": "We sent a code to {{email}}.",
+    "resend": "Send a new code",
+    "renews_on": "Renews on {{date}}",
+    "ends_on": "Ends on {{date}}",
+    "stale": "Could not confirm your plan. Showing the last known one.",
+    "manage": "Manage subscription",
+    "subscribe_monthly": "Subscribe monthly",
+    "subscribe_annual": "Subscribe yearly",
+    "refresh": "Refresh plan",
+    "logout": "Sign out",
+    "delete": "Delete account",
+    "delete_warning": "This cancels your subscription and deletes your account. The data on this device is kept.",
+    "pro_feature": "This feature is part of Fructus Pro.",
+    "view_plan": "View plan",
+    "account_limit": "The Free plan has up to {{count}} accounts.",
+    "steps": {
+      "login": "Sign in",
+      "register": "Create account",
+      "verify": "Confirm your email",
+      "forgot": "I forgot my password",
+      "reset": "Set a new password"
+    },
+    "submit": {
+      "login": "Sign in",
+      "register": "Create account",
+      "verify": "Confirm",
+      "forgot": "Send code",
+      "reset": "Save password"
+    },
+    "invalid": {
+      "email": "Enter a valid email.",
+      "password": "Use at least 10 characters.",
+      "code": "Enter the 6 digits."
+    },
+    "errors": {
+      "invalid_credentials": "Wrong email or password.",
+      "email_taken": "This email already has an account.",
+      "invalid_code": "Wrong code.",
+      "expired_code": "The code expired. Ask for a new one.",
+      "too_many_attempts": "Too many attempts. Ask for a new code.",
+      "rate_limited": "Too many requests. Wait a few minutes.",
+      "email_not_sent": "The email could not be sent. Try again.",
+      "offline": "No connection to the accounts service.",
+      "unauthorized": "Your session ended. Sign in again.",
+      "already_subscribed": "This account already has Pro.",
+      "billing_unavailable": "Payments are unavailable right now.",
+      "no_billing_account": "There is no billing account yet.",
+      "request_failed": "Something went wrong. Try again."
+    }
   }
 }

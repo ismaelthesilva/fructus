@@ -1960,5 +1960,62 @@
       "internalTransfer": "Interne Übertragung",
       "notExternal": "Nicht als extern markiert"
     }
+  },
+  "fructusAccount": {
+    "title": "Konto",
+    "subtitle": "Ihr Fructus-Konto und Tarif. Ihre Finanzdaten bleiben auf diesem Gerät.",
+    "not_configured": "Diese Installation hat keinen Kontodienst, daher gelten keine Tarifgrenzen.",
+    "email": "E-Mail",
+    "password": "Passwort (mindestens 10 Zeichen)",
+    "code": "6-stelliger Code",
+    "code_sent": "Wir haben einen Code an {{email}} gesendet.",
+    "resend": "Neuen Code senden",
+    "renews_on": "Verlängert sich am {{date}}",
+    "ends_on": "Endet am {{date}}",
+    "stale": "Der Tarif konnte nicht bestätigt werden. Angezeigt wird der zuletzt bekannte.",
+    "manage": "Abo verwalten",
+    "subscribe_monthly": "Monatlich abonnieren",
+    "subscribe_annual": "Jährlich abonnieren",
+    "refresh": "Tarif aktualisieren",
+    "logout": "Abmelden",
+    "delete": "Konto löschen",
+    "delete_warning": "Das Abo wird gekündigt und das Konto gelöscht. Die Daten auf diesem Gerät bleiben erhalten.",
+    "pro_feature": "Diese Funktion gehört zu Fructus Pro.",
+    "view_plan": "Tarif ansehen",
+    "account_limit": "Im Free-Tarif sind bis zu {{count}} Konten möglich.",
+    "steps": {
+      "login": "Anmelden",
+      "register": "Konto erstellen",
+      "verify": "E-Mail bestätigen",
+      "forgot": "Passwort vergessen",
+      "reset": "Neues Passwort"
+    },
+    "submit": {
+      "login": "Anmelden",
+      "register": "Konto erstellen",
+      "verify": "Bestätigen",
+      "forgot": "Code senden",
+      "reset": "Passwort speichern"
+    },
+    "invalid": {
+      "email": "Geben Sie eine gültige E-Mail ein.",
+      "password": "Mindestens 10 Zeichen.",
+      "code": "Geben Sie die 6 Ziffern ein."
+    },
+    "errors": {
+      "invalid_credentials": "E-Mail oder Passwort falsch.",
+      "email_taken": "Für diese E-Mail gibt es bereits ein Konto.",
+      "invalid_code": "Falscher Code.",
+      "expired_code": "Der Code ist abgelaufen. Fordern Sie einen neuen an.",
+      "too_many_attempts": "Zu viele Versuche. Fordern Sie einen neuen Code an.",
+      "rate_limited": "Zu viele Anfragen. Warten Sie einige Minuten.",
+      "email_not_sent": "Die E-Mail konnte nicht gesendet werden. Versuchen Sie es erneut.",
+      "offline": "Keine Verbindung zum Kontodienst.",
+      "unauthorized": "Ihre Sitzung ist beendet. Melden Sie sich erneut an.",
+      "already_subscribed": "Dieses Konto hat bereits Pro.",
+      "billing_unavailable": "Zahlungen sind derzeit nicht verfügbar.",
+      "no_billing_account": "Es gibt noch kein Abrechnungskonto.",
+      "request_failed": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+    }
   }
 }

@@ -534,6 +534,7 @@ pub fn run() {
             commands::platform::is_mobile,
             commands::platform::is_desktop,
             // Secrets commands
+            commands::fructus_account::fructus_account,
             commands::secrets::set_secret,
             commands::secrets::get_secret,
             commands::secrets::get_profile_sync_identity,

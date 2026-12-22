@@ -1933,5 +1933,62 @@
       "internalTransfer": "내부 이체",
       "notExternal": "외부로 표시되지 않음"
     }
+  },
+  "fructusAccount": {
+    "title": "계정",
+    "subtitle": "Fructus 계정과 요금제입니다. 금융 데이터는 이 기기에 남습니다.",
+    "not_configured": "이 설치에는 계정 서비스가 없어 요금제 제한이 없습니다.",
+    "email": "이메일",
+    "password": "비밀번호(10자 이상)",
+    "code": "6자리 코드",
+    "code_sent": "{{email}}(으)로 코드를 보냈습니다.",
+    "resend": "새 코드 보내기",
+    "renews_on": "{{date}}에 갱신",
+    "ends_on": "{{date}}에 종료",
+    "stale": "요금제를 확인할 수 없어 마지막으로 확인한 내용을 표시합니다.",
+    "manage": "구독 관리",
+    "subscribe_monthly": "월간 구독",
+    "subscribe_annual": "연간 구독",
+    "refresh": "요금제 새로고침",
+    "logout": "로그아웃",
+    "delete": "계정 삭제",
+    "delete_warning": "구독이 해지되고 계정이 삭제됩니다. 이 기기의 데이터는 남습니다.",
+    "pro_feature": "이 기능은 Fructus Pro에 포함됩니다.",
+    "view_plan": "요금제 보기",
+    "account_limit": "Free 요금제는 계좌를 {{count}}개까지 만들 수 있습니다.",
+    "steps": {
+      "login": "로그인",
+      "register": "계정 만들기",
+      "verify": "이메일 확인",
+      "forgot": "비밀번호를 잊었어요",
+      "reset": "새 비밀번호 설정"
+    },
+    "submit": {
+      "login": "로그인",
+      "register": "계정 만들기",
+      "verify": "확인",
+      "forgot": "코드 보내기",
+      "reset": "비밀번호 저장"
+    },
+    "invalid": {
+      "email": "올바른 이메일을 입력하세요.",
+      "password": "10자 이상 입력하세요.",
+      "code": "숫자 6자리를 입력하세요."
+    },
+    "errors": {
+      "invalid_credentials": "이메일 또는 비밀번호가 올바르지 않습니다.",
+      "email_taken": "이미 가입된 이메일입니다.",
+      "invalid_code": "코드가 올바르지 않습니다.",
+      "expired_code": "코드가 만료되었습니다. 새 코드를 요청하세요.",
+      "too_many_attempts": "시도 횟수가 너무 많습니다. 새 코드를 요청하세요.",
+      "rate_limited": "요청이 너무 많습니다. 몇 분 뒤에 다시 시도하세요.",
+      "email_not_sent": "이메일을 보낼 수 없습니다. 다시 시도하세요.",
+      "offline": "계정 서비스에 연결할 수 없습니다.",
+      "unauthorized": "세션이 종료되었습니다. 다시 로그인하세요.",
+      "already_subscribed": "이미 Pro 계정입니다.",
+      "billing_unavailable": "지금은 결제를 이용할 수 없습니다.",
+      "no_billing_account": "아직 결제 계정이 없습니다.",
+      "request_failed": "문제가 발생했습니다. 다시 시도하세요."
+    }
   }
 }

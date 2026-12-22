@@ -14,6 +14,7 @@ pub mod custom_provider;
 pub mod errors;
 pub mod events;
 pub mod exports;
+pub mod fructus_account;
 pub mod fx;
 pub mod goals;
 pub mod health;

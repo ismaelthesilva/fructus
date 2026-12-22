@@ -25,6 +25,9 @@ import { Input } from "@wealthfolio/ui/components/ui/input";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { FREE_ACCOUNT_LIMIT, useIsFreePlan } from "@/hooks/use-fructus-account";
+import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 import { SettingsHeader } from "../settings-header";
 import { AccountEditModal } from "./components/account-edit-modal";
 import { SettingsList } from "@/components/settings-list";
@@ -55,7 +58,19 @@ const SettingsAccountsPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [filter, setFilter] = useState<FilterType>("all");
 
+  const navigate = useNavigate();
+  const isFreePlan = useIsFreePlan();
   const handleAddAccount = () => {
+    // Existing accounts stay usable; only adding past the limit needs Pro.
+    if (isFreePlan && accounts.length >= FREE_ACCOUNT_LIMIT) {
+      toast(t("settings:fructusAccount.account_limit", { count: FREE_ACCOUNT_LIMIT }), {
+        action: {
+          label: t("settings:fructusAccount.view_plan"),
+          onClick: () => navigate("/settings/account"),
+        },
+      });
+      return;
+    }
     setSelectedAccount(null);
     setVisibleModal(true);
   };

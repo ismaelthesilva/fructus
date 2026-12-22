@@ -7,6 +7,9 @@ import SettingsLayout from "./settings-layout";
 
 const mocks = vi.hoisted(() => ({ platform: { isTauri: true, isMobile: false } }));
 // The real usePlatform asks Tauri for platform info, which jsdom lacks.
+vi.mock("@/hooks/use-fructus-account", () => ({
+  useFructusAccount: () => ({ data: undefined }),
+}));
 vi.mock("@/hooks/use-platform", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/hooks/use-platform")>()),
   usePlatform: () => mocks.platform,

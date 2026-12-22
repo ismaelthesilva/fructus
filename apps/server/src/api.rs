@@ -49,6 +49,7 @@ mod device_sync;
 #[cfg(feature = "device-sync")]
 pub(crate) mod device_sync_engine;
 mod exchange_rates;
+mod fructus_account;
 mod goals;
 mod health;
 mod holdings;
@@ -207,6 +208,7 @@ fn app_router_with_profiles(
         .merge(market_data::router())
         .merge(assets::router())
         .merge(secrets::router())
+        .merge(fructus_account::router())
         .merge(addon_network::router())
         .merge(limits::router())
         .merge(addons::router())

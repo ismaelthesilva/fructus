@@ -16,6 +16,7 @@ import ActivityPage from "@/pages/activity/activity-page";
 import ActivityImportPage from "@/pages/activity/import/activity-import-page";
 import { TransferReviewPage } from "@/pages/activity/transfer-review/transfer-review-page";
 import AssetsPage from "@/pages/asset/assets-page";
+import AccountSettingsPage from "@/pages/settings/account/account-settings-page";
 import PortfolioPage from "@/pages/dashboard/portfolio-page";
 import HoldingsPage from "@/pages/holdings/holdings-page";
 import PortfolioInsightsPage from "@/pages/insights/portfolio-insights";
@@ -133,6 +134,7 @@ export const AppScreenRoutes = memo(function AppScreenRoutes({ location }: AppSc
         <Route path="portfolios" element={<PortfoliosPage />} />
         <Route path="appearance" element={<SettingsAppearancePage />} />
         <Route path="about" element={<AboutSettingsPage />} />
+        <Route path="account" element={<AccountSettingsPage />} />
         <Route path="exports" element={<ExportSettingsPage />} />
         <Route path="contribution-limits" element={<ContributionLimitPage />} />
         <Route path="contribution-limits/:limitId" element={<ContributionLimitDetailPage />} />

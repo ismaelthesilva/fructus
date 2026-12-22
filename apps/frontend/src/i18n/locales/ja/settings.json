@@ -1933,5 +1933,62 @@
       "internalTransfer": "内部振替",
       "notExternal": "外部として未指定"
     }
+  },
+  "fructusAccount": {
+    "title": "アカウント",
+    "subtitle": "Fructus のアカウントとプラン。財務データはこの端末に保存されます。",
+    "not_configured": "このインストールにはアカウントサービスがないため、プランの制限はありません。",
+    "email": "メールアドレス",
+    "password": "パスワード(10文字以上)",
+    "code": "6桁のコード",
+    "code_sent": "{{email}} にコードを送信しました。",
+    "resend": "コードを再送信",
+    "renews_on": "{{date}} に更新されます",
+    "ends_on": "{{date}} に終了します",
+    "stale": "プランを確認できませんでした。最後に確認した内容を表示しています。",
+    "manage": "サブスクリプションを管理",
+    "subscribe_monthly": "月額で登録",
+    "subscribe_annual": "年額で登録",
+    "refresh": "プランを更新",
+    "logout": "ログアウト",
+    "delete": "アカウントを削除",
+    "delete_warning": "サブスクリプションを解約し、アカウントを削除します。この端末のデータは残ります。",
+    "pro_feature": "この機能は Fructus Pro に含まれます。",
+    "view_plan": "プランを見る",
+    "account_limit": "Free プランの口座は {{count}} 件までです。",
+    "steps": {
+      "login": "ログイン",
+      "register": "アカウント作成",
+      "verify": "メールアドレスの確認",
+      "forgot": "パスワードを忘れた場合",
+      "reset": "新しいパスワードの設定"
+    },
+    "submit": {
+      "login": "ログイン",
+      "register": "作成する",
+      "verify": "確認する",
+      "forgot": "コードを送信",
+      "reset": "パスワードを保存"
+    },
+    "invalid": {
+      "email": "有効なメールアドレスを入力してください。",
+      "password": "10文字以上で入力してください。",
+      "code": "6桁の数字を入力してください。"
+    },
+    "errors": {
+      "invalid_credentials": "メールアドレスまたはパスワードが違います。",
+      "email_taken": "このメールアドレスは登録済みです。",
+      "invalid_code": "コードが違います。",
+      "expired_code": "コードの有効期限が切れました。再送信してください。",
+      "too_many_attempts": "試行回数が多すぎます。新しいコードを取得してください。",
+      "rate_limited": "リクエストが多すぎます。数分お待ちください。",
+      "email_not_sent": "メールを送信できませんでした。もう一度お試しください。",
+      "offline": "アカウントサービスに接続できません。",
+      "unauthorized": "セッションが終了しました。再度ログインしてください。",
+      "already_subscribed": "このアカウントはすでに Pro です。",
+      "billing_unavailable": "現在お支払いを利用できません。",
+      "no_billing_account": "請求アカウントはまだありません。",
+      "request_failed": "問題が発生しました。もう一度お試しください。"
+    }
   }
 }

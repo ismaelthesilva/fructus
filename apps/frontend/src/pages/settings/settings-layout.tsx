@@ -8,6 +8,7 @@ import { SidebarNav } from "./sidebar-nav";
 import { cardSurfaceClassName } from "@wealthfolio/ui/components/ui/card";
 import { CONNECT_UI_ENABLED } from "@/lib/connect-config";
 import { cn } from "@/lib/utils";
+import { useFructusAccount } from "@/hooks/use-fructus-account";
 
 export default function SettingsLayout() {
   const { t } = useTranslation();
@@ -17,11 +18,24 @@ export default function SettingsLayout() {
   // The embedded MCP server only ships in the desktop build & web server, not on iOS/Android app.
   const hasMcpServer = !(isTauri && isMobile);
 
+  // Only offered when this build or server points at an accounts service.
+  const hasAccounts = !!useFructusAccount().data?.status.configured;
+
   const sections = useMemo(
     () => [
       {
         title: t("settings:nav.sections.preferences"),
         items: [
+          ...(hasAccounts
+            ? [
+                {
+                  title: t("settings:fructusAccount.title"),
+                  href: "account",
+                  subtitle: t("settings:fructusAccount.subtitle"),
+                  icon: <Icons.Users className="size-5" />,
+                },
+              ]
+            : []),
           {
             title: t("settings:nav.items.general"),
             href: "general",
@@ -148,7 +162,7 @@ export default function SettingsLayout() {
         ],
       },
     ],
-    [t, hasMcpServer],
+    [t, hasMcpServer, hasAccounts],
   );
 
   // Check if we're on the main settings page (mobile) or a specific setting page
