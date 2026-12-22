@@ -246,7 +246,13 @@
       "precious_metal": "貴金属",
       "liability": "負債",
       "other": "その他の資産"
-    }
+    },
+    "facts": {
+      "class": "クラス",
+      "exchange": "取引所",
+      "currency": "通貨"
+    },
+    "sections": "銘柄のセクション"
   },
   "editSheet": {
     "moex_symbol_placeholder": "例: SBER, AFLT",

@@ -246,7 +246,13 @@
       "precious_metal": "Precious Metal",
       "liability": "Liability",
       "other": "Other Asset"
-    }
+    },
+    "facts": {
+      "class": "Class",
+      "exchange": "Exchange",
+      "currency": "Currency"
+    },
+    "sections": "Asset sections"
   },
   "editSheet": {
     "moex_symbol_placeholder": "e.g. SBER, AFLT",

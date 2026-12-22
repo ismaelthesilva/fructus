@@ -70,6 +70,9 @@ import AssetDetailCard from "./asset-detail-card";
 import { AssetEditSheet } from "./asset-edit-sheet";
 import AssetHistoryCard from "./asset-history-card";
 import AssetLotsTable from "./asset-lots-table";
+import { assetClassOf } from "./asset-classes";
+import { ASSET_SECTION_ICONS, AssetSectionTabs } from "./asset-section-tabs";
+import { AssetStatCards } from "./asset-stat-cards";
 import { useAssetProfile } from "./hooks/use-asset-profile";
 import { useAssetProfileMutations } from "./hooks/use-asset-profile-mutations";
 import { useQuoteMutations } from "./hooks/use-quote-mutations";
@@ -650,7 +653,7 @@ export const AssetProfilePage = () => {
       items.push({ value: "snapshots", label: t("asset:profile.snapshots") });
     }
     items.push({ value: "quotes", label: t("asset:profile.quotes") });
-    return items;
+    return items.map((item) => ({ ...item, icon: ASSET_SECTION_ICONS[item.value] }));
   }, [hasManualSnapshots, assetLots.length, t]);
 
   const overviewSubTabIndex = Math.max(
@@ -933,12 +936,22 @@ export const AssetProfilePage = () => {
           )}
         </div>
 
-        {/* ISIN */}
-        {profile?.isin && (
-          <p className="text-muted-foreground text-sm">
-            <span className="font-medium">{t("asset:profile.isin_label")}</span> {profile.isin}
-          </p>
-        )}
+        <AssetStatCards
+          stats={[
+            {
+              label: t("asset:profile.facts.class"),
+              value: assetProfile
+                ? t(`asset:securities.classes.${assetClassOf(assetProfile)}`)
+                : null,
+            },
+            { label: t("asset:profile.facts.exchange"), value: assetProfile?.exchangeName },
+            {
+              label: t("asset:profile.facts.currency"),
+              value: assetProfile?.quoteCcy ?? profile?.currency,
+            },
+            { label: "ISIN", value: profile?.isin },
+          ]}
+        />
 
         {/* Notes section */}
         <p className="text-muted-foreground text-sm">
@@ -1762,13 +1775,18 @@ export const AssetProfilePage = () => {
                 )}
               </div>
             )}
+            <AssetSectionTabs
+              items={overviewSubTabs}
+              value={overviewSubTab}
+              onValueChange={handleSubTabChange}
+              label={t("asset:profile.sections")}
+            />
             <SwipableView
               withMobileNavOffset
               // Open on the sub-tab the URL names; Lots and Snapshots join once their data loads.
               initialIndex={overviewSubTabIndex}
               selectedIndex={overviewSubTabIndex}
               items={swipableTabs}
-              displayToggle={true}
               onViewChange={(_index: number, name: string) => {
                 const match = overviewSubTabs.find((t) => t.label === name);
                 if (match) handleSubTabChange(match.value);
@@ -1799,11 +1817,11 @@ export const AssetProfilePage = () => {
               </div>
             )}
 
-            <AnimatedToggleGroup
+            <AssetSectionTabs
               items={overviewSubTabs}
               value={overviewSubTab}
               onValueChange={handleSubTabChange}
-              className="text-sm"
+              label={t("asset:profile.sections")}
             />
 
             {subTabContent[overviewSubTab]}

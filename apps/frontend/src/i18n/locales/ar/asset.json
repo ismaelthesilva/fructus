@@ -876,7 +876,13 @@
     "type": "النوع",
     "update_price": "تحديث السعر",
     "update_value": "تحديث القيمة",
-    "valuation": "التقييم"
+    "valuation": "التقييم",
+    "facts": {
+      "class": "الفئة",
+      "exchange": "البورصة",
+      "currency": "العملة"
+    },
+    "sections": "أقسام الأصل"
   },
   "quickAdd": {
     "add_liability": "إضافة التزام",

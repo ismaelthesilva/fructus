@@ -246,7 +246,13 @@
       "precious_metal": "Metallo prezioso",
       "liability": "Passività",
       "other": "Altro asset"
-    }
+    },
+    "facts": {
+      "class": "Classe",
+      "exchange": "Borsa",
+      "currency": "Valuta"
+    },
+    "sections": "Sezioni del titolo"
   },
   "editSheet": {
     "moex_symbol_placeholder": "ad es. SBER, AFLT",

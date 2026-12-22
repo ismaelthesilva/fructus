@@ -246,7 +246,13 @@
       "precious_metal": "귀금속",
       "liability": "부채",
       "other": "기타 자산"
-    }
+    },
+    "facts": {
+      "class": "자산군",
+      "exchange": "거래소",
+      "currency": "통화"
+    },
+    "sections": "종목 섹션"
   },
   "editSheet": {
     "moex_symbol_placeholder": "예: SBER, AFLT",

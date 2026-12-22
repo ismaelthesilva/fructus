@@ -246,7 +246,13 @@
       "precious_metal": "Edelmetall",
       "liability": "Verbindlichkeit",
       "other": "Sonstige Anlage"
-    }
+    },
+    "facts": {
+      "class": "Klasse",
+      "exchange": "Börse",
+      "currency": "Währung"
+    },
+    "sections": "Bereiche des Wertpapiers"
   },
   "editSheet": {
     "moex_symbol_placeholder": "z. B. SBER, AFLT",

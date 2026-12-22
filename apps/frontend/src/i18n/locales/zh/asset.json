@@ -246,7 +246,13 @@
       "precious_metal": "贵金属",
       "liability": "负债",
       "other": "其他资产"
-    }
+    },
+    "facts": {
+      "class": "类别",
+      "exchange": "交易所",
+      "currency": "货币"
+    },
+    "sections": "资产分区"
   },
   "editSheet": {
     "moex_symbol_placeholder": "例如 SBER、AFLT",
