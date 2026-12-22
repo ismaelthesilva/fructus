@@ -10,6 +10,14 @@ export interface FundamentalsPeriod {
   assets: number | null;
   liabilities: number | null;
   equity: number | null;
+  depreciation: number | null;
+  financialResult: number | null;
+  incomeTaxes: number | null;
+  discontinued: number | null;
+  /** Cash and short-term investments. */
+  cash: number | null;
+  debt: number | null;
+  dividendsPerShare: number | null;
 }
 
 export interface Fundamentals {
@@ -17,6 +25,8 @@ export interface Fundamentals {
   /** Newest first. */
   annual: FundamentalsPeriod[];
   quarterly: FundamentalsPeriod[];
+  /** The last twelve months, when newer than the last full year. */
+  trailing: FundamentalsPeriod | null;
   sharesOutstanding: number | null;
 }
 

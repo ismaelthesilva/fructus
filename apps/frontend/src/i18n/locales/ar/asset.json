@@ -1172,31 +1172,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "سنوي",
     "quarterly": "ربع سنوي",
-    "income": "الدخل والتدفق النقدي",
-    "balance": "الميزانية العمومية",
-    "indicators": "المؤشرات",
     "valuation_note": "السعر الحالي مقابل آخر سنة مالية كاملة. راجع التقرير الرسمي قبل اتخاذ القرار.",
     "tabs": {
-      "statements": "القوائم المالية",
-      "kpis": "المؤشرات",
+      "statements": "الجدول",
       "valuation": "التقييم"
     },
     "rows": {
-      "revenue": "الإيرادات",
-      "operatingIncome": "الربح التشغيلي",
-      "netIncome": "صافي الربح",
-      "epsDiluted": "ربحية السهم المخففة",
-      "operatingCashFlow": "التدفق النقدي التشغيلي",
-      "assets": "إجمالي الأصول",
-      "liabilities": "إجمالي الخصوم",
-      "equity": "حقوق الملكية",
-      "revenueGrowth": "نمو الإيرادات",
-      "operatingMargin": "الهامش التشغيلي",
-      "netMargin": "هامش صافي الربح",
-      "returnOnEquity": "العائد على حقوق الملكية",
-      "liabilitiesToEquity": "الخصوم / حقوق الملكية",
       "marketCap": "القيمة السوقية"
     },
-    "not_configured": "لم يُضبط عنوان تواصل لـ SEC في هذا التثبيت (FRUCTUS_SEC_USER_AGENT)، لذا لم يُطلب شيء."
+    "not_configured": "لم يُضبط عنوان تواصل لـ SEC في هذا التثبيت (FRUCTUS_SEC_USER_AGENT)، لذا لم يُطلب شيء.",
+    "year": "السنة",
+    "quarter": "الربع",
+    "trailing": "12 شهرًا",
+    "unit": "USD (بالملايين)",
+    "growth": {
+      "gain": "الزيادة",
+      "change": "التغير",
+      "yearly": "سنويًا"
+    },
+    "columns": {
+      "revenue": "صافي الإيرادات",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "هامش EBITDA",
+      "depreciation": "الإهلاك",
+      "ebit": "EBIT",
+      "financialResult": "النتيجة المالية",
+      "incomeTaxes": "الضرائب",
+      "discontinued": "العمليات المتوقفة",
+      "netIncome": "صافي الربح",
+      "netMargin": "هامش صافي الربح",
+      "equity": "حقوق الملكية",
+      "returnOnEquity": "ROE",
+      "cash": "النقد",
+      "debt": "الدين",
+      "netDebt": "صافي الدين",
+      "netDebtToEbitda": "صافي الدين/EBITDA"
+    }
   }
 }

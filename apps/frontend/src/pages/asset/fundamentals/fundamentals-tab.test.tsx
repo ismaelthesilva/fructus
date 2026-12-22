@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { periodFixture } from "./fundamentals-fixtures";
 import { FundamentalsTab, type FundamentalsView } from "./fundamentals-tab";
 
 const mocks = vi.hoisted(() => ({ getFundamentals: vi.fn(), freePlan: false }));
@@ -10,17 +11,13 @@ vi.mock("@/adapters", () => ({ getFundamentals: mocks.getFundamentals }));
 vi.mock("@/hooks/use-fructus-account", () => ({ useIsFreePlan: () => mocks.freePlan }));
 vi.mock("@/components/pro-upsell", () => ({ ProUpsell: () => <p>upsell</p> }));
 
-const period = (year: number) => ({
-  end: `${year}-12-31`,
-  revenue: year * 1_000_000,
-  operatingIncome: null,
-  netIncome: 1_000_000,
-  epsDiluted: 2,
-  operatingCashFlow: null,
-  assets: null,
-  liabilities: null,
-  equity: null,
-});
+const period = (year: number) =>
+  periodFixture({
+    end: `${year}-12-31`,
+    revenue: year * 1_000_000,
+    netIncome: 1_000_000,
+    epsDiluted: 2,
+  });
 
 function show(view: FundamentalsView) {
   render(
@@ -40,6 +37,7 @@ beforeEach(() => {
       company: "Acme Inc.",
       annual: [period(2025), period(2024), period(2023)],
       quarterly: [],
+      trailing: null,
       sharesOutstanding: null,
     },
   });
@@ -52,8 +50,8 @@ describe("FundamentalsTab", () => {
     load();
     expect(await screen.findByText("Acme Inc. · SEC EDGAR")).toBeInTheDocument();
     expect(mocks.getFundamentals).toHaveBeenCalledWith("ACME");
-    // Three years of columns in each of the two tables.
-    expect(screen.getAllByRole("columnheader")).toHaveLength(8);
+    // One row per year, under the column titles.
+    expect(screen.getAllByRole("row")).toHaveLength(4);
   });
 
   it("shows two years of statements on Free and keeps the indicators for Pro", async () => {
@@ -61,9 +59,9 @@ describe("FundamentalsTab", () => {
     show("statements");
     load();
     await screen.findByText("Acme Inc. · SEC EDGAR");
-    expect(screen.getAllByRole("columnheader")).toHaveLength(6);
+    expect(screen.getAllByRole("row")).toHaveLength(3);
 
-    show("kpis");
+    show("valuation");
     expect(screen.getAllByText("upsell").length).toBeGreaterThan(0);
   });
 

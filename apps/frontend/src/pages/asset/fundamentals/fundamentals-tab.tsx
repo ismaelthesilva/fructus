@@ -2,19 +2,14 @@ import { useQuery } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { getFundamentals, type FundamentalsPeriod } from "@/adapters";
+import { getFundamentals } from "@/adapters";
 import { ProUpsell } from "@/components/pro-upsell";
 import { useIsFreePlan } from "@/hooks/use-fructus-account";
-import { cn } from "@/lib/utils";
-import {
-  AnimatedToggleGroup,
-  useAmountFormatting,
-  useDateFormatting,
-  useNumberFormatting,
-} from "@wealthfolio/ui";
+import { AnimatedToggleGroup, useAmountFormatting, useNumberFormatting } from "@wealthfolio/ui";
 import { Button } from "@wealthfolio/ui/components/ui/button";
 import { AssetStatCards } from "../asset-stat-cards";
-import { indicatorsOf, valuationOf } from "./fundamentals-metrics";
+import { valuationOf } from "./fundamentals-metrics";
+import { FundamentalsTable } from "./fundamentals-table";
 
 /** Free plans see the statements of the last two years. */
 const FREE_YEARS = 2;
@@ -28,63 +23,11 @@ interface FundamentalsTabProps {
   price: number;
 }
 
-interface Row {
-  label: string;
-  values: (string | null)[];
-}
-
-function StatementTable({
-  title,
-  tone,
-  columns,
-  rows,
-}: {
-  title: string;
-  tone: "primary" | "success";
-  columns: string[];
-  rows: Row[];
-}) {
-  const head = tone === "primary" ? "bg-primary/10 text-primary" : "bg-success/10 text-success";
-  return (
-    <div className="bg-card overflow-x-auto rounded-lg border">
-      <table className="w-full text-sm whitespace-nowrap">
-        <thead>
-          <tr className={head}>
-            <th scope="col" className="bg-card sticky start-0 p-0 text-start">
-              <span className={cn("block px-3 py-2", head)}>{title}</span>
-            </th>
-            {columns.map((column) => (
-              <th key={column} scope="col" className="px-3 py-2 text-end font-medium">
-                {column}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.label} className="border-t">
-              <th scope="row" className="bg-card sticky start-0 px-3 py-2 text-start font-medium">
-                {row.label}
-              </th>
-              {row.values.map((value, index) => (
-                <td key={columns[index]} className="px-3 py-2 text-end tabular-nums">
-                  {value ?? "—"}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 export function FundamentalsTab({ symbol, view, price }: FundamentalsTabProps) {
   const { t } = useTranslation();
   const isFreePlan = useIsFreePlan();
   const { formatCompactAmount } = useAmountFormatting();
-  const { formatPercent, formatDecimal } = useNumberFormatting();
-  const { formatCalendarDate } = useDateFormatting();
+  const { formatDecimal } = useNumberFormatting();
   const [frequency, setFrequency] = useState<"annual" | "quarterly">("annual");
   // Asking the SEC is the user's choice, never a side effect of opening the page.
   const query = useQuery({
@@ -122,19 +65,10 @@ export function FundamentalsTab({ symbol, view, price }: FundamentalsTabProps) {
   const annual = isFreePlan || frequency === "annual";
   const all = annual ? fundamentals.annual : fundamentals.quarterly;
   const periods = isFreePlan ? all.slice(0, FREE_YEARS) : all;
-  const columns = periods.map((period) => formatCalendarDate(period.end));
   const money = (value: number | null) =>
     value == null ? null : formatCompactAmount(value, "USD");
-  const percent = (value: number | null) => (value == null ? null : formatPercent(value));
   const multiple = (value: number | null) =>
     value == null ? null : `${formatDecimal(value, { maximumFractionDigits: 1 })}x`;
-  const row = (
-    key: string,
-    pick: (period: FundamentalsPeriod, index: number) => string | null,
-  ) => ({
-    label: t(`asset:fundamentals.rows.${key}`),
-    values: periods.map(pick),
-  });
   const valuation = valuationOf(fundamentals, price);
 
   return (
@@ -156,59 +90,16 @@ export function FundamentalsTab({ symbol, view, price }: FundamentalsTabProps) {
         )}
       </div>
 
-      {view === "statements" && (
+      {view !== "valuation" && (
         <>
-          <StatementTable
-            title={t("asset:fundamentals.income")}
-            tone="primary"
-            columns={columns}
-            rows={[
-              row("revenue", (p) => money(p.revenue)),
-              row("operatingIncome", (p) => money(p.operatingIncome)),
-              row("netIncome", (p) => money(p.netIncome)),
-              row("epsDiluted", (p) =>
-                p.epsDiluted == null
-                  ? null
-                  : formatDecimal(p.epsDiluted, { maximumFractionDigits: 2 }),
-              ),
-              row("operatingCashFlow", (p) => money(p.operatingCashFlow)),
-            ]}
-          />
-          <StatementTable
-            title={t("asset:fundamentals.balance")}
-            tone="success"
-            columns={columns}
-            rows={[
-              row("assets", (p) => money(p.assets)),
-              row("liabilities", (p) => money(p.liabilities)),
-              row("equity", (p) => money(p.equity)),
-            ]}
+          <p className="text-muted-foreground text-xs">{t("asset:fundamentals.unit")}</p>
+          <FundamentalsTable
+            periods={periods}
+            trailing={isFreePlan ? null : fundamentals.trailing}
+            annual={annual}
           />
           {isFreePlan && <ProUpsell />}
         </>
-      )}
-
-      {view === "kpis" && (
-        <StatementTable
-          title={t("asset:fundamentals.indicators")}
-          tone="primary"
-          columns={columns}
-          rows={(
-            [
-              "revenueGrowth",
-              "operatingMargin",
-              "netMargin",
-              "returnOnEquity",
-              "liabilitiesToEquity",
-            ] as const
-          )
-            // Returns over one quarter are not comparable with yearly ones, and the
-            // previous quarter is not the right base for growth.
-            .filter((key) => annual || (key !== "returnOnEquity" && key !== "revenueGrowth"))
-            .map((key) =>
-              row(key, (period, index) => percent(indicatorsOf(period, periods[index + 1])[key])),
-            )}
-        />
       )}
 
       {view === "valuation" && (

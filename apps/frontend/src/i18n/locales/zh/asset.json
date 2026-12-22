@@ -1108,31 +1108,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "年度",
     "quarterly": "季度",
-    "income": "利润与现金流",
-    "balance": "资产负债表",
-    "indicators": "指标",
     "valuation_note": "当前价格相对于最近一个完整财年。决策前请核对官方报告。",
     "tabs": {
-      "statements": "财务报表",
-      "kpis": "指标",
+      "statements": "总表",
       "valuation": "估值"
     },
     "rows": {
-      "revenue": "营业收入",
-      "operatingIncome": "营业利润",
-      "netIncome": "净利润",
-      "epsDiluted": "稀释每股收益",
-      "operatingCashFlow": "经营现金流",
-      "assets": "总资产",
-      "liabilities": "总负债",
-      "equity": "股东权益",
-      "revenueGrowth": "收入增长",
-      "operatingMargin": "营业利润率",
-      "netMargin": "净利率",
-      "returnOnEquity": "净资产收益率",
-      "liabilitiesToEquity": "负债/权益",
       "marketCap": "市值"
     },
-    "not_configured": "此安装未设置 SEC 联系方式（FRUCTUS_SEC_USER_AGENT），因此未发起任何请求。"
+    "not_configured": "此安装未设置 SEC 联系方式（FRUCTUS_SEC_USER_AGENT），因此未发起任何请求。",
+    "year": "年度",
+    "quarter": "季度",
+    "trailing": "近12个月",
+    "unit": "USD（百万）",
+    "growth": {
+      "gain": "增加额",
+      "change": "变动",
+      "yearly": "年化"
+    },
+    "columns": {
+      "revenue": "营业收入",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA利润率",
+      "depreciation": "折旧摊销",
+      "ebit": "EBIT",
+      "financialResult": "财务损益",
+      "incomeTaxes": "所得税",
+      "discontinued": "终止经营",
+      "netIncome": "净利润",
+      "netMargin": "净利率",
+      "equity": "股东权益",
+      "returnOnEquity": "ROE",
+      "cash": "现金",
+      "debt": "债务",
+      "netDebt": "净债务",
+      "netDebtToEbitda": "净债务/EBITDA"
+    }
   }
 }

@@ -1124,31 +1124,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "Annuale",
     "quarterly": "Trimestrale",
-    "income": "Conto economico e cassa",
-    "balance": "Stato patrimoniale",
-    "indicators": "Indicatori",
     "valuation_note": "Prezzo attuale sull'ultimo esercizio completo. Controlla il bilancio ufficiale prima di decidere.",
     "tabs": {
-      "statements": "Bilanci",
-      "kpis": "Indicatori",
+      "statements": "Tabella",
       "valuation": "Valutazione"
     },
     "rows": {
-      "revenue": "Ricavi",
-      "operatingIncome": "Utile operativo",
-      "netIncome": "Utile netto",
-      "epsDiluted": "EPS diluito",
-      "operatingCashFlow": "Flusso di cassa operativo",
-      "assets": "Attivo totale",
-      "liabilities": "Passivo totale",
-      "equity": "Patrimonio netto",
-      "revenueGrowth": "Crescita dei ricavi",
-      "operatingMargin": "Margine operativo",
-      "netMargin": "Margine netto",
-      "returnOnEquity": "Redditività del patrimonio",
-      "liabilitiesToEquity": "Passivo / patrimonio",
       "marketCap": "Capitalizzazione"
     },
-    "not_configured": "Questa installazione non ha un contatto per la SEC (FRUCTUS_SEC_USER_AGENT), quindi non è stato richiesto nulla."
+    "not_configured": "Questa installazione non ha un contatto per la SEC (FRUCTUS_SEC_USER_AGENT), quindi non è stato richiesto nulla.",
+    "year": "Anno",
+    "quarter": "Trimestre",
+    "trailing": "12 mesi",
+    "unit": "USD (milioni)",
+    "growth": {
+      "gain": "Guadagno",
+      "change": "Variazione",
+      "yearly": "Annuo"
+    },
+    "columns": {
+      "revenue": "Ricavi",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "Mrg EBITDA",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Ris. fin.",
+      "incomeTaxes": "Imposte",
+      "discontinued": "Att. cessate",
+      "netIncome": "Utile netto",
+      "netMargin": "Mrg netto",
+      "equity": "Patrimonio",
+      "returnOnEquity": "ROE",
+      "cash": "Cassa",
+      "debt": "Debito",
+      "netDebt": "Debito netto",
+      "netDebtToEbitda": "Debito netto/EBITDA"
+    }
   }
 }

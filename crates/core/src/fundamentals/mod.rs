@@ -38,6 +38,14 @@ pub struct Period {
     pub assets: Option<f64>,
     pub liabilities: Option<f64>,
     pub equity: Option<f64>,
+    pub depreciation: Option<f64>,
+    pub financial_result: Option<f64>,
+    pub income_taxes: Option<f64>,
+    pub discontinued: Option<f64>,
+    /// Cash and short-term investments.
+    pub cash: Option<f64>,
+    pub debt: Option<f64>,
+    pub dividends_per_share: Option<f64>,
 }
 
 #[derive(Debug, Serialize)]
@@ -47,6 +55,8 @@ pub struct Fundamentals {
     /// Newest first.
     pub annual: Vec<Period>,
     pub quarterly: Vec<Period>,
+    /// The last twelve months, when newer than the last full year.
+    pub trailing: Option<Period>,
     pub shares_outstanding: Option<f64>,
 }
 
@@ -163,6 +173,7 @@ mod tests {
             .unwrap();
         let result = parse_company_facts(&facts).unwrap();
         println!("{} shares={:?}", result.company, result.shares_outstanding);
+        println!("TTM {:?}", result.trailing);
         for period in result.annual.iter().take(3) {
             println!("{period:?}");
         }

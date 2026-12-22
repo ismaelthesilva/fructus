@@ -1,43 +1,42 @@
 import { describe, expect, it } from "vitest";
 
-import type { FundamentalsPeriod } from "@/adapters";
-import { indicatorsOf, valuationOf } from "./fundamentals-metrics";
-
-const period = (values: Partial<FundamentalsPeriod>): FundamentalsPeriod => ({
-  end: "2025-12-31",
-  revenue: null,
-  operatingIncome: null,
-  netIncome: null,
-  epsDiluted: null,
-  operatingCashFlow: null,
-  assets: null,
-  liabilities: null,
-  equity: null,
-  ...values,
-});
+import { derivedOf, growthOf, valuationOf } from "./fundamentals-metrics";
+import { periodFixture as period } from "./fundamentals-fixtures";
 
 describe("fundamentals metrics", () => {
-  it("computes margins, growth and returns", () => {
-    const result = indicatorsOf(
-      period({ revenue: 120, netIncome: 30, operatingIncome: 36, equity: 150, liabilities: 300 }),
-      period({ revenue: 100 }),
+  it("derives EBITDA, margins, returns and net debt", () => {
+    const result = derivedOf(
+      period({
+        revenue: 200,
+        operatingIncome: 40,
+        depreciation: 10,
+        netIncome: 30,
+        equity: 150,
+        debt: 120,
+        cash: 20,
+      }),
     );
-    expect(result.revenueGrowth).toBeCloseTo(0.2);
-    expect(result.netMargin).toBeCloseTo(0.25);
-    expect(result.operatingMargin).toBeCloseTo(0.3);
+    expect(result.ebitda).toBe(50);
+    expect(result.ebitdaMargin).toBeCloseTo(0.25);
+    expect(result.netMargin).toBeCloseTo(0.15);
     expect(result.returnOnEquity).toBeCloseTo(0.2);
-    expect(result.liabilitiesToEquity).toBeCloseTo(2);
+    expect(result.netDebt).toBe(100);
+    expect(result.netDebtToEbitda).toBeCloseTo(2);
   });
 
   it("leaves out ratios that would mislead", () => {
-    const result = indicatorsOf(period({ netIncome: -5, equity: -10 }), undefined);
+    const result = derivedOf(period({ netIncome: -5, equity: -10, debt: 5 }));
     expect(result.returnOnEquity).toBeNull();
-    expect(result.netMargin).toBeNull();
+    expect(result.netDebt).toBeNull();
+    expect(growthOf(-1, 5, 3)).toBeNull();
+    expect(growthOf(10, -5, 3)?.yearly).toBeNull();
+    expect(growthOf(100, 121, 2)?.yearly).toBeCloseTo(0.1);
     const valuation = valuationOf(
       {
         company: "Example",
         annual: [period({ epsDiluted: -1, revenue: 50 })],
         quarterly: [],
+        trailing: null,
         sharesOutstanding: null,
       },
       10,

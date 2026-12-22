@@ -1108,31 +1108,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "Annual",
     "quarterly": "Quarterly",
-    "income": "Income and cash flow",
-    "balance": "Balance sheet",
-    "indicators": "Indicators",
     "valuation_note": "Latest price over the last full fiscal year. Check the official report before deciding.",
     "tabs": {
-      "statements": "Statements",
-      "kpis": "KPIs",
+      "statements": "Table",
       "valuation": "Valuation"
     },
     "rows": {
-      "revenue": "Revenue",
-      "operatingIncome": "Operating income",
-      "netIncome": "Net income",
-      "epsDiluted": "Diluted EPS",
-      "operatingCashFlow": "Operating cash flow",
-      "assets": "Total assets",
-      "liabilities": "Total liabilities",
-      "equity": "Equity",
-      "revenueGrowth": "Revenue growth",
-      "operatingMargin": "Operating margin",
-      "netMargin": "Net margin",
-      "returnOnEquity": "Return on equity",
-      "liabilitiesToEquity": "Liabilities / equity",
       "marketCap": "Market cap"
     },
-    "not_configured": "This installation has no SEC contact set (FRUCTUS_SEC_USER_AGENT), so nothing was requested."
+    "not_configured": "This installation has no SEC contact set (FRUCTUS_SEC_USER_AGENT), so nothing was requested.",
+    "year": "Year",
+    "quarter": "Quarter",
+    "trailing": "12 months",
+    "unit": "USD (millions)",
+    "growth": {
+      "gain": "Gain",
+      "change": "Change",
+      "yearly": "Per year"
+    },
+    "columns": {
+      "revenue": "Net revenue",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA mrg",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Fin. result",
+      "incomeTaxes": "Taxes",
+      "discontinued": "Disc. ops",
+      "netIncome": "Net income",
+      "netMargin": "Net mrg",
+      "equity": "Equity",
+      "returnOnEquity": "ROE",
+      "cash": "Cash",
+      "debt": "Debt",
+      "netDebt": "Net debt",
+      "netDebtToEbitda": "Net debt/EBITDA"
+    }
   }
 }

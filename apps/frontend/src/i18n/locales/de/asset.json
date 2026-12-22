@@ -1108,31 +1108,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "Jährlich",
     "quarterly": "Quartalsweise",
-    "income": "Ergebnis und Cashflow",
-    "balance": "Bilanz",
-    "indicators": "Kennzahlen",
     "valuation_note": "Aktueller Kurs im Verhältnis zum letzten vollen Geschäftsjahr. Prüfen Sie den offiziellen Bericht.",
     "tabs": {
-      "statements": "Abschlüsse",
-      "kpis": "Kennzahlen",
+      "statements": "Tabelle",
       "valuation": "Bewertung"
     },
     "rows": {
-      "revenue": "Umsatz",
-      "operatingIncome": "Betriebsergebnis",
-      "netIncome": "Nettogewinn",
-      "epsDiluted": "Verwässertes EPS",
-      "operatingCashFlow": "Operativer Cashflow",
-      "assets": "Bilanzsumme",
-      "liabilities": "Verbindlichkeiten",
-      "equity": "Eigenkapital",
-      "revenueGrowth": "Umsatzwachstum",
-      "operatingMargin": "Operative Marge",
-      "netMargin": "Nettomarge",
-      "returnOnEquity": "Eigenkapitalrendite",
-      "liabilitiesToEquity": "Verbindlichkeiten / Eigenkapital",
       "marketCap": "Marktkapitalisierung"
     },
-    "not_configured": "Für diese Installation ist kein SEC-Kontakt gesetzt (FRUCTUS_SEC_USER_AGENT), daher wurde nichts abgefragt."
+    "not_configured": "Für diese Installation ist kein SEC-Kontakt gesetzt (FRUCTUS_SEC_USER_AGENT), daher wurde nichts abgefragt.",
+    "year": "Jahr",
+    "quarter": "Quartal",
+    "trailing": "12 Monate",
+    "unit": "USD (Millionen)",
+    "growth": {
+      "gain": "Zuwachs",
+      "change": "Änderung",
+      "yearly": "Pro Jahr"
+    },
+    "columns": {
+      "revenue": "Umsatz",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA-Marge",
+      "depreciation": "AfA",
+      "ebit": "EBIT",
+      "financialResult": "Finanzergebnis",
+      "incomeTaxes": "Steuern",
+      "discontinued": "Aufgeg. Bereiche",
+      "netIncome": "Nettogewinn",
+      "netMargin": "Nettomarge",
+      "equity": "Eigenkapital",
+      "returnOnEquity": "ROE",
+      "cash": "Liquidität",
+      "debt": "Schulden",
+      "netDebt": "Nettoschulden",
+      "netDebtToEbitda": "Nettoschulden/EBITDA"
+    }
   }
 }

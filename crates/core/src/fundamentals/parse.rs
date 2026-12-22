@@ -1,4 +1,4 @@
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use chrono::NaiveDate;
 use serde_json::Value;
@@ -9,6 +9,8 @@ const ANNUAL_DAYS: std::ops::RangeInclusive<i64> = 350..=380;
 const QUARTER_DAYS: std::ops::RangeInclusive<i64> = 80..=100;
 const YEARS_KEPT: usize = 10;
 const QUARTERS_KEPT: usize = 12;
+/// Year-to-date windows: anything from one quarter to just short of a year.
+const YTD_DAYS: std::ops::RangeInclusive<i64> = 80..=290;
 
 /// Companies changed tags over the years; earlier names win where both exist.
 const REVENUE: &[&str] = &[
@@ -16,6 +18,42 @@ const REVENUE: &[&str] = &[
     "Revenues",
     "SalesRevenueNet",
 ];
+const OPERATING_INCOME: &[&str] = &["OperatingIncomeLoss"];
+const NET_INCOME: &[&str] = &["NetIncomeLoss"];
+const EPS: &[&str] = &["EarningsPerShareDiluted"];
+const CASH_FLOW: &[&str] = &["NetCashProvidedByUsedInOperatingActivities"];
+const DEPRECIATION: &[&str] = &[
+    "DepreciationDepletionAndAmortization",
+    "DepreciationAndAmortization",
+    "DepreciationAmortizationAndAccretionNet",
+];
+const FINANCIAL_RESULT: &[&str] = &["NonoperatingIncomeExpense"];
+const INCOME_TAXES: &[&str] = &["IncomeTaxExpenseBenefit"];
+const DISCONTINUED: &[&str] = &["IncomeLossFromDiscontinuedOperationsNetOfTax"];
+const DIVIDENDS_PER_SHARE: &[&str] = &[
+    "CommonStockDividendsPerShareDeclared",
+    "CommonStockDividendsPerShareCashPaid",
+];
+const CASH: &[&str] = &[
+    "CashAndCashEquivalentsAtCarryingValue",
+    "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+];
+const SHORT_INVESTMENTS: &[&str] = &["ShortTermInvestments", "MarketableSecuritiesCurrent"];
+const LONG_DEBT: &[&str] = &[
+    "LongTermDebtNoncurrent",
+    "LongTermDebtAndCapitalLeaseObligations",
+];
+const TOTAL_LONG_DEBT: &[&str] = &[
+    "LongTermDebt",
+    "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+];
+/// Already includes short-term borrowings.
+const DEBT_CURRENT: &[&str] = &["DebtCurrent"];
+const LONG_DEBT_CURRENT: &[&str] = &[
+    "LongTermDebtCurrent",
+    "LongTermDebtAndCapitalLeaseObligationsCurrent",
+];
+const SHORT_BORROWINGS: &[&str] = &["CommercialPaper", "ShortTermBorrowings"];
 const EQUITY: &[&str] = &[
     "StockholdersEquity",
     "StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest",
@@ -37,93 +75,291 @@ pub(super) fn parse_tickers(json: &Value) -> HashMap<String, u64> {
 /// Values by closing date. A later filing restates an earlier one.
 type Series = BTreeMap<String, f64>;
 
-fn series(gaap: &Value, tags: &[&str], unit: &str, keep: impl Fn(Option<i64>) -> bool) -> Series {
+/// One reported value: a window of time, or a single date when `start` is absent.
+struct Fact {
+    start: Option<NaiveDate>,
+    end: NaiveDate,
+    value: f64,
+}
+
+impl Fact {
+    fn days(&self) -> Option<i64> {
+        self.start.map(|start| (self.end - start).num_days())
+    }
+}
+
+fn facts(gaap: &Value, tag: &str, unit: &str) -> Vec<Fact> {
+    let mut latest: BTreeMap<(Option<NaiveDate>, NaiveDate), (&str, f64)> = BTreeMap::new();
+    for fact in gaap[tag]["units"][unit].as_array().into_iter().flatten() {
+        let date = |key: &str| fact[key].as_str()?.parse::<NaiveDate>().ok();
+        let (Some(end), Some(value)) = (date("end"), fact["val"].as_f64()) else {
+            continue;
+        };
+        let filed = fact["filed"].as_str().unwrap_or_default();
+        let entry = latest.entry((date("start"), end)).or_insert((filed, value));
+        if entry.0 <= filed {
+            *entry = (filed, value);
+        }
+    }
+    latest
+        .into_iter()
+        .map(|((start, end), (_, value))| Fact { start, end, value })
+        .collect()
+}
+
+/// Earlier tags win on the dates where several report.
+fn merge(gaap: &Value, tags: &[&str], unit: &str, one: impl Fn(&[Fact]) -> Series) -> Series {
     let mut merged = Series::new();
     for tag in tags {
-        let mut found: BTreeMap<String, (String, f64)> = BTreeMap::new();
-        for fact in gaap[tag]["units"][unit].as_array().into_iter().flatten() {
-            let (Some(end), Some(value)) = (fact["end"].as_str(), fact["val"].as_f64()) else {
-                continue;
-            };
-            let days = fact["start"].as_str().and_then(|start| {
-                let start = start.parse::<NaiveDate>().ok()?;
-                Some((end.parse::<NaiveDate>().ok()? - start).num_days())
-            });
-            if !keep(days) {
-                continue;
-            }
-            let filed = fact["filed"].as_str().unwrap_or_default().to_string();
-            match found.get(end) {
-                Some((previous, _)) if *previous > filed => {}
-                _ => {
-                    found.insert(end.to_string(), (filed, value));
-                }
-            }
-        }
-        for (end, (_, value)) in found {
+        for (end, value) in one(&facts(gaap, tag, unit)) {
             merged.entry(end).or_insert(value);
         }
     }
     merged
 }
 
-fn periods(gaap: &Value, length: std::ops::RangeInclusive<i64>, kept: usize) -> Vec<Period> {
-    let flow = |tags: &[&str], unit: &str| {
-        series(gaap, tags, unit, |days| {
-            days.is_some_and(|days| length.contains(&days))
-        })
-    };
-    // Balance sheet facts are a single date, with no start.
-    let balance = |tags: &[&str]| series(gaap, tags, "USD", |days| days.is_none());
+fn windows(facts: &[Fact], length: std::ops::RangeInclusive<i64>) -> Series {
+    facts
+        .iter()
+        .filter(|fact| fact.days().is_some_and(|days| length.contains(&days)))
+        .map(|fact| (fact.end.to_string(), fact.value))
+        .collect()
+}
 
+/// Filers often give cash flow only year to date, and never the fourth quarter:
+/// those quarters are the difference between two cumulative values.
+fn quarters(facts: &[Fact], derive: bool) -> Series {
+    let mut found = windows(facts, QUARTER_DAYS);
+    if !derive {
+        return found;
+    }
+    for fact in facts {
+        let Some(start) = fact.start else { continue };
+        let previous = facts.iter().find(|other| {
+            other.start == Some(start) && QUARTER_DAYS.contains(&(fact.end - other.end).num_days())
+        });
+        if let Some(previous) = previous {
+            found
+                .entry(fact.end.to_string())
+                .or_insert(fact.value - previous.value);
+        }
+    }
+    found
+}
+
+/// The twelve months to `end`: the last full year, plus this year so far, minus
+/// the same stretch of the year before.
+fn trailing(
+    gaap: &Value,
+    tags: &[&str],
+    unit: &str,
+    year_end: NaiveDate,
+    end: NaiveDate,
+) -> Option<f64> {
+    tags.iter().find_map(|tag| {
+        let facts = facts(gaap, tag, unit);
+        let longest = |matches: &dyn Fn(&Fact) -> bool| {
+            facts
+                .iter()
+                .filter(|fact| fact.days().is_some_and(|days| YTD_DAYS.contains(&days)))
+                .filter(|fact| matches(fact))
+                .max_by_key(|fact| fact.days())
+        };
+        let year = facts.iter().find(|fact| {
+            fact.end == year_end && fact.days().is_some_and(|days| ANNUAL_DAYS.contains(&days))
+        })?;
+        let current = longest(&|fact| fact.end == end)?;
+        let previous = longest(&|fact| {
+            (355..=375).contains(&(end - fact.end).num_days())
+                && (fact.days().unwrap_or_default() - current.days().unwrap_or_default()).abs()
+                    <= 10
+        })?;
+        Some(year.value + current.value - previous.value)
+    })
+}
+
+struct Balances {
+    assets: Series,
+    liabilities: Series,
+    equity: Series,
+    cash: Series,
+    short_investments: Series,
+    long_debt: Series,
+    total_long_debt: Series,
+    debt_current: Series,
+    long_debt_current: Series,
+    short_borrowings: Series,
+}
+
+impl Balances {
+    fn read(gaap: &Value) -> Self {
+        // Balance sheet facts are a single date, with no start.
+        let balance = |tags: &[&str]| {
+            merge(gaap, tags, "USD", |facts| {
+                facts
+                    .iter()
+                    .filter(|fact| fact.start.is_none())
+                    .map(|fact| (fact.end.to_string(), fact.value))
+                    .collect()
+            })
+        };
+        Self {
+            assets: balance(&["Assets"]),
+            liabilities: balance(&["Liabilities"]),
+            equity: balance(EQUITY),
+            cash: balance(CASH),
+            short_investments: balance(SHORT_INVESTMENTS),
+            long_debt: balance(LONG_DEBT),
+            total_long_debt: balance(TOTAL_LONG_DEBT),
+            debt_current: balance(DEBT_CURRENT),
+            long_debt_current: balance(LONG_DEBT_CURRENT),
+            short_borrowings: balance(SHORT_BORROWINGS),
+        }
+    }
+
+    /// `None` when no debt line is reported: a missed tag must not read as
+    /// a company without debt.
+    fn debt(&self, end: &str) -> Option<f64> {
+        let at = |series: &Series| series.get(end).copied();
+        let short = at(&self.short_borrowings);
+        let current = at(&self.debt_current).or_else(|| {
+            let parts = [at(&self.long_debt_current), short];
+            parts
+                .iter()
+                .any(Option::is_some)
+                .then(|| parts.iter().flatten().sum())
+        });
+        if let Some(long) = at(&self.long_debt) {
+            return Some(long + current.unwrap_or_default());
+        }
+        match at(&self.total_long_debt) {
+            Some(total) => Some(total + short.unwrap_or_default()),
+            None => current,
+        }
+    }
+
+    fn fill(&self, period: &mut Period) {
+        let end = period.end.as_str();
+        period.assets = self.assets.get(end).copied();
+        period.liabilities = self.liabilities.get(end).copied();
+        period.equity = self.equity.get(end).copied();
+        period.cash = self
+            .cash
+            .get(end)
+            .map(|cash| cash + self.short_investments.get(end).copied().unwrap_or_default());
+        period.debt = self.debt(end);
+    }
+}
+
+fn periods(
+    balances: &Balances,
+    flow: impl Fn(&[&str], &str) -> Series,
+    kept: usize,
+) -> Vec<Period> {
     let revenue = flow(REVENUE, "USD");
-    let operating_income = flow(&["OperatingIncomeLoss"], "USD");
-    let net_income = flow(&["NetIncomeLoss"], "USD");
-    let eps = flow(&["EarningsPerShareDiluted"], "USD/shares");
-    let cash_flow = flow(&["NetCashProvidedByUsedInOperatingActivities"], "USD");
-    let assets = balance(&["Assets"]);
-    let liabilities = balance(&["Liabilities"]);
-    let equity = balance(EQUITY);
+    let operating_income = flow(OPERATING_INCOME, "USD");
+    let net_income = flow(NET_INCOME, "USD");
+    let eps = flow(EPS, "USD/shares");
+    let cash_flow = flow(CASH_FLOW, "USD");
+    let depreciation = flow(DEPRECIATION, "USD");
+    let financial_result = flow(FINANCIAL_RESULT, "USD");
+    let income_taxes = flow(INCOME_TAXES, "USD");
+    let discontinued = flow(DISCONTINUED, "USD");
+    let dividends = flow(DIVIDENDS_PER_SHARE, "USD/shares");
 
     // A period exists where the income statement does.
-    let mut ends: Vec<&String> = revenue.keys().chain(net_income.keys()).collect();
-    ends.sort();
-    ends.dedup();
-    ends.iter()
+    let ends: BTreeSet<&String> = revenue.keys().chain(net_income.keys()).collect();
+    ends.into_iter()
         .rev()
         .take(kept)
-        .map(|&end| Period {
-            end: end.clone(),
-            revenue: revenue.get(end).copied(),
-            operating_income: operating_income.get(end).copied(),
-            net_income: net_income.get(end).copied(),
-            eps_diluted: eps.get(end).copied(),
-            operating_cash_flow: cash_flow.get(end).copied(),
-            assets: assets.get(end).copied(),
-            liabilities: liabilities.get(end).copied(),
-            equity: equity.get(end).copied(),
+        .map(|end| {
+            let mut period = Period {
+                end: end.clone(),
+                revenue: revenue.get(end).copied(),
+                operating_income: operating_income.get(end).copied(),
+                net_income: net_income.get(end).copied(),
+                eps_diluted: eps.get(end).copied(),
+                operating_cash_flow: cash_flow.get(end).copied(),
+                depreciation: depreciation.get(end).copied(),
+                financial_result: financial_result.get(end).copied(),
+                income_taxes: income_taxes.get(end).copied(),
+                discontinued: discontinued.get(end).copied(),
+                dividends_per_share: dividends.get(end).copied(),
+                ..Period::default()
+            };
+            balances.fill(&mut period);
+            period
         })
         .collect()
+}
+
+/// The last twelve months, when a quarter closed after the last full year.
+fn last_twelve_months(gaap: &Value, balances: &Balances, year_end: &str) -> Option<Period> {
+    let year_end = year_end.parse::<NaiveDate>().ok()?;
+    let end = REVENUE
+        .iter()
+        .chain(NET_INCOME)
+        .flat_map(|tag| facts(gaap, tag, "USD"))
+        .filter(|fact| fact.end > year_end)
+        .filter(|fact| fact.days().is_some_and(|days| YTD_DAYS.contains(&days)))
+        .map(|fact| fact.end)
+        .max()?;
+    let flow = |tags: &[&str], unit: &str| trailing(gaap, tags, unit, year_end, end);
+    let mut period = Period {
+        end: end.to_string(),
+        revenue: flow(REVENUE, "USD"),
+        operating_income: flow(OPERATING_INCOME, "USD"),
+        net_income: flow(NET_INCOME, "USD"),
+        eps_diluted: flow(EPS, "USD/shares"),
+        operating_cash_flow: flow(CASH_FLOW, "USD"),
+        depreciation: flow(DEPRECIATION, "USD"),
+        financial_result: flow(FINANCIAL_RESULT, "USD"),
+        income_taxes: flow(INCOME_TAXES, "USD"),
+        discontinued: flow(DISCONTINUED, "USD"),
+        dividends_per_share: flow(DIVIDENDS_PER_SHARE, "USD/shares"),
+        ..Period::default()
+    };
+    balances.fill(&mut period);
+    (period.revenue.is_some() || period.net_income.is_some()).then_some(period)
 }
 
 /// `None` when the filer reports nothing in US GAAP dollars.
 pub fn parse_company_facts(json: &Value) -> Option<Fundamentals> {
     let gaap = &json["facts"]["us-gaap"];
-    let annual = periods(gaap, ANNUAL_DAYS, YEARS_KEPT);
-    let quarterly = periods(gaap, QUARTER_DAYS, QUARTERS_KEPT);
+    let balances = Balances::read(gaap);
+    let annual = periods(
+        &balances,
+        |tags, unit| merge(gaap, tags, unit, |facts| windows(facts, ANNUAL_DAYS)),
+        YEARS_KEPT,
+    );
+    let quarterly = periods(
+        &balances,
+        // Per-share amounts do not subtract exactly, so they are not derived.
+        |tags, unit| merge(gaap, tags, unit, |facts| quarters(facts, unit == "USD")),
+        QUARTERS_KEPT,
+    );
     if annual.is_empty() && quarterly.is_empty() {
         return None;
     }
-    let shares = series(
+    let trailing = annual
+        .first()
+        .and_then(|year| last_twelve_months(gaap, &balances, &year.end));
+    let shares = merge(
         &json["facts"]["dei"],
         &["EntityCommonStockSharesOutstanding"],
         "shares",
-        |days| days.is_none(),
+        |facts| {
+            facts
+                .iter()
+                .map(|fact| (fact.end.to_string(), fact.value))
+                .collect()
+        },
     );
     Some(Fundamentals {
         company: json["entityName"].as_str().unwrap_or_default().to_string(),
         annual,
         quarterly,
+        trailing,
         shares_outstanding: shares.into_values().next_back(),
     })
 }
@@ -178,9 +414,35 @@ mod tests {
                 ("2023-12-31", Some(90.0), None)
             ]
         );
-        assert_eq!(result.quarterly.len(), 1);
-        assert_eq!(result.quarterly[0].revenue, Some(30.0));
+        // The second quarter is the year to date minus the first.
+        let quarterly: Vec<_> = result.quarterly.iter().map(|p| p.revenue).collect();
+        assert_eq!(quarterly, [Some(40.0), Some(30.0)]);
         assert_eq!(result.shares_outstanding, Some(10.0));
+    }
+
+    #[test]
+    fn adds_up_the_last_twelve_months_and_the_debt() {
+        let instant = |val: f64| json!({ "end": "2025-06-30", "val": val, "filed": "2025-08-01" });
+        let facts = json!({ "facts": { "us-gaap": {
+            "Revenues": { "units": { "USD": [
+                fact("2024-01-01", "2024-12-31", 100.0, "2025-02-01"),
+                fact("2024-01-01", "2024-06-30", 40.0, "2024-08-01"),
+                fact("2025-01-01", "2025-06-30", 70.0, "2025-08-01"),
+            ] } },
+            "LongTermDebtNoncurrent": { "units": { "USD": [instant(50.0)] } },
+            "LongTermDebtCurrent": { "units": { "USD": [instant(5.0)] } },
+            "CommercialPaper": { "units": { "USD": [instant(3.0)] } },
+            "CashAndCashEquivalentsAtCarryingValue": { "units": { "USD": [instant(20.0)] } },
+            "MarketableSecuritiesCurrent": { "units": { "USD": [instant(2.0)] } }
+        } } });
+
+        let trailing = parse_company_facts(&facts).unwrap().trailing.unwrap();
+
+        assert_eq!(trailing.end, "2025-06-30");
+        assert_eq!(trailing.revenue, Some(130.0));
+        assert_eq!(trailing.debt, Some(58.0));
+        assert_eq!(trailing.cash, Some(22.0));
+        assert_eq!(trailing.equity, None);
     }
 
     #[test]

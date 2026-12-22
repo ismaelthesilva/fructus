@@ -672,7 +672,6 @@ export const AssetProfilePage = () => {
     if (filingSymbol) {
       items.push(
         { value: "statements", label: t("asset:fundamentals.tabs.statements") },
-        { value: "kpis", label: t("asset:fundamentals.tabs.kpis") },
         { value: "valuation", label: t("asset:fundamentals.tabs.valuation") },
       );
     }

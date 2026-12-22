@@ -1108,31 +1108,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "年度",
     "quarterly": "季度",
-    "income": "損益與現金流",
-    "balance": "資產負債表",
-    "indicators": "指標",
     "valuation_note": "目前價格相對於最近一個完整會計年度。決策前請核對官方報告。",
     "tabs": {
-      "statements": "財務報表",
-      "kpis": "指標",
+      "statements": "總表",
       "valuation": "估值"
     },
     "rows": {
-      "revenue": "營業收入",
-      "operatingIncome": "營業利益",
-      "netIncome": "淨利",
-      "epsDiluted": "稀釋每股盈餘",
-      "operatingCashFlow": "營業現金流",
-      "assets": "總資產",
-      "liabilities": "總負債",
-      "equity": "股東權益",
-      "revenueGrowth": "營收成長",
-      "operatingMargin": "營業利益率",
-      "netMargin": "淨利率",
-      "returnOnEquity": "股東權益報酬率",
-      "liabilitiesToEquity": "負債/權益",
       "marketCap": "市值"
     },
-    "not_configured": "此安裝未設定 SEC 聯絡方式（FRUCTUS_SEC_USER_AGENT），因此未發出任何請求。"
+    "not_configured": "此安裝未設定 SEC 聯絡方式（FRUCTUS_SEC_USER_AGENT），因此未發出任何請求。",
+    "year": "年度",
+    "quarter": "季度",
+    "trailing": "近12個月",
+    "unit": "USD（百萬）",
+    "growth": {
+      "gain": "增加額",
+      "change": "變動",
+      "yearly": "年化"
+    },
+    "columns": {
+      "revenue": "營業收入",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA利潤率",
+      "depreciation": "折舊攤銷",
+      "ebit": "EBIT",
+      "financialResult": "財務損益",
+      "incomeTaxes": "所得稅",
+      "discontinued": "停業單位",
+      "netIncome": "淨利",
+      "netMargin": "淨利率",
+      "equity": "股東權益",
+      "returnOnEquity": "ROE",
+      "cash": "現金",
+      "debt": "債務",
+      "netDebt": "淨債務",
+      "netDebtToEbitda": "淨債務/EBITDA"
+    }
   }
 }

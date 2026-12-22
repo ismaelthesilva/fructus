@@ -1124,31 +1124,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "Anual",
     "quarterly": "Trimestral",
-    "income": "Resultado e caixa",
-    "balance": "Balanço patrimonial",
-    "indicators": "Indicadores",
     "valuation_note": "Preço atual sobre o último ano fiscal completo. Confira o relatório oficial antes de decidir.",
     "tabs": {
-      "statements": "Balanços",
-      "kpis": "KPIs",
+      "statements": "Tabela",
       "valuation": "Valuation"
     },
     "rows": {
-      "revenue": "Receita",
-      "operatingIncome": "Lucro operacional",
-      "netIncome": "Lucro líquido",
-      "epsDiluted": "Lucro por ação diluído",
-      "operatingCashFlow": "Caixa operacional",
-      "assets": "Ativo total",
-      "liabilities": "Passivo total",
-      "equity": "Patrimônio líquido",
-      "revenueGrowth": "Crescimento da receita",
-      "operatingMargin": "Margem operacional",
-      "netMargin": "Margem líquida",
-      "returnOnEquity": "Retorno sobre patrimônio",
-      "liabilitiesToEquity": "Passivo / patrimônio",
       "marketCap": "Valor de mercado"
     },
-    "not_configured": "Esta instalação não tem um contato para a SEC (FRUCTUS_SEC_USER_AGENT), então nada foi consultado."
+    "not_configured": "Esta instalação não tem um contato para a SEC (FRUCTUS_SEC_USER_AGENT), então nada foi consultado.",
+    "year": "Ano",
+    "quarter": "Trimestre",
+    "trailing": "12 meses",
+    "unit": "USD (milhões)",
+    "growth": {
+      "gain": "Ganho",
+      "change": "Variação",
+      "yearly": "Retorno anual"
+    },
+    "columns": {
+      "revenue": "Receita Líq",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "Mrg EBITDA",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Res Fin",
+      "incomeTaxes": "Impostos",
+      "discontinued": "Op Desc",
+      "netIncome": "Lucro Líq",
+      "netMargin": "Mrg Líq",
+      "equity": "Patrimônio",
+      "returnOnEquity": "ROE",
+      "cash": "Caixa",
+      "debt": "Dívida",
+      "netDebt": "Dív Líq",
+      "netDebtToEbitda": "Dív Líq/EBITDA"
+    }
   }
 }

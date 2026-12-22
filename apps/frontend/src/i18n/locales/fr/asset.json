@@ -1124,31 +1124,41 @@
     "source": "{{company}} · SEC EDGAR",
     "annual": "Annuel",
     "quarterly": "Trimestriel",
-    "income": "Résultat et trésorerie",
-    "balance": "Bilan",
-    "indicators": "Indicateurs",
     "valuation_note": "Cours actuel rapporté au dernier exercice complet. Vérifiez le rapport officiel avant de décider.",
     "tabs": {
-      "statements": "États",
-      "kpis": "Indicateurs",
+      "statements": "Tableau",
       "valuation": "Valorisation"
     },
     "rows": {
-      "revenue": "Chiffre d'affaires",
-      "operatingIncome": "Résultat opérationnel",
-      "netIncome": "Résultat net",
-      "epsDiluted": "BPA dilué",
-      "operatingCashFlow": "Flux de trésorerie opérationnel",
-      "assets": "Total de l'actif",
-      "liabilities": "Total du passif",
-      "equity": "Capitaux propres",
-      "revenueGrowth": "Croissance du chiffre d'affaires",
-      "operatingMargin": "Marge opérationnelle",
-      "netMargin": "Marge nette",
-      "returnOnEquity": "Rentabilité des capitaux propres",
-      "liabilitiesToEquity": "Passif / capitaux propres",
       "marketCap": "Capitalisation"
     },
-    "not_configured": "Cette installation n'a pas de contact pour la SEC (FRUCTUS_SEC_USER_AGENT) : rien n'a été demandé."
+    "not_configured": "Cette installation n'a pas de contact pour la SEC (FRUCTUS_SEC_USER_AGENT) : rien n'a été demandé.",
+    "year": "Année",
+    "quarter": "Trimestre",
+    "trailing": "12 mois",
+    "unit": "USD (millions)",
+    "growth": {
+      "gain": "Gain",
+      "change": "Variation",
+      "yearly": "Par an"
+    },
+    "columns": {
+      "revenue": "Chiffre d'aff.",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "Marge EBITDA",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Rés. fin.",
+      "incomeTaxes": "Impôts",
+      "discontinued": "Act. abandonnées",
+      "netIncome": "Résultat net",
+      "netMargin": "Marge nette",
+      "equity": "Capitaux propres",
+      "returnOnEquity": "ROE",
+      "cash": "Trésorerie",
+      "debt": "Dette",
+      "netDebt": "Dette nette",
+      "netDebtToEbitda": "Dette nette/EBITDA"
+    }
   }
 }
