@@ -2,7 +2,7 @@ import { profilePreferenceKey, readProfilePreference } from "@/hooks/use-persist
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo } from "react";
 import { usePersistentState } from "@/hooks/use-persistent-state";
 
-export type NavigationMode = "sidebar" | "launchbar";
+export type NavigationMode = "topbar" | "sidebar" | "launchbar";
 
 interface NavigationModeContextValue {
   mode: NavigationMode;
@@ -17,7 +17,7 @@ interface NavigationModeContextValue {
 export const NAVIGATION_MODE_STORAGE_KEY = "navigation-mode";
 const STORAGE_KEY = NAVIGATION_MODE_STORAGE_KEY;
 const FOCUS_STORAGE_KEY = "navigation-focus-mode";
-const DEFAULT_MODE: NavigationMode = "sidebar";
+const DEFAULT_MODE: NavigationMode = "topbar";
 
 const NavigationModeContext = createContext<NavigationModeContextValue | undefined>(undefined);
 
@@ -28,11 +28,11 @@ function parseStoredMode(raw: string | null): NavigationMode | undefined {
 
   try {
     const parsed = JSON.parse(raw);
-    if (parsed === "launchbar" || parsed === "sidebar") {
+    if (parsed === "topbar" || parsed === "launchbar" || parsed === "sidebar") {
       return parsed;
     }
   } catch {
-    if (raw === "launchbar" || raw === "sidebar") {
+    if (raw === "topbar" || raw === "launchbar" || raw === "sidebar") {
       return raw;
     }
   }

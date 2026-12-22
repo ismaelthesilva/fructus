@@ -11,9 +11,9 @@ interface NavigationStyleSelectorProps {
   compact?: boolean;
 }
 
-// Presentational picker for the desktop navigation style (collapsed sidebar vs
-// floating bottom bar). Callers own the state (settings context vs onboarding
-// localStorage) and gate on large screens — this only renders the two cards, each
+// Presentational picker for the desktop navigation style (top bar, collapsed
+// sidebar or floating bottom bar). Callers own the state (settings context vs onboarding
+// localStorage) and gate on large screens — this only renders the three cards, each
 // with the current theme's card border, shadow and corners.
 export function NavigationStyleSelector({
   value,
@@ -24,7 +24,53 @@ export function NavigationStyleSelector({
   const { t } = useTranslation();
 
   return (
-    <div className={cn("grid grid-cols-2 gap-3 sm:gap-4", className)}>
+    <div className={cn("grid grid-cols-3 gap-3 sm:gap-4", className)}>
+      {/* Top bar */}
+      <button
+        type="button"
+        data-testid="nav-topbar-button"
+        onClick={() => onChange("topbar")}
+        className={cn(
+          cardSurfaceClassName,
+          "group relative overflow-hidden transition-shadow duration-200",
+          value === "topbar" ? "ring-primary ring-2" : "hover:ring-primary/40 hover:ring-2",
+        )}
+      >
+        <div
+          className={cn(
+            "bg-muted/40 w-full overflow-hidden",
+            compact ? "h-24 p-2.5" : "h-32 p-2.5",
+          )}
+        >
+          <div className="flex h-full flex-col gap-1.5">
+            <div className="bg-foreground/10 flex items-center gap-1.5 rounded-md px-2.5 py-1.5">
+              <div className="bg-foreground/40 h-2.5 w-2.5 rounded-[4px]" />
+              <div className="bg-foreground/45 ms-1 h-2 w-5 rounded-full" />
+              <div className="bg-foreground/20 h-2 w-5 rounded-full" />
+              <div className="bg-foreground/20 h-2 w-5 rounded-full" />
+            </div>
+            <div className="bg-foreground/5 flex-1 rounded-md" />
+          </div>
+        </div>
+        <div
+          className={cn(
+            "flex items-center justify-center gap-2",
+            compact ? "py-2.5" : "py-2.5 sm:py-3",
+            value === "topbar" ? "bg-primary/10" : "bg-muted/50",
+          )}
+        >
+          <Icons.Rows3
+            className={cn("h-4 w-4", value === "topbar" ? "text-primary" : "text-muted-foreground")}
+          />
+          <span className="text-sm font-medium">{t("common:navStyle.topbar")}</span>
+        </div>
+        {value === "topbar" && (
+          <div className="bg-primary absolute end-2 top-2 rounded-full p-0.5">
+            <Icons.Check className="text-primary-foreground h-3 w-3" />
+          </div>
+        )}
+      </button>
+
       {/* Sidebar */}
       <button
         type="button"

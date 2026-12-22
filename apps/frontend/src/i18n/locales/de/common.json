@@ -370,6 +370,7 @@
     "backToDashboard": "Zurück zum Dashboard"
   },
   "navStyle": {
+    "topbar": "Obere Leiste",
     "sidebar": "Seitenleiste",
     "floating": "Schwebeleiste"
   },

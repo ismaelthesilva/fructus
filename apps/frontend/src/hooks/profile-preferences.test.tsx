@@ -84,7 +84,7 @@ it("ignores legacy and other-profile navigation events after admission", () => {
         }),
       ),
     );
-    expect(result.current.mode).toBe("sidebar");
+    expect(result.current.mode).toBe("topbar");
   }
   expect(localStorage.getItem("profile:new:navigation-mode")).toBeNull();
   act(() =>

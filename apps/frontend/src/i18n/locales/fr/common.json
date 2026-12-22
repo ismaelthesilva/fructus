@@ -384,6 +384,7 @@
     "backToDashboard": "Retour au tableau de bord"
   },
   "navStyle": {
+    "topbar": "Barre supérieure",
     "sidebar": "Barre latérale",
     "floating": "Barre flottante"
   },

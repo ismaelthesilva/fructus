@@ -361,6 +361,7 @@
     "backToDashboard": "ダッシュボードに戻る"
   },
   "navStyle": {
+    "topbar": "トップバー",
     "sidebar": "サイドバー",
     "floating": "フローティングバー"
   },

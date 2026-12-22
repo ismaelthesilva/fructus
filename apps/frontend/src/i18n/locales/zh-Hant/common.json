@@ -370,6 +370,7 @@
     "backToDashboard": "返回儀表板"
   },
   "navStyle": {
+    "topbar": "頂部列",
     "sidebar": "側邊欄",
     "floating": "浮動導覽列"
   },
