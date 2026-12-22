@@ -21,7 +21,7 @@ export interface DividendAsset {
 
 export function DividendCard({ symbol, exchangeMic, currency, price }: DividendAsset) {
   const { t } = useTranslation();
-  const { formatPrice } = useAmountFormatting();
+  const { formatAmount, formatPrice } = useAmountFormatting();
   const { formatPercent } = useNumberFormatting();
   const inputId = useId();
   const [typed, setTyped] = useState<string | null>(null);
@@ -111,7 +111,7 @@ export function DividendCard({ symbol, exchangeMic, currency, price }: DividendA
                 >
                   <p className="text-sm font-medium">{formatPercent(target, { digits: 0 })}</p>
                   <p className="text-xl font-semibold tabular-nums">
-                    {ceiling == null ? "—" : formatPrice(ceiling, currency)}
+                    {ceiling == null ? "—" : formatAmount(ceiling, currency)}
                   </p>
                   <p className="text-muted-foreground text-xs">
                     {reached
