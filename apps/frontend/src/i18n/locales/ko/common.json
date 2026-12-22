@@ -361,6 +361,7 @@
     "backToDashboard": "대시보드로 돌아가기"
   },
   "navStyle": {
+    "topbar": "상단 바",
     "sidebar": "사이드바",
     "floating": "플로팅 바"
   },

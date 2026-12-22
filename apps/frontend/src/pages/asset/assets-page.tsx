@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { Separator } from "@wealthfolio/ui";
+import { AnimatedToggleGroup, Separator } from "@wealthfolio/ui";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,6 +16,7 @@ import { Button } from "@wealthfolio/ui/components/ui/button";
 import { Icons } from "@wealthfolio/ui/components/ui/icons";
 import { RefreshQuotesConfirmDialog } from "./refresh-quotes-confirm-dialog";
 
+import { usePersistentState } from "@/hooks/use-persistent-state";
 import { useHoldings } from "@/hooks/use-holdings";
 import { HoldingsScopeNotice } from "@/components/holdings-scope-notice";
 import { useIsCompactTableViewport } from "@/hooks/use-platform";
@@ -25,6 +26,9 @@ import type { LatestQuoteSnapshot } from "@/lib/types";
 import { SettingsHeader } from "../settings/settings-header";
 import { AssetEditSheet } from "./asset-edit-sheet";
 import { isExpiredOptionAsset, ParsedAsset, toParsedAsset } from "./asset-utils";
+import { AssetClassFilter } from "./asset-class-filter";
+import { assetClassOf, countAssetClasses, type AssetClassFilterValue } from "./asset-classes";
+import { AssetsCardGrid } from "./assets-card-grid";
 import { AssetsTable } from "./assets-table";
 import { AssetsTableMobile } from "./assets-table-mobile";
 import { CreateSecurityDialog } from "./create-security-dialog";
@@ -70,6 +74,20 @@ export default function AssetsPage() {
   const [assetPendingDelete, setAssetPendingDelete] = useState<ParsedAsset | null>(null);
   const [assetPendingRefetch, setAssetPendingRefetch] = useState<ParsedAsset | null>(null);
 
+  const [view, setView] = usePersistentState<"cards" | "table">("securities-view", "cards");
+  const [selectedClass, setSelectedClass] = useState<AssetClassFilterValue>("all");
+  const classCounts = useMemo(() => countAssetClasses(visibleAssets), [visibleAssets]);
+  // A class emptied by a delete falls back to the whole list.
+  const activeClass =
+    selectedClass !== "all" && classCounts.has(selectedClass) ? selectedClass : "all";
+  const classAssets = useMemo(
+    () =>
+      activeClass === "all"
+        ? visibleAssets
+        : visibleAssets.filter((asset) => assetClassOf(asset) === activeClass),
+    [visibleAssets, activeClass],
+  );
+
   // The tables build their columns from these. New functions on each render (every
   // holdings refetch) would remount the rows and close an open row menu.
   const { mutate: updateQuotes } = updateQuotesMutation;
@@ -112,34 +130,63 @@ export default function AssetsPage() {
       </SettingsHeader>
       <Separator />
       <HoldingsScopeNotice {...holdingsQuery} />
-      <div className="w-full">
-        {isCompactTableViewport ? (
-          <AssetsTableMobile
-            assets={visibleAssets}
-            latestQuotes={latestQuotes}
-            heldAssetIds={heldAssetIds}
-            isLoading={isLoading || isQuotesLoading}
-            onEdit={setEditingAsset}
-            onDelete={setAssetPendingDelete}
-            onUpdateQuotes={updateAssetQuotes}
-            onRefetchQuotes={setAssetPendingRefetch}
-            isUpdatingQuotes={updateQuotesMutation.isPending}
-            isRefetchingQuotes={refetchQuotesMutation.isPending}
-          />
-        ) : (
-          <AssetsTable
-            assets={visibleAssets}
-            latestQuotes={latestQuotes}
-            heldAssetIds={heldAssetIds}
-            isLoading={isLoading || isQuotesLoading}
-            onEdit={setEditingAsset}
-            onDelete={setAssetPendingDelete}
-            onUpdateQuotes={updateAssetQuotes}
-            onRefetchQuotes={setAssetPendingRefetch}
-            isUpdatingQuotes={updateQuotesMutation.isPending}
-            isRefetchingQuotes={refetchQuotesMutation.isPending}
-          />
-        )}
+      <div className="grid w-full gap-4 xl:grid-cols-[12rem_minmax(0,1fr)]">
+        <AssetClassFilter counts={classCounts} value={activeClass} onChange={setSelectedClass} />
+        <div className="min-w-0 space-y-3">
+          {!isCompactTableViewport && (
+            <div className="flex justify-end">
+              <AnimatedToggleGroup
+                items={[
+                  { value: "cards" as const, label: t("asset:securities.view_cards") },
+                  { value: "table" as const, label: t("asset:securities.view_table") },
+                ]}
+                value={view}
+                onValueChange={setView}
+                className="text-sm"
+              />
+            </div>
+          )}
+          {isCompactTableViewport ? (
+            <AssetsTableMobile
+              assets={classAssets}
+              latestQuotes={latestQuotes}
+              heldAssetIds={heldAssetIds}
+              isLoading={isLoading || isQuotesLoading}
+              onEdit={setEditingAsset}
+              onDelete={setAssetPendingDelete}
+              onUpdateQuotes={updateAssetQuotes}
+              onRefetchQuotes={setAssetPendingRefetch}
+              isUpdatingQuotes={updateQuotesMutation.isPending}
+              isRefetchingQuotes={refetchQuotesMutation.isPending}
+            />
+          ) : view === "cards" ? (
+            <AssetsCardGrid
+              assets={classAssets}
+              latestQuotes={latestQuotes}
+              heldAssetIds={heldAssetIds}
+              isLoading={isLoading || isQuotesLoading}
+              onEdit={setEditingAsset}
+              onDelete={setAssetPendingDelete}
+              onUpdateQuotes={updateAssetQuotes}
+              onRefetchQuotes={setAssetPendingRefetch}
+              isUpdatingQuotes={updateQuotesMutation.isPending}
+              isRefetchingQuotes={refetchQuotesMutation.isPending}
+            />
+          ) : (
+            <AssetsTable
+              assets={classAssets}
+              latestQuotes={latestQuotes}
+              heldAssetIds={heldAssetIds}
+              isLoading={isLoading || isQuotesLoading}
+              onEdit={setEditingAsset}
+              onDelete={setAssetPendingDelete}
+              onUpdateQuotes={updateAssetQuotes}
+              onRefetchQuotes={setAssetPendingRefetch}
+              isUpdatingQuotes={updateQuotesMutation.isPending}
+              isRefetchingQuotes={refetchQuotesMutation.isPending}
+            />
+          )}
+        </div>
       </div>
 
       <AssetEditSheet

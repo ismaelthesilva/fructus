@@ -379,6 +379,7 @@
     "label_insights": "عرض الرؤى التحليلية"
   },
   "navStyle": {
+    "topbar": "شريط علوي",
     "floating": "شريط عائم",
     "sidebar": "الشريط الجانبي"
   },

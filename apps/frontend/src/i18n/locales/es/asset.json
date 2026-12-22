@@ -18,7 +18,22 @@
     "delete_description_named": "¿Seguro que quieres eliminar {{name}}? Esto también eliminará su cotización asociada y no se puede deshacer.",
     "delete_description_generic": "¿Seguro que quieres eliminar este valor? Esto también eliminará las cotizaciones asociadas y no se puede deshacer.",
     "delete_fallback_name": "este valor",
-    "deleting": "Eliminando..."
+    "deleting": "Eliminando...",
+    "view_cards": "Tarjetas",
+    "view_table": "Tabla",
+    "filter_by_class": "Filtrar por clase",
+    "held_only": "Solo en cartera",
+    "empty": "Ningún valor coincide.",
+    "classes": {
+      "all": "Todos",
+      "equity": "Acciones y fondos",
+      "crypto": "Cripto",
+      "bond": "Bonos",
+      "option": "Opciones",
+      "fx": "Divisas",
+      "metal": "Metales",
+      "other": "Otros"
+    }
   },
   "refreshDialog": {
     "title": "Actualizar historial completo",
@@ -231,7 +246,13 @@
       "precious_metal": "Metal precioso",
       "liability": "Pasivo",
       "other": "Otro activo"
-    }
+    },
+    "facts": {
+      "class": "Clase",
+      "exchange": "Bolsa",
+      "currency": "Moneda"
+    },
+    "sections": "Secciones del activo"
   },
   "editSheet": {
     "moex_symbol_placeholder": "p. ej. SBER, AFLT",
@@ -1092,5 +1113,42 @@
     "paused": "Sincronización pausada tras errores repetidos",
     "pending": "Aún no se ha sincronizado ninguna cotización del proveedor",
     "no_data": "Aún no hay datos disponibles del proveedor"
+  },
+  "fundamentals": {
+    "load": "Cargar de la SEC",
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "error": "No se pudo conectar con la SEC. Inténtalo más tarde.",
+    "intro": "Carga los informes públicos de {{symbol}} desde SEC EDGAR. Solo se consulta el número de la empresa.",
+    "not_found": "La SEC no tiene informes US GAAP para este símbolo.",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "Anual",
+    "quarterly": "Trimestral",
+    "income": "Resultados y caja",
+    "balance": "Balance",
+    "indicators": "Indicadores",
+    "valuation_note": "Precio actual sobre el último ejercicio completo. Revisa el informe oficial antes de decidir.",
+    "tabs": {
+      "statements": "Estados",
+      "kpis": "Indicadores",
+      "valuation": "Valoración"
+    },
+    "rows": {
+      "revenue": "Ingresos",
+      "operatingIncome": "Resultado operativo",
+      "netIncome": "Beneficio neto",
+      "epsDiluted": "BPA diluido",
+      "operatingCashFlow": "Flujo de caja operativo",
+      "assets": "Activo total",
+      "liabilities": "Pasivo total",
+      "equity": "Patrimonio neto",
+      "revenueGrowth": "Crecimiento de ingresos",
+      "operatingMargin": "Margen operativo",
+      "netMargin": "Margen neto",
+      "returnOnEquity": "Rentabilidad sobre patrimonio",
+      "liabilitiesToEquity": "Pasivo / patrimonio",
+      "marketCap": "Capitalización"
+    },
+    "not_configured": "Esta instalación no tiene un contacto para la SEC (FRUCTUS_SEC_USER_AGENT), así que no se consultó nada."
   }
 }

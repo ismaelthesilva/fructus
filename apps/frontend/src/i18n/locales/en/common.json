@@ -370,6 +370,7 @@
     "backToDashboard": "Back to Dashboard"
   },
   "navStyle": {
+    "topbar": "Top bar",
     "sidebar": "Sidebar",
     "floating": "Floating bar"
   },

@@ -19,6 +19,8 @@ pub mod device_enroll_service;
 pub mod device_sync;
 pub mod error;
 pub mod fire;
+pub mod fructus_account;
+pub mod fundamentals;
 pub mod goal;
 pub mod health;
 pub mod limits;

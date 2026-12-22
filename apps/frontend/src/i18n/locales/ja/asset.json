@@ -18,7 +18,22 @@
     "delete_description_named": "{{name}}を削除してもよろしいですか?関連する価格データも削除され、元に戻せません。",
     "delete_description_generic": "この銘柄を削除してもよろしいですか?関連する価格データも削除され、元に戻せません。",
     "delete_fallback_name": "この銘柄",
-    "deleting": "削除中..."
+    "deleting": "削除中...",
+    "view_cards": "カード",
+    "view_table": "表",
+    "filter_by_class": "クラスで絞り込む",
+    "held_only": "保有中のみ",
+    "empty": "該当する銘柄はありません。",
+    "classes": {
+      "all": "すべて",
+      "equity": "株式・ファンド",
+      "crypto": "暗号資産",
+      "bond": "債券",
+      "option": "オプション",
+      "fx": "通貨",
+      "metal": "金属",
+      "other": "その他"
+    }
   },
   "refreshDialog": {
     "title": "全履歴を更新",
@@ -231,7 +246,13 @@
       "precious_metal": "貴金属",
       "liability": "負債",
       "other": "その他の資産"
-    }
+    },
+    "facts": {
+      "class": "クラス",
+      "exchange": "取引所",
+      "currency": "通貨"
+    },
+    "sections": "銘柄のセクション"
   },
   "editSheet": {
     "moex_symbol_placeholder": "例: SBER, AFLT",
@@ -1076,5 +1097,42 @@
     "paused": "エラーの繰り返しにより同期を一時停止しています",
     "pending": "データ提供元の価格はまだ同期されていません",
     "no_data": "データ提供元のデータはまだありません"
+  },
+  "fundamentals": {
+    "load": "SECから読み込む",
+    "loading": "読み込み中…",
+    "retry": "再試行",
+    "error": "SECに接続できません。後でもう一度お試しください。",
+    "intro": "SEC EDGARから{{symbol}}の開示資料を読み込みます。送信するのは企業番号のみです。",
+    "not_found": "このシンボルのUS GAAP開示はSECにありません。",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "年次",
+    "quarterly": "四半期",
+    "income": "損益とキャッシュフロー",
+    "balance": "貸借対照表",
+    "indicators": "指標",
+    "valuation_note": "直近の通期決算に対する現在の株価です。判断の前に公式資料をご確認ください。",
+    "tabs": {
+      "statements": "財務諸表",
+      "kpis": "指標",
+      "valuation": "バリュエーション"
+    },
+    "rows": {
+      "revenue": "売上高",
+      "operatingIncome": "営業利益",
+      "netIncome": "純利益",
+      "epsDiluted": "希薄化後EPS",
+      "operatingCashFlow": "営業キャッシュフロー",
+      "assets": "総資産",
+      "liabilities": "総負債",
+      "equity": "自己資本",
+      "revenueGrowth": "売上成長率",
+      "operatingMargin": "営業利益率",
+      "netMargin": "純利益率",
+      "returnOnEquity": "自己資本利益率",
+      "liabilitiesToEquity": "負債/自己資本",
+      "marketCap": "時価総額"
+    },
+    "not_configured": "SEC向けの連絡先(FRUCTUS_SEC_USER_AGENT)が未設定のため、何も送信していません。"
   }
 }

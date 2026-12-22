@@ -18,7 +18,22 @@
     "delete_description_named": "Sei sicuro di voler eliminare {{name}}? Questo rimuoverà anche la relativa quotazione e non può essere annullato.",
     "delete_description_generic": "Sei sicuro di voler eliminare questo titolo? Questo rimuoverà anche le quotazioni correlate e non può essere annullato.",
     "delete_fallback_name": "questo titolo",
-    "deleting": "Eliminazione..."
+    "deleting": "Eliminazione...",
+    "view_cards": "Schede",
+    "view_table": "Tabella",
+    "filter_by_class": "Filtra per classe",
+    "held_only": "Solo in portafoglio",
+    "empty": "Nessun titolo corrisponde.",
+    "classes": {
+      "all": "Tutti",
+      "equity": "Azioni e fondi",
+      "crypto": "Cripto",
+      "bond": "Obbligazioni",
+      "option": "Opzioni",
+      "fx": "Valute",
+      "metal": "Metalli",
+      "other": "Altro"
+    }
   },
   "refreshDialog": {
     "title": "Aggiorna tutta la cronologia",
@@ -231,7 +246,13 @@
       "precious_metal": "Metallo prezioso",
       "liability": "Passività",
       "other": "Altro asset"
-    }
+    },
+    "facts": {
+      "class": "Classe",
+      "exchange": "Borsa",
+      "currency": "Valuta"
+    },
+    "sections": "Sezioni del titolo"
   },
   "editSheet": {
     "moex_symbol_placeholder": "ad es. SBER, AFLT",
@@ -1092,5 +1113,42 @@
     "paused": "Sincronizzazione sospesa dopo errori ripetuti",
     "pending": "Nessuna quotazione del fornitore è stata ancora sincronizzata",
     "no_data": "Nessun dato ancora disponibile dal fornitore"
+  },
+  "fundamentals": {
+    "load": "Carica dalla SEC",
+    "loading": "Caricamento…",
+    "retry": "Riprova",
+    "error": "Impossibile raggiungere la SEC. Riprova più tardi.",
+    "intro": "Carica i documenti pubblici di {{symbol}} da SEC EDGAR. Si richiede solo il numero della società.",
+    "not_found": "La SEC non ha documenti US GAAP per questo simbolo.",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "Annuale",
+    "quarterly": "Trimestrale",
+    "income": "Conto economico e cassa",
+    "balance": "Stato patrimoniale",
+    "indicators": "Indicatori",
+    "valuation_note": "Prezzo attuale sull'ultimo esercizio completo. Controlla il bilancio ufficiale prima di decidere.",
+    "tabs": {
+      "statements": "Bilanci",
+      "kpis": "Indicatori",
+      "valuation": "Valutazione"
+    },
+    "rows": {
+      "revenue": "Ricavi",
+      "operatingIncome": "Utile operativo",
+      "netIncome": "Utile netto",
+      "epsDiluted": "EPS diluito",
+      "operatingCashFlow": "Flusso di cassa operativo",
+      "assets": "Attivo totale",
+      "liabilities": "Passivo totale",
+      "equity": "Patrimonio netto",
+      "revenueGrowth": "Crescita dei ricavi",
+      "operatingMargin": "Margine operativo",
+      "netMargin": "Margine netto",
+      "returnOnEquity": "Redditività del patrimonio",
+      "liabilitiesToEquity": "Passivo / patrimonio",
+      "marketCap": "Capitalizzazione"
+    },
+    "not_configured": "Questa installazione non ha un contatto per la SEC (FRUCTUS_SEC_USER_AGENT), quindi non è stato richiesto nulla."
   }
 }

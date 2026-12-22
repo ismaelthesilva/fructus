@@ -21,12 +21,11 @@
     "category": "public.app-category.finance",
     "iOS": {
       "bundleVersion": "1",
-      "developmentTeam": "DYDJ2RNL5H",
+      "developmentTeam": "XCV4Q6JP6U",
       "infoPlist": "Info.ios.plist"
     },
     "macOS": {
       "bundleVersion": "20260301.1",
-      "signingIdentity": "Developer ID Application: Teymz Inc (DYDJ2RNL5H)",
       "minimumSystemVersion": "12.0"
     },
     "linux": {

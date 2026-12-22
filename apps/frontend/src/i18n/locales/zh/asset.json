@@ -18,7 +18,22 @@
     "delete_description_named": "确定要删除 {{name}} 吗？这也将移除其相关报价且无法撤销。",
     "delete_description_generic": "确定要删除此证券吗？这也将移除相关报价且无法撤销。",
     "delete_fallback_name": "此证券",
-    "deleting": "正在删除……"
+    "deleting": "正在删除……",
+    "view_cards": "卡片",
+    "view_table": "表格",
+    "filter_by_class": "按类别筛选",
+    "held_only": "仅当前持仓",
+    "empty": "没有匹配的证券。",
+    "classes": {
+      "all": "全部",
+      "equity": "股票和基金",
+      "crypto": "加密货币",
+      "bond": "债券",
+      "option": "期权",
+      "fx": "货币",
+      "metal": "金属",
+      "other": "其他"
+    }
   },
   "refreshDialog": {
     "title": "刷新全部历史",
@@ -231,7 +246,13 @@
       "precious_metal": "贵金属",
       "liability": "负债",
       "other": "其他资产"
-    }
+    },
+    "facts": {
+      "class": "类别",
+      "exchange": "交易所",
+      "currency": "货币"
+    },
+    "sections": "资产分区"
   },
   "editSheet": {
     "moex_symbol_placeholder": "例如 SBER、AFLT",
@@ -1076,5 +1097,42 @@
     "paused": "同步因多次出错而暂停",
     "pending": "尚未同步数据源报价",
     "no_data": "数据源暂未提供数据"
+  },
+  "fundamentals": {
+    "load": "从 SEC 加载",
+    "loading": "加载中…",
+    "retry": "重试",
+    "error": "无法连接 SEC，请稍后再试。",
+    "intro": "从 SEC EDGAR 加载 {{symbol}} 的公开报告。仅请求公司编号。",
+    "not_found": "SEC 没有该代码的 US GAAP 报告。",
+    "source": "{{company}} · SEC EDGAR",
+    "annual": "年度",
+    "quarterly": "季度",
+    "income": "利润与现金流",
+    "balance": "资产负债表",
+    "indicators": "指标",
+    "valuation_note": "当前价格相对于最近一个完整财年。决策前请核对官方报告。",
+    "tabs": {
+      "statements": "财务报表",
+      "kpis": "指标",
+      "valuation": "估值"
+    },
+    "rows": {
+      "revenue": "营业收入",
+      "operatingIncome": "营业利润",
+      "netIncome": "净利润",
+      "epsDiluted": "稀释每股收益",
+      "operatingCashFlow": "经营现金流",
+      "assets": "总资产",
+      "liabilities": "总负债",
+      "equity": "股东权益",
+      "revenueGrowth": "收入增长",
+      "operatingMargin": "营业利润率",
+      "netMargin": "净利率",
+      "returnOnEquity": "净资产收益率",
+      "liabilitiesToEquity": "负债/权益",
+      "marketCap": "市值"
+    },
+    "not_configured": "此安装未设置 SEC 联系方式（FRUCTUS_SEC_USER_AGENT），因此未发起任何请求。"
   }
 }

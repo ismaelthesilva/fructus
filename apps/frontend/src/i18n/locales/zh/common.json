@@ -361,6 +361,7 @@
     "backToDashboard": "返回仪表盘"
   },
   "navStyle": {
+    "topbar": "顶部栏",
     "sidebar": "侧边栏",
     "floating": "浮动栏"
   },

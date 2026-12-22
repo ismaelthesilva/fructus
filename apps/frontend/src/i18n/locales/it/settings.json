@@ -2012,5 +2012,62 @@
       "internalTransfer": "Trasferimento interno",
       "notExternal": "Non contrassegnato come esterno"
     }
+  },
+  "fructusAccount": {
+    "title": "Account",
+    "subtitle": "Il tuo account e piano Fructus. I dati finanziari restano su questo dispositivo.",
+    "not_configured": "Questa installazione non ha un servizio account, quindi non si applicano limiti di piano.",
+    "email": "Email",
+    "password": "Password (almeno 10 caratteri)",
+    "code": "Codice di 6 cifre",
+    "code_sent": "Abbiamo inviato un codice a {{email}}.",
+    "resend": "Invia un nuovo codice",
+    "renews_on": "Si rinnova il {{date}}",
+    "ends_on": "Termina il {{date}}",
+    "stale": "Impossibile confermare il piano. Viene mostrato l'ultimo noto.",
+    "manage": "Gestisci abbonamento",
+    "subscribe_monthly": "Abbonati al mese",
+    "subscribe_annual": "Abbonati all'anno",
+    "refresh": "Aggiorna piano",
+    "logout": "Esci",
+    "delete": "Elimina account",
+    "delete_warning": "L'abbonamento viene annullato e l'account eliminato. I dati su questo dispositivo restano.",
+    "pro_feature": "Questa funzione fa parte di Fructus Pro.",
+    "view_plan": "Vedi piano",
+    "account_limit": "Il piano Free arriva fino a {{count}} conti.",
+    "steps": {
+      "login": "Accedi",
+      "register": "Crea account",
+      "verify": "Conferma la tua email",
+      "forgot": "Password dimenticata",
+      "reset": "Nuova password"
+    },
+    "submit": {
+      "login": "Accedi",
+      "register": "Crea account",
+      "verify": "Conferma",
+      "forgot": "Invia codice",
+      "reset": "Salva password"
+    },
+    "invalid": {
+      "email": "Inserisci un'email valida.",
+      "password": "Usa almeno 10 caratteri.",
+      "code": "Inserisci le 6 cifre."
+    },
+    "errors": {
+      "invalid_credentials": "Email o password errate.",
+      "email_taken": "Questa email ha già un account.",
+      "invalid_code": "Codice errato.",
+      "expired_code": "Il codice è scaduto. Richiedine uno nuovo.",
+      "too_many_attempts": "Troppi tentativi. Richiedi un nuovo codice.",
+      "rate_limited": "Troppe richieste. Attendi qualche minuto.",
+      "email_not_sent": "Impossibile inviare l'email. Riprova.",
+      "offline": "Nessuna connessione al servizio account.",
+      "unauthorized": "La sessione è terminata. Accedi di nuovo.",
+      "already_subscribed": "Questo account ha già Pro.",
+      "billing_unavailable": "I pagamenti non sono disponibili ora.",
+      "no_billing_account": "Non esiste ancora un account di fatturazione.",
+      "request_failed": "Qualcosa è andato storto. Riprova."
+    }
   }
 }

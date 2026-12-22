@@ -1960,5 +1960,62 @@
       "internalTransfer": "內部轉帳",
       "notExternal": "未標記為外部"
     }
+  },
+  "fructusAccount": {
+    "title": "帳戶",
+    "subtitle": "您的 Fructus 帳戶與方案。財務資料保留在本裝置上。",
+    "not_configured": "此安裝沒有帳戶服務，因此沒有方案限制。",
+    "email": "電子郵件",
+    "password": "密碼（至少 10 個字元）",
+    "code": "6 位數驗證碼",
+    "code_sent": "驗證碼已寄至 {{email}}。",
+    "resend": "重新寄送驗證碼",
+    "renews_on": "{{date}} 續訂",
+    "ends_on": "{{date}} 到期",
+    "stale": "無法確認您的方案，顯示最近一次的資訊。",
+    "manage": "管理訂閱",
+    "subscribe_monthly": "按月訂閱",
+    "subscribe_annual": "按年訂閱",
+    "refresh": "重新整理方案",
+    "logout": "登出",
+    "delete": "刪除帳戶",
+    "delete_warning": "這將取消訂閱並刪除帳戶。本裝置上的資料會保留。",
+    "pro_feature": "此功能包含在 Fructus Pro 中。",
+    "view_plan": "查看方案",
+    "account_limit": "Free 方案最多 {{count}} 個帳戶。",
+    "steps": {
+      "login": "登入",
+      "register": "建立帳戶",
+      "verify": "驗證電子郵件",
+      "forgot": "忘記密碼",
+      "reset": "設定新密碼"
+    },
+    "submit": {
+      "login": "登入",
+      "register": "建立帳戶",
+      "verify": "確認",
+      "forgot": "寄送驗證碼",
+      "reset": "儲存密碼"
+    },
+    "invalid": {
+      "email": "請輸入有效的電子郵件。",
+      "password": "至少使用 10 個字元。",
+      "code": "請輸入 6 位數字。"
+    },
+    "errors": {
+      "invalid_credentials": "電子郵件或密碼錯誤。",
+      "email_taken": "此電子郵件已註冊。",
+      "invalid_code": "驗證碼錯誤。",
+      "expired_code": "驗證碼已過期，請重新取得。",
+      "too_many_attempts": "嘗試次數過多，請重新取得驗證碼。",
+      "rate_limited": "請求過多，請稍候幾分鐘。",
+      "email_not_sent": "郵件寄送失敗，請再試一次。",
+      "offline": "無法連線到帳戶服務。",
+      "unauthorized": "工作階段已結束，請重新登入。",
+      "already_subscribed": "此帳戶已是 Pro。",
+      "billing_unavailable": "目前無法付款。",
+      "no_billing_account": "尚無帳單帳戶。",
+      "request_failed": "發生錯誤，請再試一次。"
+    }
   }
 }

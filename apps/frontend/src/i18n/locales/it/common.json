@@ -384,6 +384,7 @@
     "backToDashboard": "Torna alla Dashboard"
   },
   "navStyle": {
+    "topbar": "Barra superiore",
     "sidebar": "Barra laterale",
     "floating": "Barra flottante"
   },

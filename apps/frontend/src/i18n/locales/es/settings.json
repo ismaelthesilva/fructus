@@ -2012,5 +2012,62 @@
       "internalTransfer": "Transferencia interna",
       "notExternal": "Sin marcar como externa"
     }
+  },
+  "fructusAccount": {
+    "title": "Cuenta",
+    "subtitle": "Tu cuenta y tu plan de Fructus. Los datos financieros se quedan en este dispositivo.",
+    "not_configured": "Esta instalación no tiene servicio de cuentas, así que no hay límites de plan.",
+    "email": "Correo",
+    "password": "Contraseña (10 caracteres o más)",
+    "code": "Código de 6 dígitos",
+    "code_sent": "Enviamos un código a {{email}}.",
+    "resend": "Enviar un código nuevo",
+    "renews_on": "Se renueva el {{date}}",
+    "ends_on": "Termina el {{date}}",
+    "stale": "No se pudo confirmar tu plan. Se muestra el último conocido.",
+    "manage": "Gestionar suscripción",
+    "subscribe_monthly": "Suscripción mensual",
+    "subscribe_annual": "Suscripción anual",
+    "refresh": "Actualizar plan",
+    "logout": "Cerrar sesión",
+    "delete": "Eliminar cuenta",
+    "delete_warning": "Esto cancela tu suscripción y elimina tu cuenta. Los datos de este dispositivo se conservan.",
+    "pro_feature": "Esta función es parte de Fructus Pro.",
+    "view_plan": "Ver plan",
+    "account_limit": "El plan Free admite hasta {{count}} cuentas.",
+    "steps": {
+      "login": "Iniciar sesión",
+      "register": "Crear cuenta",
+      "verify": "Confirma tu correo",
+      "forgot": "Olvidé mi contraseña",
+      "reset": "Nueva contraseña"
+    },
+    "submit": {
+      "login": "Entrar",
+      "register": "Crear cuenta",
+      "verify": "Confirmar",
+      "forgot": "Enviar código",
+      "reset": "Guardar contraseña"
+    },
+    "invalid": {
+      "email": "Escribe un correo válido.",
+      "password": "Usa al menos 10 caracteres.",
+      "code": "Escribe los 6 dígitos."
+    },
+    "errors": {
+      "invalid_credentials": "Correo o contraseña incorrectos.",
+      "email_taken": "Este correo ya tiene una cuenta.",
+      "invalid_code": "Código incorrecto.",
+      "expired_code": "El código caducó. Pide uno nuevo.",
+      "too_many_attempts": "Demasiados intentos. Pide un código nuevo.",
+      "rate_limited": "Demasiadas solicitudes. Espera unos minutos.",
+      "email_not_sent": "No se pudo enviar el correo. Inténtalo de nuevo.",
+      "offline": "Sin conexión con el servicio de cuentas.",
+      "unauthorized": "Tu sesión terminó. Vuelve a entrar.",
+      "already_subscribed": "Esta cuenta ya tiene Pro.",
+      "billing_unavailable": "Los pagos no están disponibles ahora.",
+      "no_billing_account": "Todavía no hay cuenta de facturación.",
+      "request_failed": "Algo salió mal. Inténtalo de nuevo."
+    }
   }
 }

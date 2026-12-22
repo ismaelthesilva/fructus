@@ -20,6 +20,7 @@ import { useNavigation } from "./navigation/app-navigation";
 import { AppSidebar } from "./navigation/app-sidebar";
 import { FloatingNavigationBar } from "./navigation/floating-navigation-bar";
 import { MobileNavBar } from "./navigation/mobile-navbar";
+import { TopNavigationBar } from "./navigation/top-navigation-bar";
 import { NavigationModeProvider, useNavigationMode } from "./navigation/navigation-mode-context";
 import { MobileStackProvider } from "./mobile-stack/mobile-stack-provider";
 import { HOME_TAB, OUTSIDE_TAB_PREFIXES, stackTabsFor } from "./mobile-stack/stack-config";
@@ -47,17 +48,19 @@ const AppLayoutContent = () => {
     typeof window !== "undefined" &&
     (/ipad/i.test(window.navigator.userAgent) ||
       (/macintosh/i.test(window.navigator.userAgent) && window.navigator.maxTouchPoints > 1));
-  const { isLaunchBar, isFocusMode } = useNavigationMode();
+  const { mode: navigationMode, isLaunchBar, isFocusMode } = useNavigationMode();
   const shouldUseMobileNavigation = isIPad ? false : isMobile || isMobileViewport;
   const shouldUseBottomNavigation = shouldUseMobileNavigation || (isLaunchBar && !isFocusMode);
   const isDesktopFocusMode = !shouldUseMobileNavigation && isFocusMode;
-  const hasSidebar = !shouldUseBottomNavigation && !isDesktopFocusMode;
+  const hasDesktopNavigation = !shouldUseBottomNavigation && !isDesktopFocusMode;
+  const hasTopBar = hasDesktopNavigation && navigationMode === "topbar";
+  const hasSidebar = hasDesktopNavigation && !hasTopBar;
   // macOS only: `titleBarStyle: "Overlay"` floats the traffic lights over the
   // WebView, and without the sidebar nothing covers the top-left corner they
   // occupy. Observed at y 8-20 against pills starting at y 16, so 8px clears
   // them with a small margin. Consumed by .titlebar-nudge.
   const titleBarNudge =
-    isTauri && isMacOS && !shouldUseMobileNavigation && !hasSidebar
+    isTauri && isMacOS && !shouldUseMobileNavigation && !hasSidebar && !hasTopBar
       ? "translateY(0.5rem)"
       : undefined;
   // Only a desktop app window can be dragged. In a browser or on a phone the
@@ -123,11 +126,15 @@ const AppLayoutContent = () => {
             )}
           >
             <main className="relative flex min-h-0 w-full max-w-full flex-1 flex-col overflow-x-hidden">
-              {hasWindowDragRegion && (
+              {/* The top bar is its own drag handle, and the strip would cover its buttons. */}
+              {hasWindowDragRegion && !hasTopBar && (
                 <div
                   data-tauri-drag-region="true"
                   className="draggable pointer-events-auto absolute inset-x-0 top-0 z-50 h-6 cursor-grab opacity-0"
                 ></div>
+              )}
+              {hasTopBar && (
+                <TopNavigationBar navigation={navigation} hasTrafficLights={isTauri && isMacOS} />
               )}
               {shouldUseMobileNavigation ? (
                 <MobileNavigationContainer />

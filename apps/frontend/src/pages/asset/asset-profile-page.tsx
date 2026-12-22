@@ -70,6 +70,10 @@ import AssetDetailCard from "./asset-detail-card";
 import { AssetEditSheet } from "./asset-edit-sheet";
 import AssetHistoryCard from "./asset-history-card";
 import AssetLotsTable from "./asset-lots-table";
+import { assetClassOf } from "./asset-classes";
+import { ASSET_SECTION_ICONS, AssetSectionTabs } from "./asset-section-tabs";
+import { AssetStatCards } from "./asset-stat-cards";
+import { FundamentalsTab, type FundamentalsView } from "./fundamentals/fundamentals-tab";
 import { useAssetProfile } from "./hooks/use-asset-profile";
 import { useAssetProfileMutations } from "./hooks/use-asset-profile-mutations";
 import { useQuoteMutations } from "./hooks/use-quote-mutations";
@@ -151,7 +155,13 @@ interface AssetDetailData {
 }
 
 type AssetTab = "overview" | "history";
-type OverviewSubTab = "about" | "holdings" | "activities" | "snapshots" | "quotes";
+type OverviewSubTab =
+  | "about"
+  | "holdings"
+  | "activities"
+  | "snapshots"
+  | "quotes"
+  | FundamentalsView;
 type AssetHealthContext = "price" | "basis" | "activity";
 
 const REGULAR_SUB_TAB_VALUES: OverviewSubTab[] = [
@@ -160,6 +170,9 @@ const REGULAR_SUB_TAB_VALUES: OverviewSubTab[] = [
   "activities",
   "snapshots",
   "quotes",
+  "statements",
+  "kpis",
+  "valuation",
 ];
 
 const parseSubTabParam = (param: string | null): OverviewSubTab => {
@@ -638,6 +651,12 @@ export const AssetProfilePage = () => {
     [accounts],
   );
 
+  // SEC filings exist for US listings, priced here in dollars.
+  const filingSymbol =
+    assetProfile?.instrumentType === "EQUITY" && assetProfile.quoteCcy === "USD"
+      ? assetProfile.displayCode
+      : null;
+
   const overviewSubTabs = useMemo(() => {
     const items: { value: OverviewSubTab; label: string }[] = [
       { value: "about", label: t("asset:profile.about") },
@@ -650,8 +669,15 @@ export const AssetProfilePage = () => {
       items.push({ value: "snapshots", label: t("asset:profile.snapshots") });
     }
     items.push({ value: "quotes", label: t("asset:profile.quotes") });
-    return items;
-  }, [hasManualSnapshots, assetLots.length, t]);
+    if (filingSymbol) {
+      items.push(
+        { value: "statements", label: t("asset:fundamentals.tabs.statements") },
+        { value: "kpis", label: t("asset:fundamentals.tabs.kpis") },
+        { value: "valuation", label: t("asset:fundamentals.tabs.valuation") },
+      );
+    }
+    return items.map((item) => ({ ...item, icon: ASSET_SECTION_ICONS[item.value] }));
+  }, [hasManualSnapshots, assetLots.length, filingSymbol, t]);
 
   const overviewSubTabIndex = Math.max(
     0,
@@ -933,12 +959,22 @@ export const AssetProfilePage = () => {
           )}
         </div>
 
-        {/* ISIN */}
-        {profile?.isin && (
-          <p className="text-muted-foreground text-sm">
-            <span className="font-medium">{t("asset:profile.isin_label")}</span> {profile.isin}
-          </p>
-        )}
+        <AssetStatCards
+          stats={[
+            {
+              label: t("asset:profile.facts.class"),
+              value: assetProfile
+                ? t(`asset:securities.classes.${assetClassOf(assetProfile)}`)
+                : null,
+            },
+            { label: t("asset:profile.facts.exchange"), value: assetProfile?.exchangeName },
+            {
+              label: t("asset:profile.facts.currency"),
+              value: assetProfile?.quoteCcy ?? profile?.currency,
+            },
+            { label: "ISIN", value: profile?.isin },
+          ]}
+        />
 
         {/* Notes section */}
         <p className="text-muted-foreground text-sm">
@@ -1001,7 +1037,19 @@ export const AssetProfilePage = () => {
       />
     );
 
+    const filingContent = (view: FundamentalsView) =>
+      filingSymbol ? (
+        <FundamentalsTab
+          symbol={filingSymbol}
+          view={view}
+          price={Number(profile?.marketPrice ?? 0)}
+        />
+      ) : null;
+
     return {
+      statements: filingContent("statements"),
+      kpis: filingContent("kpis"),
+      valuation: filingContent("valuation"),
       about: aboutContent,
       holdings: lotsContent,
       activities: activitiesContent,
@@ -1030,6 +1078,7 @@ export const AssetProfilePage = () => {
     handleActivityEdit,
     handleActivityDelete,
     handleActivityDuplicate,
+    filingSymbol,
     t,
   ]);
 
@@ -1762,13 +1811,18 @@ export const AssetProfilePage = () => {
                 )}
               </div>
             )}
+            <AssetSectionTabs
+              items={overviewSubTabs}
+              value={overviewSubTab}
+              onValueChange={handleSubTabChange}
+              label={t("asset:profile.sections")}
+            />
             <SwipableView
               withMobileNavOffset
               // Open on the sub-tab the URL names; Lots and Snapshots join once their data loads.
               initialIndex={overviewSubTabIndex}
               selectedIndex={overviewSubTabIndex}
               items={swipableTabs}
-              displayToggle={true}
               onViewChange={(_index: number, name: string) => {
                 const match = overviewSubTabs.find((t) => t.label === name);
                 if (match) handleSubTabChange(match.value);
@@ -1799,11 +1853,11 @@ export const AssetProfilePage = () => {
               </div>
             )}
 
-            <AnimatedToggleGroup
+            <AssetSectionTabs
               items={overviewSubTabs}
               value={overviewSubTab}
               onValueChange={handleSubTabChange}
-              className="text-sm"
+              label={t("asset:profile.sections")}
             />
 
             {subTabContent[overviewSubTab]}
