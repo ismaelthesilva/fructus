@@ -1,7 +1,8 @@
 # Plano do Fructus: design novo, contas e plano pago
 
-Estado: proposta, aguardando as decisões da seção 1. Nada daqui foi
-implementado.
+Estado: plano aprovado e implementado nas branches da seção 6, sem push e sem
+deploy. O que ficou de fora está na seção 9. Passos de publicação em
+[LANCAMENTO.md](LANCAMENTO.md).
 
 ## 1. Decisões em aberto
 
@@ -134,3 +135,24 @@ O repositório `fructus-accounts` segue as mesmas regras de commit.
 - Projeto no Neon, conta Stripe (modo de teste primeiro) e domínio para o
   Resend.
 - Projeto na Vercel. As chaves você cola direto no painel.
+
+## 9. O que ficou de fora
+
+| Item                                      | Situação                                                      |
+| ----------------------------------------- | ------------------------------------------------------------- |
+| Preço e teste grátis                      | Seu. Preços vêm do Stripe; teste por `STRIPE_TRIAL_DAYS`      |
+| Balanços de empresas brasileiras (CVM)    | Não feito: exige baixar e guardar arquivos anuais grandes     |
+| Empresas que reportam em IFRS             | Não coberto, só US GAAP em dólar                              |
+| Aba de eventos do ativo                   | Não feita: falta fonte de dados                               |
+| Limites de "desempenho" e "metas" no Free | Não aplicados: a tabela não define o limite                   |
+| Limites no Free                           | Aplicados na interface: 3 contas, IA, KPIs, valuation, 2 anos |
+| Deploy, TestFlight                        | Dependem das suas contas                                      |
+
+### Mudanças de arquitetura
+
+- O app pode falar com dois serviços novos, ambos desligados sem configuração: o
+  de contas (e-mail, senha e códigos) e o SEC EDGAR (número da empresa, só
+  quando o usuário pede).
+- A sessão da conta fica no `SecretStore` do perfil, fora da API genérica de
+  segredos.
+- Sem mudança no banco SQLite, no motor de carteira, nas cotações e no Connect.
