@@ -1127,6 +1127,7 @@
     "valuation_note": "Precio actual sobre el último ejercicio completo. Revisa el informe oficial antes de decidir.",
     "tabs": {
       "statements": "Tabla",
+      "pillars": "Pilares",
       "valuation": "Valoración"
     },
     "rows": {
@@ -1159,6 +1160,34 @@
       "debt": "Deuda",
       "netDebt": "Deuda neta",
       "netDebtToEbitda": "Deuda neta/EBITDA"
+    },
+    "pillars": {
+      "title": "Cinco pilares: {{passed}} de {{total}}",
+      "no_filings": "Los estados de esta acción aún no están disponibles.",
+      "status": {
+        "pass": "Cumple",
+        "fail": "No cumple",
+        "unknown": "Sin datos"
+      },
+      "rules": {
+        "steady": "5 años: sin terminar abajo ni caer más de {{drop}}",
+        "atLeast": "{{value}} o más",
+        "atMost": "Como máximo {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividendo",
+      "intro": "Carga los dividendos pagados por {{symbol}} desde la fuente de cotizaciones.",
+      "load": "Cargar dividendos",
+      "error": "No se pudieron cargar los dividendos.",
+      "perShare": "Dividendo por acción ({{currency}})",
+      "average": "Media de {{years}} años",
+      "lastYear": "Últimos 12 meses",
+      "yield": "Rentabilidad actual",
+      "price": "a {{price}}",
+      "reached": "Precio igual o inferior a este techo",
+      "above": "Precio por encima de este techo",
+      "note": "Precio techo = dividendo ÷ rentabilidad. Los dividendos pasados no garantizan los futuros."
     }
   }
 }

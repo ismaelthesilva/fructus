@@ -1111,6 +1111,7 @@
     "valuation_note": "目前價格相對於最近一個完整會計年度。決策前請核對官方報告。",
     "tabs": {
       "statements": "總表",
+      "pillars": "五大支柱",
       "valuation": "估值"
     },
     "rows": {
@@ -1143,6 +1144,34 @@
       "debt": "債務",
       "netDebt": "淨債務",
       "netDebtToEbitda": "淨債務/EBITDA"
+    },
+    "pillars": {
+      "title": "五大支柱：{{total}} 項中 {{passed}} 項",
+      "no_filings": "此股票的財務報表尚未提供。",
+      "status": {
+        "pass": "達標",
+        "fail": "未達標",
+        "unknown": "無資料"
+      },
+      "rules": {
+        "steady": "5 年：期末不低於期初，單年降幅不超過 {{drop}}",
+        "atLeast": "{{value}} 或以上",
+        "atMost": "不超過 {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "股利",
+      "intro": "從行情資料來源載入 {{symbol}} 發放的股利。",
+      "load": "載入股利",
+      "error": "無法載入股利。",
+      "perShare": "每股股利（{{currency}}）",
+      "average": "{{years}} 年平均",
+      "lastYear": "近 12 個月",
+      "yield": "目前殖利率",
+      "price": "股價 {{price}}",
+      "reached": "股價不高於此上限",
+      "above": "股價高於此上限",
+      "note": "各殖利率的價格上限 = 股利 ÷ 殖利率。過去的股利不代表未來。"
     }
   }
 }

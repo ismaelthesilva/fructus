@@ -1127,6 +1127,7 @@
     "valuation_note": "Preço atual sobre o último ano fiscal completo. Confira o relatório oficial antes de decidir.",
     "tabs": {
       "statements": "Tabela",
+      "pillars": "Pilares",
       "valuation": "Valuation"
     },
     "rows": {
@@ -1159,6 +1160,34 @@
       "debt": "Dívida",
       "netDebt": "Dív Líq",
       "netDebtToEbitda": "Dív Líq/EBITDA"
+    },
+    "pillars": {
+      "title": "5 pilares: {{passed}} de {{total}}",
+      "no_filings": "Os balanços desta ação ainda não estão disponíveis.",
+      "status": {
+        "pass": "Passa",
+        "fail": "Não passa",
+        "unknown": "Sem dados"
+      },
+      "rules": {
+        "steady": "5 anos: sem terminar abaixo nem cair mais de {{drop}}",
+        "atLeast": "{{value}} ou mais",
+        "atMost": "No máximo {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividendo",
+      "intro": "Carregue os dividendos pagos por {{symbol}} na fonte de cotações.",
+      "load": "Carregar dividendos",
+      "error": "Não foi possível carregar os dividendos.",
+      "perShare": "Dividendo por ação ({{currency}})",
+      "average": "Média de {{years}} anos",
+      "lastYear": "Últimos 12 meses",
+      "yield": "Yield atual",
+      "price": "a {{price}}",
+      "reached": "Preço igual ou abaixo deste teto",
+      "above": "Preço acima deste teto",
+      "note": "Preço-teto de cada yield = dividendo ÷ yield. Dividendos passados não garantem os futuros."
     }
   }
 }

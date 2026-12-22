@@ -5,9 +5,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { periodFixture } from "./fundamentals-fixtures";
 import { FundamentalsTab, type FundamentalsView } from "./fundamentals-tab";
 
-const mocks = vi.hoisted(() => ({ getFundamentals: vi.fn(), freePlan: false }));
+const mocks = vi.hoisted(() => ({
+  getFundamentals: vi.fn(),
+  fetchDividends: vi.fn(),
+  freePlan: false,
+}));
 
-vi.mock("@/adapters", () => ({ getFundamentals: mocks.getFundamentals }));
+vi.mock("@/adapters", () => ({
+  getFundamentals: mocks.getFundamentals,
+  fetchDividends: mocks.fetchDividends,
+}));
 vi.mock("@/hooks/use-fructus-account", () => ({ useIsFreePlan: () => mocks.freePlan }));
 vi.mock("@/components/pro-upsell", () => ({ ProUpsell: () => <p>upsell</p> }));
 
@@ -70,5 +77,27 @@ describe("FundamentalsTab", () => {
     show("valuation");
     load();
     expect(await screen.findByText(/no SEC contact set/)).toBeInTheDocument();
+  });
+
+  it("works out the ceiling prices for a listing without filings", async () => {
+    mocks.fetchDividends.mockResolvedValue([{ amount: 1.2, date: Date.now() / 1000 - 1000 }]);
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <FundamentalsTab
+          symbol={null}
+          view="pillars"
+          price={16}
+          dividend={{ symbol: "ACME3", exchangeMic: "BVMF", currency: "BRL", price: 16 }}
+        />
+      </QueryClientProvider>,
+    );
+    expect(mocks.fetchDividends).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Load dividends" }));
+
+    expect(await screen.findByDisplayValue("1.2")).toBeInTheDocument();
+    // 7.50% today: the price meets the 6% and 7% ceilings, not 8% or 10%.
+    expect(screen.getAllByText("Price is at or below this ceiling")).toHaveLength(2);
+    expect(screen.getAllByText("Price is above this ceiling")).toHaveLength(2);
+    expect(mocks.getFundamentals).not.toHaveBeenCalled();
   });
 });

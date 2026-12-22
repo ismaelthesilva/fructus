@@ -1111,6 +1111,7 @@
     "valuation_note": "마지막 회계연도 대비 현재 주가입니다. 결정하기 전에 공식 보고서를 확인하세요.",
     "tabs": {
       "statements": "표",
+      "pillars": "5대 기준",
       "valuation": "가치평가"
     },
     "rows": {
@@ -1143,6 +1144,34 @@
       "debt": "부채",
       "netDebt": "순부채",
       "netDebtToEbitda": "순부채/EBITDA"
+    },
+    "pillars": {
+      "title": "5대 기준: {{total}}개 중 {{passed}}개",
+      "no_filings": "이 종목의 재무제표는 아직 제공되지 않습니다.",
+      "status": {
+        "pass": "통과",
+        "fail": "미달",
+        "unknown": "데이터 없음"
+      },
+      "rules": {
+        "steady": "5년: 시작보다 낮지 않고 {{drop}} 넘는 하락 없음",
+        "atLeast": "{{value}} 이상",
+        "atMost": "{{value}} 이하"
+      }
+    },
+    "dividend": {
+      "title": "배당",
+      "intro": "시세 제공처에서 {{symbol}}의 배당을 불러옵니다.",
+      "load": "배당 불러오기",
+      "error": "배당을 불러올 수 없습니다.",
+      "perShare": "주당 배당금 ({{currency}})",
+      "average": "{{years}}년 평균",
+      "lastYear": "최근 12개월",
+      "yield": "현재 배당수익률",
+      "price": "주가 {{price}}",
+      "reached": "주가가 이 상한 이하입니다",
+      "above": "주가가 이 상한보다 높습니다",
+      "note": "수익률별 상한가 = 배당 ÷ 수익률. 과거 배당이 미래를 보장하지 않습니다."
     }
   }
 }

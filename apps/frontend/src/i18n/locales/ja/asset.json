@@ -1111,6 +1111,7 @@
     "valuation_note": "直近の通期決算に対する現在の株価です。判断の前に公式資料をご確認ください。",
     "tabs": {
       "statements": "一覧表",
+      "pillars": "5つの柱",
       "valuation": "バリュエーション"
     },
     "rows": {
@@ -1143,6 +1144,34 @@
       "debt": "有利子負債",
       "netDebt": "純負債",
       "netDebtToEbitda": "純負債/EBITDA"
+    },
+    "pillars": {
+      "title": "5つの柱：{{total}}中{{passed}}",
+      "no_filings": "この銘柄の財務諸表はまだ利用できません。",
+      "status": {
+        "pass": "合格",
+        "fail": "不合格",
+        "unknown": "データなし"
+      },
+      "rules": {
+        "steady": "5年間：開始を下回らず、{{drop}}超の下落なし",
+        "atLeast": "{{value}}以上",
+        "atMost": "{{value}}以下"
+      }
+    },
+    "dividend": {
+      "title": "配当",
+      "intro": "相場データ元から{{symbol}}の配当を読み込みます。",
+      "load": "配当を読み込む",
+      "error": "配当を読み込めませんでした。",
+      "perShare": "1株配当（{{currency}}）",
+      "average": "{{years}}年平均",
+      "lastYear": "直近12か月",
+      "yield": "現在の利回り",
+      "price": "株価 {{price}}",
+      "reached": "株価はこの上限以下です",
+      "above": "株価はこの上限を超えています",
+      "note": "利回りごとの上限株価 = 配当 ÷ 利回り。過去の配当は将来を保証しません。"
     }
   }
 }

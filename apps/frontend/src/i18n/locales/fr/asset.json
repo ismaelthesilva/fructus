@@ -1127,6 +1127,7 @@
     "valuation_note": "Cours actuel rapporté au dernier exercice complet. Vérifiez le rapport officiel avant de décider.",
     "tabs": {
       "statements": "Tableau",
+      "pillars": "Piliers",
       "valuation": "Valorisation"
     },
     "rows": {
@@ -1159,6 +1160,34 @@
       "debt": "Dette",
       "netDebt": "Dette nette",
       "netDebtToEbitda": "Dette nette/EBITDA"
+    },
+    "pillars": {
+      "title": "Cinq piliers : {{passed}} sur {{total}}",
+      "no_filings": "Les comptes de cette action ne sont pas encore disponibles.",
+      "status": {
+        "pass": "Validé",
+        "fail": "Non validé",
+        "unknown": "Sans données"
+      },
+      "rules": {
+        "steady": "5 ans : sans finir plus bas ni chuter de plus de {{drop}}",
+        "atLeast": "{{value}} ou plus",
+        "atMost": "Au plus {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividende",
+      "intro": "Chargez les dividendes versés par {{symbol}} depuis la source de cours.",
+      "load": "Charger les dividendes",
+      "error": "Impossible de charger les dividendes.",
+      "perShare": "Dividende par action ({{currency}})",
+      "average": "Moyenne sur {{years}} ans",
+      "lastYear": "12 derniers mois",
+      "yield": "Rendement actuel",
+      "price": "à {{price}}",
+      "reached": "Cours égal ou inférieur à ce plafond",
+      "above": "Cours au-dessus de ce plafond",
+      "note": "Cours plafond = dividende ÷ rendement. Les dividendes passés ne garantissent pas les futurs."
     }
   }
 }

@@ -1111,6 +1111,7 @@
     "valuation_note": "Aktueller Kurs im Verhältnis zum letzten vollen Geschäftsjahr. Prüfen Sie den offiziellen Bericht.",
     "tabs": {
       "statements": "Tabelle",
+      "pillars": "Säulen",
       "valuation": "Bewertung"
     },
     "rows": {
@@ -1143,6 +1144,34 @@
       "debt": "Schulden",
       "netDebt": "Nettoschulden",
       "netDebtToEbitda": "Nettoschulden/EBITDA"
+    },
+    "pillars": {
+      "title": "Fünf Säulen: {{passed}} von {{total}}",
+      "no_filings": "Abschlüsse sind für diese Aktie noch nicht verfügbar.",
+      "status": {
+        "pass": "Erfüllt",
+        "fail": "Nicht erfüllt",
+        "unknown": "Keine Daten"
+      },
+      "rules": {
+        "steady": "5 Jahre: nicht tiefer am Ende, kein Rückgang über {{drop}}",
+        "atLeast": "{{value}} oder mehr",
+        "atMost": "Höchstens {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividende",
+      "intro": "Laden Sie die von {{symbol}} gezahlten Dividenden aus der Kursquelle.",
+      "load": "Dividenden laden",
+      "error": "Dividenden konnten nicht geladen werden.",
+      "perShare": "Dividende je Aktie ({{currency}})",
+      "average": "{{years}}-Jahres-Schnitt",
+      "lastYear": "Letzte 12 Monate",
+      "yield": "Aktuelle Rendite",
+      "price": "bei {{price}}",
+      "reached": "Kurs höchstens bei dieser Grenze",
+      "above": "Kurs über dieser Grenze",
+      "note": "Höchstkurs = Dividende ÷ Rendite. Frühere Dividenden garantieren keine künftigen."
     }
   }
 }

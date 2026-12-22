@@ -1111,6 +1111,7 @@
     "valuation_note": "Latest price over the last full fiscal year. Check the official report before deciding.",
     "tabs": {
       "statements": "Table",
+      "pillars": "Pillars",
       "valuation": "Valuation"
     },
     "rows": {
@@ -1143,6 +1144,34 @@
       "debt": "Debt",
       "netDebt": "Net debt",
       "netDebtToEbitda": "Net debt/EBITDA"
+    },
+    "pillars": {
+      "title": "Five pillars: {{passed}} of {{total}}",
+      "no_filings": "Company statements are not available for this listing yet.",
+      "status": {
+        "pass": "Passes",
+        "fail": "Fails",
+        "unknown": "No data"
+      },
+      "rules": {
+        "steady": "5 years: no lower, no fall over {{drop}}",
+        "atLeast": "{{value}} or more",
+        "atMost": "At most {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividend",
+      "intro": "Load the dividends {{symbol}} paid from the market data provider.",
+      "load": "Load dividends",
+      "error": "Could not load the dividends.",
+      "perShare": "Dividend per share ({{currency}})",
+      "average": "{{years}}-year average",
+      "lastYear": "Last 12 months",
+      "yield": "Current yield",
+      "price": "at {{price}}",
+      "reached": "Price is at or below this ceiling",
+      "above": "Price is above this ceiling",
+      "note": "Ceiling price for each yield = dividend ÷ yield. Past dividends do not guarantee future ones."
     }
   }
 }

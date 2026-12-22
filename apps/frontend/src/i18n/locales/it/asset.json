@@ -1127,6 +1127,7 @@
     "valuation_note": "Prezzo attuale sull'ultimo esercizio completo. Controlla il bilancio ufficiale prima di decidere.",
     "tabs": {
       "statements": "Tabella",
+      "pillars": "Pilastri",
       "valuation": "Valutazione"
     },
     "rows": {
@@ -1159,6 +1160,34 @@
       "debt": "Debito",
       "netDebt": "Debito netto",
       "netDebtToEbitda": "Debito netto/EBITDA"
+    },
+    "pillars": {
+      "title": "Cinque pilastri: {{passed}} su {{total}}",
+      "no_filings": "I bilanci di questa azione non sono ancora disponibili.",
+      "status": {
+        "pass": "Superato",
+        "fail": "Non superato",
+        "unknown": "Senza dati"
+      },
+      "rules": {
+        "steady": "5 anni: senza chiudere sotto né calare oltre {{drop}}",
+        "atLeast": "{{value}} o più",
+        "atMost": "Al massimo {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividendo",
+      "intro": "Carica i dividendi pagati da {{symbol}} dalla fonte delle quotazioni.",
+      "load": "Carica dividendi",
+      "error": "Impossibile caricare i dividendi.",
+      "perShare": "Dividendo per azione ({{currency}})",
+      "average": "Media di {{years}} anni",
+      "lastYear": "Ultimi 12 mesi",
+      "yield": "Rendimento attuale",
+      "price": "a {{price}}",
+      "reached": "Prezzo pari o sotto questo tetto",
+      "above": "Prezzo sopra questo tetto",
+      "note": "Prezzo massimo = dividendo ÷ rendimento. I dividendi passati non garantiscono quelli futuri."
     }
   }
 }
