@@ -651,11 +651,15 @@ export const AssetProfilePage = () => {
     [accounts],
   );
 
-  // SEC filings exist for US listings, priced here in dollars.
+  // Filings exist for US listings (SEC) and for B3 companies (CVM).
+  const isB3 = assetProfile?.instrumentExchangeMic === "BVMF";
   const filingSymbol =
-    assetProfile?.instrumentType === "EQUITY" && assetProfile.quoteCcy === "USD"
+    assetProfile?.instrumentType === "EQUITY" &&
+    (assetProfile.quoteCcy === "USD" || (isB3 && assetProfile.quoteCcy === "BRL"))
       ? (assetProfile.displayCode ?? null)
       : null;
+  // Valuation needs the share count, which only the SEC files give reliably.
+  const hasValuation = Boolean(filingSymbol) && !isB3;
   // Prices in pence or cents would not match dividends quoted in the major unit.
   const dividendAsset = useMemo(() => {
     if (assetProfile?.instrumentType !== "EQUITY" || !assetProfile.instrumentSymbol) return null;
@@ -686,11 +690,11 @@ export const AssetProfilePage = () => {
     if (hasPillars) {
       items.push({ value: "pillars", label: t("asset:fundamentals.tabs.pillars") });
     }
-    if (filingSymbol) {
+    if (hasValuation) {
       items.push({ value: "valuation", label: t("asset:fundamentals.tabs.valuation") });
     }
     return items.map((item) => ({ ...item, icon: ASSET_SECTION_ICONS[item.value] }));
-  }, [hasManualSnapshots, assetLots.length, filingSymbol, hasPillars, t]);
+  }, [hasManualSnapshots, assetLots.length, filingSymbol, hasPillars, hasValuation, t]);
 
   const overviewSubTabIndex = Math.max(
     0,
@@ -1055,6 +1059,7 @@ export const AssetProfilePage = () => {
       filingSymbol || (view === "pillars" && dividendAsset) ? (
         <FundamentalsTab
           symbol={filingSymbol}
+          exchangeMic={isB3 ? "BVMF" : undefined}
           view={view}
           price={price}
           dividend={dividendAsset ? { ...dividendAsset, price } : undefined}
@@ -1095,6 +1100,7 @@ export const AssetProfilePage = () => {
     handleActivityDuplicate,
     filingSymbol,
     dividendAsset,
+    isB3,
     t,
   ]);
 

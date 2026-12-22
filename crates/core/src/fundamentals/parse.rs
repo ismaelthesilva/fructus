@@ -357,6 +357,7 @@ pub fn parse_company_facts(json: &Value) -> Option<Fundamentals> {
     );
     Some(Fundamentals {
         company: json["entityName"].as_str().unwrap_or_default().to_string(),
+        currency: "USD".to_string(),
         annual,
         quarterly,
         trailing,

@@ -42,6 +42,7 @@ beforeEach(() => {
     configured: true,
     fundamentals: {
       company: "Acme Inc.",
+      currency: "USD",
       annual: [period(2025), period(2024), period(2023)],
       quarterly: [],
       trailing: null,
@@ -56,7 +57,7 @@ describe("FundamentalsTab", () => {
     expect(mocks.getFundamentals).not.toHaveBeenCalled();
     load();
     expect(await screen.findByText("Acme Inc. · SEC EDGAR")).toBeInTheDocument();
-    expect(mocks.getFundamentals).toHaveBeenCalledWith("ACME");
+    expect(mocks.getFundamentals).toHaveBeenCalledWith("ACME", undefined);
     // One row per year, under the column titles.
     expect(screen.getAllByRole("row")).toHaveLength(4);
   });

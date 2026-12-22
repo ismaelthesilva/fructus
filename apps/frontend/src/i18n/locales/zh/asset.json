@@ -1099,13 +1099,13 @@
     "no_data": "数据源暂未提供数据"
   },
   "fundamentals": {
-    "load": "从 SEC 加载",
+    "load": "从 {{source}} 加载",
     "loading": "加载中…",
     "retry": "重试",
-    "error": "无法连接 SEC，请稍后再试。",
+    "error": "无法连接 {{source}}，请稍后再试。",
     "intro": "从 SEC EDGAR 加载 {{symbol}} 的公开报告。仅请求公司编号。",
-    "not_found": "SEC 没有该代码的 US GAAP 报告。",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "{{source}} 没有该代码的报表。",
+    "source": "{{company}} · {{source}}",
     "annual": "年度",
     "quarterly": "季度",
     "valuation_note": "当前价格相对于最近一个完整财年。决策前请核对官方报告。",
@@ -1121,7 +1121,7 @@
     "year": "年度",
     "quarter": "季度",
     "trailing": "近12个月",
-    "unit": "USD（百万）",
+    "unit": "{{currency}}（百万）",
     "growth": {
       "gain": "增加额",
       "change": "变动",
@@ -1172,6 +1172,7 @@
       "reached": "股价不高于该上限",
       "above": "股价高于该上限",
       "note": "各股息率的价格上限 = 股息 ÷ 股息率。过去的股息不代表未来。"
-    }
+    },
+    "intro_cvm": "从 CVM 加载 {{symbol}} 的年度报表。首次需下载包含所有上市公司的约 80 MB 数据，耗时较长。"
   }
 }

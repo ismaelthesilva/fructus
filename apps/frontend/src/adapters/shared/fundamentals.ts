@@ -22,6 +22,8 @@ export interface FundamentalsPeriod {
 
 export interface Fundamentals {
   company: string;
+  /** Currency the statements are reported in. */
+  currency: string;
   /** Newest first. */
   annual: FundamentalsPeriod[];
   quarterly: FundamentalsPeriod[];
@@ -37,6 +39,6 @@ export interface FundamentalsLookup {
   fundamentals: Fundamentals | null;
 }
 
-/** Company filings from SEC EDGAR. */
-export const getFundamentals = (symbol: string) =>
-  invoke<FundamentalsLookup>("get_fundamentals", { symbol });
+/** Company filings: SEC EDGAR for US listings, CVM for B3 (`BVMF`). */
+export const getFundamentals = (symbol: string, exchangeMic?: string) =>
+  invoke<FundamentalsLookup>("get_fundamentals", { symbol, exchangeMic });

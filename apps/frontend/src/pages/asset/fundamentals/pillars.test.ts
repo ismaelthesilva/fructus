@@ -9,6 +9,7 @@ const year = (end: number, values: Parameters<typeof periodFixture>[0]) =>
 /** Newest first, as the API sends them. */
 const company = (revenue: number[], latest: Parameters<typeof periodFixture>[0] = {}) => ({
   company: "Example",
+  currency: "USD",
   annual: revenue
     .map((value, i) => year(2021 + i, { revenue: value, netIncome: value * 0.2 }))
     .reverse(),

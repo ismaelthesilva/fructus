@@ -1099,13 +1099,13 @@
     "no_data": "データ提供元のデータはまだありません"
   },
   "fundamentals": {
-    "load": "SECから読み込む",
+    "load": "{{source}}から読み込む",
     "loading": "読み込み中…",
     "retry": "再試行",
-    "error": "SECに接続できません。後でもう一度お試しください。",
+    "error": "{{source}}に接続できません。後でもう一度お試しください。",
     "intro": "SEC EDGARから{{symbol}}の開示資料を読み込みます。送信するのは企業番号のみです。",
-    "not_found": "このシンボルのUS GAAP開示はSECにありません。",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "このコードの財務諸表は{{source}}にありません。",
+    "source": "{{company}} · {{source}}",
     "annual": "年次",
     "quarterly": "四半期",
     "valuation_note": "直近の通期決算に対する現在の株価です。判断の前に公式資料をご確認ください。",
@@ -1121,7 +1121,7 @@
     "year": "年度",
     "quarter": "四半期",
     "trailing": "直近12か月",
-    "unit": "USD（百万）",
+    "unit": "{{currency}}（百万）",
     "growth": {
       "gain": "増減額",
       "change": "増減率",
@@ -1172,6 +1172,7 @@
       "reached": "株価はこの上限以下です",
       "above": "株価はこの上限を超えています",
       "note": "利回りごとの上限株価 = 配当 ÷ 利回り。過去の配当は将来を保証しません。"
-    }
+    },
+    "intro_cvm": "CVMから{{symbol}}の年次決算を読み込みます。初回は全上場企業を含む約80MBをダウンロードするため、時間がかかります。"
   }
 }

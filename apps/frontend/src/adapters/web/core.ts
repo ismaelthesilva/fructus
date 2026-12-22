@@ -1207,8 +1207,10 @@ export const invoke = async <T>(command: string, payload?: Record<string, unknow
       break;
     }
     case "get_fundamentals": {
-      const { symbol } = payload as { symbol: string };
-      url += `?${new URLSearchParams({ symbol }).toString()}`;
+      const { symbol, exchangeMic } = payload as { symbol: string; exchangeMic?: string };
+      const params = new URLSearchParams({ symbol });
+      if (exchangeMic) params.set("exchangeMic", exchangeMic);
+      url += `?${params.toString()}`;
       break;
     }
     case "fructus_account": {

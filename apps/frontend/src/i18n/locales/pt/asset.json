@@ -1115,13 +1115,13 @@
     "no_data": "Ainda não há dados disponíveis do provedor"
   },
   "fundamentals": {
-    "load": "Carregar da SEC",
+    "load": "Carregar da {{source}}",
     "loading": "Carregando…",
     "retry": "Tentar de novo",
-    "error": "Não foi possível acessar a SEC. Tente mais tarde.",
+    "error": "Não foi possível acessar a {{source}}. Tente mais tarde.",
     "intro": "Carregue os relatórios públicos de {{symbol}} do SEC EDGAR. Só o número da empresa é consultado.",
-    "not_found": "A SEC não tem relatórios US GAAP para este código.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "A {{source}} não tem balanços para este código.",
+    "source": "{{company}} · {{source}}",
     "annual": "Anual",
     "quarterly": "Trimestral",
     "valuation_note": "Preço atual sobre o último ano fiscal completo. Confira o relatório oficial antes de decidir.",
@@ -1137,7 +1137,7 @@
     "year": "Ano",
     "quarter": "Trimestre",
     "trailing": "12 meses",
-    "unit": "USD (milhões)",
+    "unit": "{{currency}} (milhões)",
     "growth": {
       "gain": "Ganho",
       "change": "Variação",
@@ -1188,6 +1188,7 @@
       "reached": "Preço igual ou abaixo deste teto",
       "above": "Preço acima deste teto",
       "note": "Preço-teto de cada yield = dividendo ÷ yield. Dividendos passados não garantem os futuros."
-    }
+    },
+    "intro_cvm": "Carregue os balanços anuais de {{symbol}} da CVM. Na primeira vez são baixados cerca de 80 MB com todas as empresas, então demora um pouco."
   }
 }

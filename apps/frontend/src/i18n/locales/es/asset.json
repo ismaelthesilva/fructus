@@ -1115,13 +1115,13 @@
     "no_data": "Aún no hay datos disponibles del proveedor"
   },
   "fundamentals": {
-    "load": "Cargar de la SEC",
+    "load": "Cargar de la {{source}}",
     "loading": "Cargando…",
     "retry": "Reintentar",
-    "error": "No se pudo conectar con la SEC. Inténtalo más tarde.",
+    "error": "No se pudo conectar con la {{source}}. Inténtalo más tarde.",
     "intro": "Carga los informes públicos de {{symbol}} desde SEC EDGAR. Solo se consulta el número de la empresa.",
-    "not_found": "La SEC no tiene informes US GAAP para este símbolo.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "La {{source}} no tiene estados para este código.",
+    "source": "{{company}} · {{source}}",
     "annual": "Anual",
     "quarterly": "Trimestral",
     "valuation_note": "Precio actual sobre el último ejercicio completo. Revisa el informe oficial antes de decidir.",
@@ -1137,7 +1137,7 @@
     "year": "Año",
     "quarter": "Trimestre",
     "trailing": "12 meses",
-    "unit": "USD (millones)",
+    "unit": "{{currency}} (millones)",
     "growth": {
       "gain": "Ganancia",
       "change": "Variación",
@@ -1188,6 +1188,7 @@
       "reached": "Precio igual o inferior a este techo",
       "above": "Precio por encima de este techo",
       "note": "Precio techo = dividendo ÷ rentabilidad. Los dividendos pasados no garantizan los futuros."
-    }
+    },
+    "intro_cvm": "Carga los estados anuales de {{symbol}} desde la CVM. La primera vez se descargan unos 80 MB con todas las empresas, así que tarda."
   }
 }

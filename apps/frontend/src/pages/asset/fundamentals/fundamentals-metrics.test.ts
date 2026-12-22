@@ -34,6 +34,7 @@ describe("fundamentals metrics", () => {
     const valuation = valuationOf(
       {
         company: "Example",
+        currency: "USD",
         annual: [period({ epsDiluted: -1, revenue: 50 })],
         quarterly: [],
         trailing: null,

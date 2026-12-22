@@ -50,17 +50,21 @@ retoque no logo principal. Os ícones do app já são os novos.
 
 ## 6. Fonte dos dados
 
-| Mercado        | Fonte     | Situação                                |
-| -------------- | --------- | --------------------------------------- |
-| Estados Unidos | SEC EDGAR | neste plano                             |
-| Brasil         | CVM       | fase seguinte, precisa da sua aprovação |
+| Mercado        | Fonte     | Situação                             |
+| -------------- | --------- | ------------------------------------ |
+| Estados Unidos | SEC EDGAR | neste plano                          |
+| Brasil         | CVM       | branch `feat/balancos-cvm`, só anual |
 
-A CVM publica um arquivo por ano (cerca de 12 MB cada, em `dados.cvm.gov.br`),
-com todas as empresas. O app teria de baixar e guardar esses arquivos. Até lá,
-as ações brasileiras têm só o cálculo do dividendo.
+A CVM publica um arquivo por ano com todas as empresas (cerca de 12 MB). O app
+baixa os 6 últimos e o cadastro de códigos quando o usuário pede, guarda em
+cache por 7 dias e lê só a empresa consultada. Fundos imobiliários e ETFs não
+estão nesses arquivos. Bancos não têm EBITDA nem dívida líquida, e esse pilar
+fica "sem dados". Não há trimestres nem 12 meses: exigiriam os arquivos ITR.
 
 ## 7. Arquitetura
 
-Sem banco novo e sem mudança nas cotações. A consulta à SEC passa a ler mais
-contas do mesmo arquivo; o dividendo usa a consulta que já existe. Fora deste
-plano: as abas "Gráficos" e "Comparativo".
+Sem banco novo e sem mudança nas cotações. Novo: cache em disco de arquivos
+públicos da CVM (`cache/` nos dados do servidor, cache do app no desktop e iOS)
+e acesso a `dados.cvm.gov.br`. A consulta à SEC passa a ler mais contas do mesmo
+arquivo; o dividendo usa a consulta que já existe. Fora deste plano: as abas
+"Gráficos" e "Comparativo".

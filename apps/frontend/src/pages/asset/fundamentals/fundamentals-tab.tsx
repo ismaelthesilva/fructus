@@ -19,8 +19,10 @@ const FREE_YEARS = 2;
 export type FundamentalsView = "statements" | "pillars" | "valuation";
 
 interface FundamentalsTabProps {
-  /** Null when the listing has no SEC filings. */
+  /** Null when the listing has no filings to read. */
   symbol: string | null;
+  /** `BVMF` reads the CVM instead of the SEC. */
+  exchangeMic?: string;
   view: FundamentalsView;
   /** Latest price in US dollars. */
   price: number;
@@ -28,7 +30,14 @@ interface FundamentalsTabProps {
   dividend?: DividendAsset;
 }
 
-export function FundamentalsTab({ symbol, view, price, dividend }: FundamentalsTabProps) {
+export function FundamentalsTab({
+  symbol,
+  exchangeMic,
+  view,
+  price,
+  dividend,
+}: FundamentalsTabProps) {
+  const source = exchangeMic === "BVMF" ? "CVM" : "SEC";
   const { t } = useTranslation();
   const isFreePlan = useIsFreePlan();
   const { formatCompactAmount } = useAmountFormatting();
@@ -36,8 +45,8 @@ export function FundamentalsTab({ symbol, view, price, dividend }: FundamentalsT
   const [frequency, setFrequency] = useState<"annual" | "quarterly">("annual");
   // Asking the SEC is the user's choice, never a side effect of opening the page.
   const query = useQuery({
-    queryKey: ["fundamentals", symbol],
-    queryFn: () => getFundamentals(symbol ?? ""),
+    queryKey: ["fundamentals", symbol, exchangeMic],
+    queryFn: () => getFundamentals(symbol ?? "", exchangeMic),
     enabled: false,
     staleTime: Infinity,
     gcTime: 60 * 60 * 1000,
@@ -59,18 +68,23 @@ export function FundamentalsTab({ symbol, view, price, dividend }: FundamentalsT
 
     if (query.data === undefined) {
       return query.isError
-        ? note(t("asset:fundamentals.error"), load(t("asset:fundamentals.retry")))
-        : note(t("asset:fundamentals.intro", { symbol }), load(t("asset:fundamentals.load")));
+        ? note(t("asset:fundamentals.error", { source }), load(t("asset:fundamentals.retry")))
+        : note(
+            t(source === "CVM" ? "asset:fundamentals.intro_cvm" : "asset:fundamentals.intro", {
+              symbol,
+            }),
+            load(t("asset:fundamentals.load", { source })),
+          );
     }
     if (!query.data.configured) return note(t("asset:fundamentals.not_configured"));
 
     const { fundamentals } = query.data;
-    if (!fundamentals) return note(t("asset:fundamentals.not_found"));
+    if (!fundamentals) return note(t("asset:fundamentals.not_found", { source }));
     const annual = view !== "statements" || isFreePlan || frequency === "annual";
     const all = annual ? fundamentals.annual : fundamentals.quarterly;
     const periods = isFreePlan ? all.slice(0, FREE_YEARS) : all;
     const money = (value: number | null) =>
-      value == null ? null : formatCompactAmount(value, "USD");
+      value == null ? null : formatCompactAmount(value, fundamentals.currency);
     const multiple = (value: number | null) =>
       value == null ? null : `${formatDecimal(value, { maximumFractionDigits: 1 })}x`;
     const valuation = valuationOf(fundamentals, price);
@@ -79,9 +93,12 @@ export function FundamentalsTab({ symbol, view, price, dividend }: FundamentalsT
       <div className="space-y-4 pb-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-muted-foreground text-xs">
-            {t("asset:fundamentals.source", { company: fundamentals.company })}
+            {t("asset:fundamentals.source", {
+              company: fundamentals.company,
+              source: source === "CVM" ? "CVM" : "SEC EDGAR",
+            })}
           </p>
-          {view === "statements" && !isFreePlan && (
+          {view === "statements" && !isFreePlan && fundamentals.quarterly.length > 0 && (
             <AnimatedToggleGroup
               items={[
                 { value: "annual" as const, label: t("asset:fundamentals.annual") },
@@ -98,7 +115,9 @@ export function FundamentalsTab({ symbol, view, price, dividend }: FundamentalsT
 
         {view === "statements" && (
           <>
-            <p className="text-muted-foreground text-xs">{t("asset:fundamentals.unit")}</p>
+            <p className="text-muted-foreground text-xs">
+              {t("asset:fundamentals.unit", { currency: fundamentals.currency })}
+            </p>
             <FundamentalsTable
               periods={periods}
               trailing={isFreePlan ? null : fundamentals.trailing}

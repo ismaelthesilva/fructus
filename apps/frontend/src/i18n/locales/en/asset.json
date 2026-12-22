@@ -1099,13 +1099,13 @@
     "no_data": "No data available from provider yet"
   },
   "fundamentals": {
-    "load": "Load from SEC",
+    "load": "Load from {{source}}",
     "loading": "Loading…",
     "retry": "Try again",
-    "error": "Could not reach the SEC. Try again later.",
+    "error": "Could not reach the {{source}}. Try again later.",
     "intro": "Load the public filings of {{symbol}} from SEC EDGAR. Only the symbol's company number is requested.",
-    "not_found": "The SEC has no US GAAP filings for this symbol.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "The {{source}} has no statements for this code.",
+    "source": "{{company}} · {{source}}",
     "annual": "Annual",
     "quarterly": "Quarterly",
     "valuation_note": "Latest price over the last full fiscal year. Check the official report before deciding.",
@@ -1121,7 +1121,7 @@
     "year": "Year",
     "quarter": "Quarter",
     "trailing": "12 months",
-    "unit": "USD (millions)",
+    "unit": "{{currency}} (millions)",
     "growth": {
       "gain": "Gain",
       "change": "Change",
@@ -1172,6 +1172,7 @@
       "reached": "Price is at or below this ceiling",
       "above": "Price is above this ceiling",
       "note": "Ceiling price for each yield = dividend ÷ yield. Past dividends do not guarantee future ones."
-    }
+    },
+    "intro_cvm": "Load the annual statements of {{symbol}} from the CVM. The first time downloads about 80 MB with every listed company, so it takes a while."
   }
 }

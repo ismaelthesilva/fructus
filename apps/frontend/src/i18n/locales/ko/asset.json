@@ -1099,13 +1099,13 @@
     "no_data": "데이터 제공업체의 데이터가 아직 없습니다"
   },
   "fundamentals": {
-    "load": "SEC에서 불러오기",
+    "load": "{{source}}에서 불러오기",
     "loading": "불러오는 중…",
     "retry": "다시 시도",
-    "error": "SEC에 연결할 수 없습니다. 나중에 다시 시도하세요.",
+    "error": "{{source}}에 연결할 수 없습니다. 나중에 다시 시도하세요.",
     "intro": "SEC EDGAR에서 {{symbol}}의 공시를 불러옵니다. 회사 번호만 요청합니다.",
-    "not_found": "이 종목의 US GAAP 공시가 SEC에 없습니다.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "{{source}}에 이 종목의 재무제표가 없습니다.",
+    "source": "{{company}} · {{source}}",
     "annual": "연간",
     "quarterly": "분기",
     "valuation_note": "마지막 회계연도 대비 현재 주가입니다. 결정하기 전에 공식 보고서를 확인하세요.",
@@ -1121,7 +1121,7 @@
     "year": "연도",
     "quarter": "분기",
     "trailing": "최근 12개월",
-    "unit": "USD (백만)",
+    "unit": "{{currency}} (백만)",
     "growth": {
       "gain": "증가액",
       "change": "변동률",
@@ -1172,6 +1172,7 @@
       "reached": "주가가 이 상한 이하입니다",
       "above": "주가가 이 상한보다 높습니다",
       "note": "수익률별 상한가 = 배당 ÷ 수익률. 과거 배당이 미래를 보장하지 않습니다."
-    }
+    },
+    "intro_cvm": "CVM에서 {{symbol}}의 연간 재무제표를 불러옵니다. 처음에는 전체 상장사가 담긴 약 80MB를 내려받아 시간이 걸립니다."
   }
 }

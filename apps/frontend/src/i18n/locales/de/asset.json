@@ -1099,13 +1099,13 @@
     "no_data": "Noch keine Daten vom Anbieter verfügbar"
   },
   "fundamentals": {
-    "load": "Von der SEC laden",
+    "load": "Von der {{source}} laden",
     "loading": "Wird geladen…",
     "retry": "Erneut versuchen",
-    "error": "Die SEC ist nicht erreichbar. Versuchen Sie es später.",
+    "error": "Die {{source}} ist nicht erreichbar. Versuchen Sie es später.",
     "intro": "Laden Sie die öffentlichen Berichte von {{symbol}} aus SEC EDGAR. Abgefragt wird nur die Unternehmensnummer.",
-    "not_found": "Die SEC hat für dieses Symbol keine US-GAAP-Berichte.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "Die {{source}} hat keine Abschlüsse zu diesem Kürzel.",
+    "source": "{{company}} · {{source}}",
     "annual": "Jährlich",
     "quarterly": "Quartalsweise",
     "valuation_note": "Aktueller Kurs im Verhältnis zum letzten vollen Geschäftsjahr. Prüfen Sie den offiziellen Bericht.",
@@ -1121,7 +1121,7 @@
     "year": "Jahr",
     "quarter": "Quartal",
     "trailing": "12 Monate",
-    "unit": "USD (Millionen)",
+    "unit": "{{currency}} (Millionen)",
     "growth": {
       "gain": "Zuwachs",
       "change": "Änderung",
@@ -1172,6 +1172,7 @@
       "reached": "Kurs höchstens bei dieser Grenze",
       "above": "Kurs über dieser Grenze",
       "note": "Höchstkurs = Dividende ÷ Rendite. Frühere Dividenden garantieren keine künftigen."
-    }
+    },
+    "intro_cvm": "Laden Sie die Jahresabschlüsse von {{symbol}} von der CVM. Beim ersten Mal werden etwa 80 MB mit allen Unternehmen heruntergeladen."
   }
 }

@@ -1115,13 +1115,13 @@
     "no_data": "Nessun dato ancora disponibile dal fornitore"
   },
   "fundamentals": {
-    "load": "Carica dalla SEC",
+    "load": "Carica dalla {{source}}",
     "loading": "Caricamento…",
     "retry": "Riprova",
-    "error": "Impossibile raggiungere la SEC. Riprova più tardi.",
+    "error": "Impossibile raggiungere la {{source}}. Riprova più tardi.",
     "intro": "Carica i documenti pubblici di {{symbol}} da SEC EDGAR. Si richiede solo il numero della società.",
-    "not_found": "La SEC non ha documenti US GAAP per questo simbolo.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "La {{source}} non ha bilanci per questo codice.",
+    "source": "{{company}} · {{source}}",
     "annual": "Annuale",
     "quarterly": "Trimestrale",
     "valuation_note": "Prezzo attuale sull'ultimo esercizio completo. Controlla il bilancio ufficiale prima di decidere.",
@@ -1137,7 +1137,7 @@
     "year": "Anno",
     "quarter": "Trimestre",
     "trailing": "12 mesi",
-    "unit": "USD (milioni)",
+    "unit": "{{currency}} (milioni)",
     "growth": {
       "gain": "Guadagno",
       "change": "Variazione",
@@ -1188,6 +1188,7 @@
       "reached": "Prezzo pari o sotto questo tetto",
       "above": "Prezzo sopra questo tetto",
       "note": "Prezzo massimo = dividendo ÷ rendimento. I dividendi passati non garantiscono quelli futuri."
-    }
+    },
+    "intro_cvm": "Carica i bilanci annuali di {{symbol}} dalla CVM. La prima volta si scaricano circa 80 MB con tutte le società."
   }
 }
