@@ -191,9 +191,7 @@ it("shows the default theme, Fructus, for a missing or unknown theme", async () 
   for (const themeId of [undefined, "from-a-newer-version"]) {
     settings.themeId = themeId;
     const { unmount } = render(<SettingsProvider>content</SettingsProvider>);
-    await waitFor(() =>
-      expect(document.documentElement).toHaveAttribute("data-theme", "fructus"),
-    );
+    await waitFor(() => expect(document.documentElement).toHaveAttribute("data-theme", "fructus"));
     unmount();
     document.documentElement.removeAttribute("data-theme");
   }

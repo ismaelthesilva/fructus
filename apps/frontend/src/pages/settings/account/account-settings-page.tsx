@@ -4,7 +4,11 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 
-import { openUrlInBrowser, type FructusAccountRequest, type FructusAccountStatus } from "@/adapters";
+import {
+  openUrlInBrowser,
+  type FructusAccountRequest,
+  type FructusAccountStatus,
+} from "@/adapters";
 import { useFructusAccount, useFructusAccountAction } from "@/hooks/use-fructus-account";
 import { usePlatform } from "@/hooks/use-platform";
 import { useDateFormatting, Separator } from "@wealthfolio/ui";
