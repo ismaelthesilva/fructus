@@ -1099,40 +1099,80 @@
     "no_data": "Noch keine Daten vom Anbieter verfügbar"
   },
   "fundamentals": {
-    "load": "Von der SEC laden",
+    "load": "Von der {{source}} laden",
     "loading": "Wird geladen…",
     "retry": "Erneut versuchen",
-    "error": "Die SEC ist nicht erreichbar. Versuchen Sie es später.",
+    "error": "Die {{source}} ist nicht erreichbar. Versuchen Sie es später.",
     "intro": "Laden Sie die öffentlichen Berichte von {{symbol}} aus SEC EDGAR. Abgefragt wird nur die Unternehmensnummer.",
-    "not_found": "Die SEC hat für dieses Symbol keine US-GAAP-Berichte.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "Die {{source}} hat keine Abschlüsse zu diesem Kürzel.",
+    "source": "{{company}} · {{source}}",
     "annual": "Jährlich",
     "quarterly": "Quartalsweise",
-    "income": "Ergebnis und Cashflow",
-    "balance": "Bilanz",
-    "indicators": "Kennzahlen",
     "valuation_note": "Aktueller Kurs im Verhältnis zum letzten vollen Geschäftsjahr. Prüfen Sie den offiziellen Bericht.",
     "tabs": {
-      "statements": "Abschlüsse",
-      "kpis": "Kennzahlen",
+      "statements": "Tabelle",
+      "pillars": "Säulen",
       "valuation": "Bewertung"
     },
     "rows": {
-      "revenue": "Umsatz",
-      "operatingIncome": "Betriebsergebnis",
-      "netIncome": "Nettogewinn",
-      "epsDiluted": "Verwässertes EPS",
-      "operatingCashFlow": "Operativer Cashflow",
-      "assets": "Bilanzsumme",
-      "liabilities": "Verbindlichkeiten",
-      "equity": "Eigenkapital",
-      "revenueGrowth": "Umsatzwachstum",
-      "operatingMargin": "Operative Marge",
-      "netMargin": "Nettomarge",
-      "returnOnEquity": "Eigenkapitalrendite",
-      "liabilitiesToEquity": "Verbindlichkeiten / Eigenkapital",
       "marketCap": "Marktkapitalisierung"
     },
-    "not_configured": "Für diese Installation ist kein SEC-Kontakt gesetzt (FRUCTUS_SEC_USER_AGENT), daher wurde nichts abgefragt."
+    "not_configured": "Für diese Installation ist kein SEC-Kontakt gesetzt (FRUCTUS_SEC_USER_AGENT), daher wurde nichts abgefragt.",
+    "year": "Jahr",
+    "quarter": "Quartal",
+    "trailing": "12 Monate",
+    "unit": "{{currency}} (Millionen)",
+    "growth": {
+      "gain": "Zuwachs",
+      "change": "Änderung",
+      "yearly": "Pro Jahr"
+    },
+    "columns": {
+      "revenue": "Umsatz",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA-Marge",
+      "depreciation": "AfA",
+      "ebit": "EBIT",
+      "financialResult": "Finanzergebnis",
+      "incomeTaxes": "Steuern",
+      "discontinued": "Aufgeg. Bereiche",
+      "netIncome": "Nettogewinn",
+      "netMargin": "Nettomarge",
+      "equity": "Eigenkapital",
+      "returnOnEquity": "ROE",
+      "cash": "Liquidität",
+      "debt": "Schulden",
+      "netDebt": "Nettoschulden",
+      "netDebtToEbitda": "Nettoschulden/EBITDA"
+    },
+    "pillars": {
+      "title": "Fünf Säulen: {{passed}} von {{total}}",
+      "no_filings": "Abschlüsse sind für diese Aktie noch nicht verfügbar.",
+      "status": {
+        "pass": "Erfüllt",
+        "fail": "Nicht erfüllt",
+        "unknown": "Keine Daten"
+      },
+      "rules": {
+        "steady": "5 Jahre: nicht tiefer am Ende, kein Rückgang über {{drop}}",
+        "atLeast": "{{value}} oder mehr",
+        "atMost": "Höchstens {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividende",
+      "intro": "Laden Sie die von {{symbol}} gezahlten Dividenden aus der Kursquelle.",
+      "load": "Dividenden laden",
+      "error": "Dividenden konnten nicht geladen werden.",
+      "perShare": "Dividende je Aktie ({{currency}})",
+      "average": "{{years}}-Jahres-Schnitt",
+      "lastYear": "Letzte 12 Monate",
+      "yield": "Aktuelle Rendite",
+      "price": "bei {{price}}",
+      "reached": "Kurs höchstens bei dieser Grenze",
+      "above": "Kurs über dieser Grenze",
+      "note": "Höchstkurs = Dividende ÷ Rendite. Frühere Dividenden garantieren keine künftigen."
+    },
+    "intro_cvm": "Laden Sie die Jahresabschlüsse von {{symbol}} von der CVM. Beim ersten Mal werden etwa 140 MB mit allen Unternehmen heruntergeladen."
   }
 }

@@ -15,8 +15,8 @@ Fructus" or "a fork of Fructus" with a link to
 
 ## Wealthfolio
 
-Fructus is based on Wealthfolio. The Wealthfolio name and logos are trademarks of
-Teymz Inc. and are not part of this directory; see
+Fructus is based on Wealthfolio. The Wealthfolio name and logos are trademarks
+of Teymz Inc. and are not part of this directory; see
 [TRADEMARKS.md](../../TRADEMARKS.md).
 
 ## Contact

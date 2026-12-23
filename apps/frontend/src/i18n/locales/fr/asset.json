@@ -1115,40 +1115,80 @@
     "no_data": "Aucune donnée du fournisseur n’est encore disponible"
   },
   "fundamentals": {
-    "load": "Charger depuis la SEC",
+    "load": "Charger depuis la {{source}}",
     "loading": "Chargement…",
     "retry": "Réessayer",
-    "error": "Impossible de joindre la SEC. Réessayez plus tard.",
+    "error": "Impossible de joindre la {{source}}. Réessayez plus tard.",
     "intro": "Chargez les publications de {{symbol}} depuis SEC EDGAR. Seul le numéro de la société est demandé.",
-    "not_found": "La SEC n'a pas de publications US GAAP pour ce symbole.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "La {{source}} n'a pas de comptes pour ce code.",
+    "source": "{{company}} · {{source}}",
     "annual": "Annuel",
     "quarterly": "Trimestriel",
-    "income": "Résultat et trésorerie",
-    "balance": "Bilan",
-    "indicators": "Indicateurs",
     "valuation_note": "Cours actuel rapporté au dernier exercice complet. Vérifiez le rapport officiel avant de décider.",
     "tabs": {
-      "statements": "États",
-      "kpis": "Indicateurs",
+      "statements": "Tableau",
+      "pillars": "Piliers",
       "valuation": "Valorisation"
     },
     "rows": {
-      "revenue": "Chiffre d'affaires",
-      "operatingIncome": "Résultat opérationnel",
-      "netIncome": "Résultat net",
-      "epsDiluted": "BPA dilué",
-      "operatingCashFlow": "Flux de trésorerie opérationnel",
-      "assets": "Total de l'actif",
-      "liabilities": "Total du passif",
-      "equity": "Capitaux propres",
-      "revenueGrowth": "Croissance du chiffre d'affaires",
-      "operatingMargin": "Marge opérationnelle",
-      "netMargin": "Marge nette",
-      "returnOnEquity": "Rentabilité des capitaux propres",
-      "liabilitiesToEquity": "Passif / capitaux propres",
       "marketCap": "Capitalisation"
     },
-    "not_configured": "Cette installation n'a pas de contact pour la SEC (FRUCTUS_SEC_USER_AGENT) : rien n'a été demandé."
+    "not_configured": "Cette installation n'a pas de contact pour la SEC (FRUCTUS_SEC_USER_AGENT) : rien n'a été demandé.",
+    "year": "Année",
+    "quarter": "Trimestre",
+    "trailing": "12 mois",
+    "unit": "{{currency}} (millions)",
+    "growth": {
+      "gain": "Gain",
+      "change": "Variation",
+      "yearly": "Par an"
+    },
+    "columns": {
+      "revenue": "Chiffre d'aff.",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "Marge EBITDA",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Rés. fin.",
+      "incomeTaxes": "Impôts",
+      "discontinued": "Act. abandonnées",
+      "netIncome": "Résultat net",
+      "netMargin": "Marge nette",
+      "equity": "Capitaux propres",
+      "returnOnEquity": "ROE",
+      "cash": "Trésorerie",
+      "debt": "Dette",
+      "netDebt": "Dette nette",
+      "netDebtToEbitda": "Dette nette/EBITDA"
+    },
+    "pillars": {
+      "title": "Cinq piliers : {{passed}} sur {{total}}",
+      "no_filings": "Les comptes de cette action ne sont pas encore disponibles.",
+      "status": {
+        "pass": "Validé",
+        "fail": "Non validé",
+        "unknown": "Sans données"
+      },
+      "rules": {
+        "steady": "5 ans : sans finir plus bas ni chuter de plus de {{drop}}",
+        "atLeast": "{{value}} ou plus",
+        "atMost": "Au plus {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividende",
+      "intro": "Chargez les dividendes versés par {{symbol}} depuis la source de cours.",
+      "load": "Charger les dividendes",
+      "error": "Impossible de charger les dividendes.",
+      "perShare": "Dividende par action ({{currency}})",
+      "average": "Moyenne sur {{years}} ans",
+      "lastYear": "12 derniers mois",
+      "yield": "Rendement actuel",
+      "price": "à {{price}}",
+      "reached": "Cours égal ou inférieur à ce plafond",
+      "above": "Cours au-dessus de ce plafond",
+      "note": "Cours plafond = dividende ÷ rendement. Les dividendes passés ne garantissent pas les futurs."
+    },
+    "intro_cvm": "Chargez les comptes annuels de {{symbol}} depuis la CVM. La première fois, environ 140 Mo avec toutes les sociétés sont téléchargés."
   }
 }

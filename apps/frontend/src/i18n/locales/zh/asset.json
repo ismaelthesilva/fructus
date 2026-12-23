@@ -1099,40 +1099,80 @@
     "no_data": "数据源暂未提供数据"
   },
   "fundamentals": {
-    "load": "从 SEC 加载",
+    "load": "从 {{source}} 加载",
     "loading": "加载中…",
     "retry": "重试",
-    "error": "无法连接 SEC，请稍后再试。",
+    "error": "无法连接 {{source}}，请稍后再试。",
     "intro": "从 SEC EDGAR 加载 {{symbol}} 的公开报告。仅请求公司编号。",
-    "not_found": "SEC 没有该代码的 US GAAP 报告。",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "{{source}} 没有该代码的报表。",
+    "source": "{{company}} · {{source}}",
     "annual": "年度",
     "quarterly": "季度",
-    "income": "利润与现金流",
-    "balance": "资产负债表",
-    "indicators": "指标",
     "valuation_note": "当前价格相对于最近一个完整财年。决策前请核对官方报告。",
     "tabs": {
-      "statements": "财务报表",
-      "kpis": "指标",
+      "statements": "总表",
+      "pillars": "五大支柱",
       "valuation": "估值"
     },
     "rows": {
-      "revenue": "营业收入",
-      "operatingIncome": "营业利润",
-      "netIncome": "净利润",
-      "epsDiluted": "稀释每股收益",
-      "operatingCashFlow": "经营现金流",
-      "assets": "总资产",
-      "liabilities": "总负债",
-      "equity": "股东权益",
-      "revenueGrowth": "收入增长",
-      "operatingMargin": "营业利润率",
-      "netMargin": "净利率",
-      "returnOnEquity": "净资产收益率",
-      "liabilitiesToEquity": "负债/权益",
       "marketCap": "市值"
     },
-    "not_configured": "此安装未设置 SEC 联系方式（FRUCTUS_SEC_USER_AGENT），因此未发起任何请求。"
+    "not_configured": "此安装未设置 SEC 联系方式（FRUCTUS_SEC_USER_AGENT），因此未发起任何请求。",
+    "year": "年度",
+    "quarter": "季度",
+    "trailing": "近12个月",
+    "unit": "{{currency}}（百万）",
+    "growth": {
+      "gain": "增加额",
+      "change": "变动",
+      "yearly": "年化"
+    },
+    "columns": {
+      "revenue": "营业收入",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA利润率",
+      "depreciation": "折旧摊销",
+      "ebit": "EBIT",
+      "financialResult": "财务损益",
+      "incomeTaxes": "所得税",
+      "discontinued": "终止经营",
+      "netIncome": "净利润",
+      "netMargin": "净利率",
+      "equity": "股东权益",
+      "returnOnEquity": "ROE",
+      "cash": "现金",
+      "debt": "债务",
+      "netDebt": "净债务",
+      "netDebtToEbitda": "净债务/EBITDA"
+    },
+    "pillars": {
+      "title": "五大支柱：{{total}} 项中 {{passed}} 项",
+      "no_filings": "该股票的财务报表暂不可用。",
+      "status": {
+        "pass": "达标",
+        "fail": "未达标",
+        "unknown": "无数据"
+      },
+      "rules": {
+        "steady": "5 年：期末不低于期初，单年降幅不超过 {{drop}}",
+        "atLeast": "{{value}} 或以上",
+        "atMost": "不超过 {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "股息",
+      "intro": "从行情数据源加载 {{symbol}} 派发的股息。",
+      "load": "加载股息",
+      "error": "无法加载股息。",
+      "perShare": "每股股息（{{currency}}）",
+      "average": "{{years}} 年平均",
+      "lastYear": "近 12 个月",
+      "yield": "当前股息率",
+      "price": "股价 {{price}}",
+      "reached": "股价不高于该上限",
+      "above": "股价高于该上限",
+      "note": "各股息率的价格上限 = 股息 ÷ 股息率。过去的股息不代表未来。"
+    },
+    "intro_cvm": "从 CVM 加载 {{symbol}} 的年度报表。首次需下载包含所有上市公司的约 140 MB 数据，耗时较长。"
   }
 }

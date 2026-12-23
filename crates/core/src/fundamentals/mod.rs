@@ -1,11 +1,14 @@
-//! Company statements from SEC EDGAR, fetched only when the user asks.
+//! Company statements, fetched only when the user asks.
 //!
-//! Only US filers that report in US GAAP and US dollars are covered. Nothing is
-//! stored: the request carries a company number and returns public filings.
+//! US listings come from SEC EDGAR (US GAAP filers in US dollars): nothing is
+//! stored and the request carries only a company number. Brazilian listings come
+//! from the CVM open data archives, see `cvm`.
 
+mod cvm;
 mod parse;
 
 use std::collections::HashMap;
+use std::path::Path;
 use std::time::Duration;
 
 use serde::Serialize;
@@ -21,6 +24,8 @@ const FACTS_URL: &str = "https://data.sec.gov/api/xbrl/companyfacts";
 /// The SEC asks automated clients to name themselves and a contact. Set this
 /// to "App name contact@example.com".
 const USER_AGENT_VARIABLE: &str = "FRUCTUS_SEC_USER_AGENT";
+/// The exchange code of B3, whose companies file with the CVM.
+const B3: &str = "BVMF";
 const TIMEOUT: Duration = Duration::from_secs(30);
 
 static TICKERS: OnceCell<HashMap<String, u64>> = OnceCell::const_new();
@@ -38,15 +43,26 @@ pub struct Period {
     pub assets: Option<f64>,
     pub liabilities: Option<f64>,
     pub equity: Option<f64>,
+    pub depreciation: Option<f64>,
+    pub financial_result: Option<f64>,
+    pub income_taxes: Option<f64>,
+    pub discontinued: Option<f64>,
+    /// Cash and short-term investments.
+    pub cash: Option<f64>,
+    pub debt: Option<f64>,
+    pub dividends_per_share: Option<f64>,
 }
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Fundamentals {
     pub company: String,
+    pub currency: String,
     /// Newest first.
     pub annual: Vec<Period>,
     pub quarterly: Vec<Period>,
+    /// The last twelve months, when newer than the last full year.
+    pub trailing: Option<Period>,
     pub shares_outstanding: Option<f64>,
 }
 
@@ -59,8 +75,18 @@ pub struct FundamentalsLookup {
     pub fundamentals: Option<Fundamentals>,
 }
 
-pub async fn company_fundamentals(symbol: &str) -> Result<FundamentalsLookup> {
+pub async fn company_fundamentals(
+    symbol: &str,
+    exchange_mic: Option<&str>,
+    cache_dir: &Path,
+) -> Result<FundamentalsLookup> {
     let symbol = normalize_symbol(symbol)?;
+    if exchange_mic == Some(B3) {
+        return Ok(FundamentalsLookup {
+            configured: true,
+            fundamentals: cvm::company(&symbol, cache_dir).await?,
+        });
+    }
     let Some(agent) = contact_agent() else {
         return Ok(FundamentalsLookup {
             configured: false,
@@ -163,6 +189,7 @@ mod tests {
             .unwrap();
         let result = parse_company_facts(&facts).unwrap();
         println!("{} shares={:?}", result.company, result.shares_outstanding);
+        println!("TTM {:?}", result.trailing);
         for period in result.annual.iter().take(3) {
             println!("{period:?}");
         }

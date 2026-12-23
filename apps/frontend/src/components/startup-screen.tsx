@@ -48,9 +48,9 @@ export function StartupScreen({ profile, message, error, children }: StartupScre
         </span>
       ) : (
         <img
-          src={appUrl("/logo-gold.png")}
+          src={appUrl("/logo-mark.png")}
           alt="Fructus"
-          className={`size-20 object-contain ${error ? "" : "splash-logo-pulse"}`}
+          className={`size-20 rounded-2xl object-contain ${error ? "" : "splash-logo-pulse"}`}
         />
       )}
       <div className={error ? "w-full max-w-sm space-y-2 text-center" : "contents"}>

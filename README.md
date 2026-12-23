@@ -32,40 +32,46 @@ and keeps it running.
 ## What you get
 
 ### See everything, in any currency
+
 - **Multi-currency by design**: income, expenses and holdings in the currencies
   you actually live in, with exchange-rate management built in.
-- **Net worth in one view**: investments, cash, loans and mortgages, plus
-  real estate, vehicles and other assets.
+- **Net worth in one view**: investments, cash, loans and mortgages, plus real
+  estate, vehicles and other assets.
 
 ### Understand where the money goes
+
 - **Spending and budgets**: categorize transactions with your own rules, set
   budgets and see exactly where each month went.
 - **Income tracking**: watch every income stream grow over time.
 
 ### Grow it with clarity
+
 - **Portfolio tracking** across accounts and asset types, including options and
   short positions.
 - **Real performance numbers**: time-weighted and money-weighted returns,
   benchmark comparison and your choice of cost basis (FIFO, weighted average,
   LIFO, HIFO).
-- **Goals and planning**: financial goals, save-up simulations and retirement
-  or FIRE planning.
+- **Goals and planning**: financial goals, save-up simulations and retirement or
+  FIRE planning.
 - **Rebalancing**: set target allocations and get a plan to reach them.
 
 ### Ask, don't dig
+
 - **AI assistant**: ask questions about your finances and import CSV files,
   using a local model or your own API key. Connect assistants such as Claude,
   ChatGPT or Cursor through MCP.
 
 ### Private, and truly yours
-- **Your data stays with you**: stored locally or on your own server, never in
-  a third-party cloud database.
+
+- **Your data stays with you**: stored locally or on your own server, never in a
+  third-party cloud database.
 - **Optional database encryption, app lock and separate profiles** for
   households or businesses.
 - **No tracking and no analytics.** The built-in updater is switched off, so
   Fructus never phones home on its own.
 
 ### Works where you do
+
 - **Desktop** (Windows, macOS, Linux), **iOS**, **Android**, and **web**,
   self-hosted with Docker.
 - **11 languages**, including right-to-left Arabic, with regional number and
@@ -77,15 +83,16 @@ and keeps it running.
 
 Fructus is offered as a **service**, not a download.
 
-| | |
-|---|---|
-| **1. Discovery** | We learn how you handle money: accounts, currencies, goals. |
-| **2. Setup** | We deploy Fructus on your own server or device and import your history. |
-| **3. Tailoring** | Branding, categories, rules, addons and reports shaped around you. |
-| **4. Care** | Backups, updates and support, so you never have to think about the plumbing. |
+|                  |                                                                              |
+| ---------------- | ---------------------------------------------------------------------------- |
+| **1. Discovery** | We learn how you handle money: accounts, currencies, goals.                  |
+| **2. Setup**     | We deploy Fructus on your own server or device and import your history.      |
+| **3. Tailoring** | Branding, categories, rules, addons and reports shaped around you.           |
+| **4. Care**      | Backups, updates and support, so you never have to think about the plumbing. |
 
-Interested? Write to **[me@ismaelsilva.com](mailto:me@ismaelsilva.com?subject=Fructus)**
-or visit **[ismaelsilva.com/fructus](https://ismaelsilva.com/fructus)**.
+Interested? Write to
+**[me@ismaelsilva.com](mailto:me@ismaelsilva.com?subject=Fructus)** or visit
+**[ismaelsilva.com/fructus](https://ismaelsilva.com/fructus)**.
 
 ## Open source, openly
 

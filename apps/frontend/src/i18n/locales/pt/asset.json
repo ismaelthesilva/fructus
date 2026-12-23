@@ -1115,40 +1115,80 @@
     "no_data": "Ainda não há dados disponíveis do provedor"
   },
   "fundamentals": {
-    "load": "Carregar da SEC",
+    "load": "Carregar da {{source}}",
     "loading": "Carregando…",
     "retry": "Tentar de novo",
-    "error": "Não foi possível acessar a SEC. Tente mais tarde.",
+    "error": "Não foi possível acessar a {{source}}. Tente mais tarde.",
     "intro": "Carregue os relatórios públicos de {{symbol}} do SEC EDGAR. Só o número da empresa é consultado.",
-    "not_found": "A SEC não tem relatórios US GAAP para este código.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "A {{source}} não tem balanços para este código.",
+    "source": "{{company}} · {{source}}",
     "annual": "Anual",
     "quarterly": "Trimestral",
-    "income": "Resultado e caixa",
-    "balance": "Balanço patrimonial",
-    "indicators": "Indicadores",
     "valuation_note": "Preço atual sobre o último ano fiscal completo. Confira o relatório oficial antes de decidir.",
     "tabs": {
-      "statements": "Balanços",
-      "kpis": "KPIs",
+      "statements": "Tabela",
+      "pillars": "Pilares",
       "valuation": "Valuation"
     },
     "rows": {
-      "revenue": "Receita",
-      "operatingIncome": "Lucro operacional",
-      "netIncome": "Lucro líquido",
-      "epsDiluted": "Lucro por ação diluído",
-      "operatingCashFlow": "Caixa operacional",
-      "assets": "Ativo total",
-      "liabilities": "Passivo total",
-      "equity": "Patrimônio líquido",
-      "revenueGrowth": "Crescimento da receita",
-      "operatingMargin": "Margem operacional",
-      "netMargin": "Margem líquida",
-      "returnOnEquity": "Retorno sobre patrimônio",
-      "liabilitiesToEquity": "Passivo / patrimônio",
       "marketCap": "Valor de mercado"
     },
-    "not_configured": "Esta instalação não tem um contato para a SEC (FRUCTUS_SEC_USER_AGENT), então nada foi consultado."
+    "not_configured": "Esta instalação não tem um contato para a SEC (FRUCTUS_SEC_USER_AGENT), então nada foi consultado.",
+    "year": "Ano",
+    "quarter": "Trimestre",
+    "trailing": "12 meses",
+    "unit": "{{currency}} (milhões)",
+    "growth": {
+      "gain": "Ganho",
+      "change": "Variação",
+      "yearly": "Retorno anual"
+    },
+    "columns": {
+      "revenue": "Receita Líq",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "Mrg EBITDA",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Res Fin",
+      "incomeTaxes": "Impostos",
+      "discontinued": "Op Desc",
+      "netIncome": "Lucro Líq",
+      "netMargin": "Mrg Líq",
+      "equity": "Patrimônio",
+      "returnOnEquity": "ROE",
+      "cash": "Caixa",
+      "debt": "Dívida",
+      "netDebt": "Dív Líq",
+      "netDebtToEbitda": "Dív Líq/EBITDA"
+    },
+    "pillars": {
+      "title": "5 pilares: {{passed}} de {{total}}",
+      "no_filings": "Os balanços desta ação ainda não estão disponíveis.",
+      "status": {
+        "pass": "Passa",
+        "fail": "Não passa",
+        "unknown": "Sem dados"
+      },
+      "rules": {
+        "steady": "5 anos: sem terminar abaixo nem cair mais de {{drop}}",
+        "atLeast": "{{value}} ou mais",
+        "atMost": "No máximo {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividendo",
+      "intro": "Carregue os dividendos pagos por {{symbol}} na fonte de cotações.",
+      "load": "Carregar dividendos",
+      "error": "Não foi possível carregar os dividendos.",
+      "perShare": "Dividendo por ação ({{currency}})",
+      "average": "Média de {{years}} anos",
+      "lastYear": "Últimos 12 meses",
+      "yield": "Yield atual",
+      "price": "a {{price}}",
+      "reached": "Preço igual ou abaixo deste teto",
+      "above": "Preço acima deste teto",
+      "note": "Preço-teto de cada yield = dividendo ÷ yield. Dividendos passados não garantem os futuros."
+    },
+    "intro_cvm": "Carregue os balanços anuais de {{symbol}} da CVM. Na primeira vez são baixados cerca de 140 MB com todas as empresas, então demora um pouco."
   }
 }

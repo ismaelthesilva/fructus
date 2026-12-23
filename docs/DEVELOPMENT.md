@@ -1,7 +1,8 @@
 # Fructus — Developer & Self-Hosting Guide
 
-> Technical reference for building, running and deploying Fructus. For the product overview, see the [README](../README.md).
-> Relative links below were written for the repository root; adjust if a link looks broken from `docs/`.
+> Technical reference for building, running and deploying Fructus. For the
+> product overview, see the [README](../README.md). Relative links below were
+> written for the repository root; adjust if a link looks broken from `docs/`.
 
 <div align="center">
   <img src="assets/brand/icon.png" alt="Fructus logo (provisional)" width="80" height="80">

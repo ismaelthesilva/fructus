@@ -310,7 +310,7 @@ it("does not show the chooser while the initial profile state is unresolved", as
   mount();
   expect(screen.getByRole("status")).toHaveTextContent("Opening Fructus");
   expect(screen.getByRole("status")).toHaveClass("sr-only");
-  expect(screen.getByRole("img", { name: "Fructus" })).toHaveAttribute("src", "/logo-gold.png");
+  expect(screen.getByRole("img", { name: "Fructus" })).toHaveAttribute("src", "/logo-mark.png");
   expect(screen.queryByRole("heading", { name: "Who's using Fructus?" })).not.toBeInTheDocument();
   expect(screen.queryByText("Private portfolio")).not.toBeInTheDocument();
   await act(async () => pending.resolve(unlocked));

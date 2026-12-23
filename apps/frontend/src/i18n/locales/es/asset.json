@@ -1115,40 +1115,80 @@
     "no_data": "Aún no hay datos disponibles del proveedor"
   },
   "fundamentals": {
-    "load": "Cargar de la SEC",
+    "load": "Cargar de la {{source}}",
     "loading": "Cargando…",
     "retry": "Reintentar",
-    "error": "No se pudo conectar con la SEC. Inténtalo más tarde.",
+    "error": "No se pudo conectar con la {{source}}. Inténtalo más tarde.",
     "intro": "Carga los informes públicos de {{symbol}} desde SEC EDGAR. Solo se consulta el número de la empresa.",
-    "not_found": "La SEC no tiene informes US GAAP para este símbolo.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "La {{source}} no tiene estados para este código.",
+    "source": "{{company}} · {{source}}",
     "annual": "Anual",
     "quarterly": "Trimestral",
-    "income": "Resultados y caja",
-    "balance": "Balance",
-    "indicators": "Indicadores",
     "valuation_note": "Precio actual sobre el último ejercicio completo. Revisa el informe oficial antes de decidir.",
     "tabs": {
-      "statements": "Estados",
-      "kpis": "Indicadores",
+      "statements": "Tabla",
+      "pillars": "Pilares",
       "valuation": "Valoración"
     },
     "rows": {
-      "revenue": "Ingresos",
-      "operatingIncome": "Resultado operativo",
-      "netIncome": "Beneficio neto",
-      "epsDiluted": "BPA diluido",
-      "operatingCashFlow": "Flujo de caja operativo",
-      "assets": "Activo total",
-      "liabilities": "Pasivo total",
-      "equity": "Patrimonio neto",
-      "revenueGrowth": "Crecimiento de ingresos",
-      "operatingMargin": "Margen operativo",
-      "netMargin": "Margen neto",
-      "returnOnEquity": "Rentabilidad sobre patrimonio",
-      "liabilitiesToEquity": "Pasivo / patrimonio",
       "marketCap": "Capitalización"
     },
-    "not_configured": "Esta instalación no tiene un contacto para la SEC (FRUCTUS_SEC_USER_AGENT), así que no se consultó nada."
+    "not_configured": "Esta instalación no tiene un contacto para la SEC (FRUCTUS_SEC_USER_AGENT), así que no se consultó nada.",
+    "year": "Año",
+    "quarter": "Trimestre",
+    "trailing": "12 meses",
+    "unit": "{{currency}} (millones)",
+    "growth": {
+      "gain": "Ganancia",
+      "change": "Variación",
+      "yearly": "Por año"
+    },
+    "columns": {
+      "revenue": "Ingresos",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "Mrg EBITDA",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Res. fin.",
+      "incomeTaxes": "Impuestos",
+      "discontinued": "Op. disc.",
+      "netIncome": "Beneficio neto",
+      "netMargin": "Mrg neto",
+      "equity": "Patrimonio",
+      "returnOnEquity": "ROE",
+      "cash": "Caja",
+      "debt": "Deuda",
+      "netDebt": "Deuda neta",
+      "netDebtToEbitda": "Deuda neta/EBITDA"
+    },
+    "pillars": {
+      "title": "Cinco pilares: {{passed}} de {{total}}",
+      "no_filings": "Los estados de esta acción aún no están disponibles.",
+      "status": {
+        "pass": "Cumple",
+        "fail": "No cumple",
+        "unknown": "Sin datos"
+      },
+      "rules": {
+        "steady": "5 años: sin terminar abajo ni caer más de {{drop}}",
+        "atLeast": "{{value}} o más",
+        "atMost": "Como máximo {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividendo",
+      "intro": "Carga los dividendos pagados por {{symbol}} desde la fuente de cotizaciones.",
+      "load": "Cargar dividendos",
+      "error": "No se pudieron cargar los dividendos.",
+      "perShare": "Dividendo por acción ({{currency}})",
+      "average": "Media de {{years}} años",
+      "lastYear": "Últimos 12 meses",
+      "yield": "Rentabilidad actual",
+      "price": "a {{price}}",
+      "reached": "Precio igual o inferior a este techo",
+      "above": "Precio por encima de este techo",
+      "note": "Precio techo = dividendo ÷ rentabilidad. Los dividendos pasados no garantizan los futuros."
+    },
+    "intro_cvm": "Carga los estados anuales de {{symbol}} desde la CVM. La primera vez se descargan unos 140 MB con todas las empresas, así que tarda."
   }
 }

@@ -119,7 +119,10 @@ export function AssetsCardGrid({
                         className="size-11 shrink-0"
                       />
                       <span className="min-w-0">
-                        <Badge variant="secondary" className="bg-info/10 text-info max-w-full">
+                        <Badge
+                          variant="secondary"
+                          className="bg-info-subtle text-info-subtle-foreground max-w-full"
+                        >
                           <span className="truncate">{symbol}</span>
                         </Badge>
                         <span className="mt-1 line-clamp-2 block text-sm font-medium">

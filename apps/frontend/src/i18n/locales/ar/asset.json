@@ -1163,40 +1163,80 @@
     "no_data": "لا تتوفر بيانات من المزود بعد"
   },
   "fundamentals": {
-    "load": "تحميل من SEC",
+    "load": "تحميل من {{source}}",
     "loading": "جارٍ التحميل…",
     "retry": "أعد المحاولة",
-    "error": "تعذر الوصول إلى SEC. حاول لاحقًا.",
+    "error": "تعذر الوصول إلى {{source}}. حاول لاحقًا.",
     "intro": "حمّل الإفصاحات العامة لـ {{symbol}} من SEC EDGAR. لا يُطلب سوى رقم الشركة.",
-    "not_found": "لا توجد لدى SEC إفصاحات US GAAP لهذا الرمز.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "لا توجد لدى {{source}} قوائم لهذا الرمز.",
+    "source": "{{company}} · {{source}}",
     "annual": "سنوي",
     "quarterly": "ربع سنوي",
-    "income": "الدخل والتدفق النقدي",
-    "balance": "الميزانية العمومية",
-    "indicators": "المؤشرات",
     "valuation_note": "السعر الحالي مقابل آخر سنة مالية كاملة. راجع التقرير الرسمي قبل اتخاذ القرار.",
     "tabs": {
-      "statements": "القوائم المالية",
-      "kpis": "المؤشرات",
+      "statements": "الجدول",
+      "pillars": "الركائز",
       "valuation": "التقييم"
     },
     "rows": {
-      "revenue": "الإيرادات",
-      "operatingIncome": "الربح التشغيلي",
-      "netIncome": "صافي الربح",
-      "epsDiluted": "ربحية السهم المخففة",
-      "operatingCashFlow": "التدفق النقدي التشغيلي",
-      "assets": "إجمالي الأصول",
-      "liabilities": "إجمالي الخصوم",
-      "equity": "حقوق الملكية",
-      "revenueGrowth": "نمو الإيرادات",
-      "operatingMargin": "الهامش التشغيلي",
-      "netMargin": "هامش صافي الربح",
-      "returnOnEquity": "العائد على حقوق الملكية",
-      "liabilitiesToEquity": "الخصوم / حقوق الملكية",
       "marketCap": "القيمة السوقية"
     },
-    "not_configured": "لم يُضبط عنوان تواصل لـ SEC في هذا التثبيت (FRUCTUS_SEC_USER_AGENT)، لذا لم يُطلب شيء."
+    "not_configured": "لم يُضبط عنوان تواصل لـ SEC في هذا التثبيت (FRUCTUS_SEC_USER_AGENT)، لذا لم يُطلب شيء.",
+    "year": "السنة",
+    "quarter": "الربع",
+    "trailing": "12 شهرًا",
+    "unit": "{{currency}} (بالملايين)",
+    "growth": {
+      "gain": "الزيادة",
+      "change": "التغير",
+      "yearly": "سنويًا"
+    },
+    "columns": {
+      "revenue": "صافي الإيرادات",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "هامش EBITDA",
+      "depreciation": "الإهلاك",
+      "ebit": "EBIT",
+      "financialResult": "النتيجة المالية",
+      "incomeTaxes": "الضرائب",
+      "discontinued": "العمليات المتوقفة",
+      "netIncome": "صافي الربح",
+      "netMargin": "هامش صافي الربح",
+      "equity": "حقوق الملكية",
+      "returnOnEquity": "ROE",
+      "cash": "النقد",
+      "debt": "الدين",
+      "netDebt": "صافي الدين",
+      "netDebtToEbitda": "صافي الدين/EBITDA"
+    },
+    "pillars": {
+      "title": "خمس ركائز: {{passed}} من {{total}}",
+      "no_filings": "القوائم المالية لهذا السهم غير متاحة بعد.",
+      "status": {
+        "pass": "مستوفى",
+        "fail": "غير مستوفى",
+        "unknown": "لا بيانات"
+      },
+      "rules": {
+        "steady": "5 سنوات: دون إنهاء أقل ولا هبوط يتجاوز {{drop}}",
+        "atLeast": "{{value}} أو أكثر",
+        "atMost": "{{value}} كحد أقصى"
+      }
+    },
+    "dividend": {
+      "title": "التوزيعات",
+      "intro": "حمّل توزيعات {{symbol}} من مصدر الأسعار.",
+      "load": "تحميل التوزيعات",
+      "error": "تعذر تحميل التوزيعات.",
+      "perShare": "التوزيع لكل سهم ({{currency}})",
+      "average": "متوسط {{years}} سنوات",
+      "lastYear": "آخر 12 شهرًا",
+      "yield": "العائد الحالي",
+      "price": "عند {{price}}",
+      "reached": "السعر عند هذا السقف أو أدنى",
+      "above": "السعر أعلى من هذا السقف",
+      "note": "سقف السعر = التوزيع ÷ العائد. التوزيعات السابقة لا تضمن القادمة."
+    },
+    "intro_cvm": "حمّل القوائم السنوية لـ {{symbol}} من CVM. في المرة الأولى يُنزَّل نحو 140 ميغابايت تشمل كل الشركات، لذا يستغرق وقتًا."
   }
 }

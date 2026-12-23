@@ -1099,40 +1099,80 @@
     "no_data": "データ提供元のデータはまだありません"
   },
   "fundamentals": {
-    "load": "SECから読み込む",
+    "load": "{{source}}から読み込む",
     "loading": "読み込み中…",
     "retry": "再試行",
-    "error": "SECに接続できません。後でもう一度お試しください。",
+    "error": "{{source}}に接続できません。後でもう一度お試しください。",
     "intro": "SEC EDGARから{{symbol}}の開示資料を読み込みます。送信するのは企業番号のみです。",
-    "not_found": "このシンボルのUS GAAP開示はSECにありません。",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "このコードの財務諸表は{{source}}にありません。",
+    "source": "{{company}} · {{source}}",
     "annual": "年次",
     "quarterly": "四半期",
-    "income": "損益とキャッシュフロー",
-    "balance": "貸借対照表",
-    "indicators": "指標",
     "valuation_note": "直近の通期決算に対する現在の株価です。判断の前に公式資料をご確認ください。",
     "tabs": {
-      "statements": "財務諸表",
-      "kpis": "指標",
+      "statements": "一覧表",
+      "pillars": "5つの柱",
       "valuation": "バリュエーション"
     },
     "rows": {
-      "revenue": "売上高",
-      "operatingIncome": "営業利益",
-      "netIncome": "純利益",
-      "epsDiluted": "希薄化後EPS",
-      "operatingCashFlow": "営業キャッシュフロー",
-      "assets": "総資産",
-      "liabilities": "総負債",
-      "equity": "自己資本",
-      "revenueGrowth": "売上成長率",
-      "operatingMargin": "営業利益率",
-      "netMargin": "純利益率",
-      "returnOnEquity": "自己資本利益率",
-      "liabilitiesToEquity": "負債/自己資本",
       "marketCap": "時価総額"
     },
-    "not_configured": "SEC向けの連絡先(FRUCTUS_SEC_USER_AGENT)が未設定のため、何も送信していません。"
+    "not_configured": "SEC向けの連絡先(FRUCTUS_SEC_USER_AGENT)が未設定のため、何も送信していません。",
+    "year": "年度",
+    "quarter": "四半期",
+    "trailing": "直近12か月",
+    "unit": "{{currency}}（百万）",
+    "growth": {
+      "gain": "増減額",
+      "change": "増減率",
+      "yearly": "年率"
+    },
+    "columns": {
+      "revenue": "売上高",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA率",
+      "depreciation": "減価償却",
+      "ebit": "EBIT",
+      "financialResult": "金融損益",
+      "incomeTaxes": "法人税",
+      "discontinued": "非継続事業",
+      "netIncome": "純利益",
+      "netMargin": "純利益率",
+      "equity": "自己資本",
+      "returnOnEquity": "ROE",
+      "cash": "現金",
+      "debt": "有利子負債",
+      "netDebt": "純負債",
+      "netDebtToEbitda": "純負債/EBITDA"
+    },
+    "pillars": {
+      "title": "5つの柱：{{total}}中{{passed}}",
+      "no_filings": "この銘柄の財務諸表はまだ利用できません。",
+      "status": {
+        "pass": "合格",
+        "fail": "不合格",
+        "unknown": "データなし"
+      },
+      "rules": {
+        "steady": "5年間：開始を下回らず、{{drop}}超の下落なし",
+        "atLeast": "{{value}}以上",
+        "atMost": "{{value}}以下"
+      }
+    },
+    "dividend": {
+      "title": "配当",
+      "intro": "相場データ元から{{symbol}}の配当を読み込みます。",
+      "load": "配当を読み込む",
+      "error": "配当を読み込めませんでした。",
+      "perShare": "1株配当（{{currency}}）",
+      "average": "{{years}}年平均",
+      "lastYear": "直近12か月",
+      "yield": "現在の利回り",
+      "price": "株価 {{price}}",
+      "reached": "株価はこの上限以下です",
+      "above": "株価はこの上限を超えています",
+      "note": "利回りごとの上限株価 = 配当 ÷ 利回り。過去の配当は将来を保証しません。"
+    },
+    "intro_cvm": "CVMから{{symbol}}の年次決算を読み込みます。初回は全上場企業を含む約140MBをダウンロードするため、時間がかかります。"
   }
 }

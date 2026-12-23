@@ -153,7 +153,7 @@
   position: absolute;
   inset: var(--avatar-rim, 7px);
   border-radius: inherit;
-  background: #282726 url("logo-gold.png") center / 48px 48px no-repeat;
+  background: #1f3d2c url("logo-mark.png") center / cover no-repeat;
 }
 
 /* Prevent mobile viewport bouncing */
@@ -166,7 +166,7 @@ body {
 /* Simulate a Splash screen before react app mount */
 body {
   margin: 0;
-  background-color: #100f0f;
+  background-color: #0f1712;
 }
 
 html:not(.profile-opening) #root:empty::before {
@@ -176,7 +176,8 @@ html:not(.profile-opening) #root:empty::before {
   left: 50%;
   width: 80px;
   height: 80px;
-  background: url("logo-gold.png") center / contain no-repeat;
+  background: url("logo-mark.png") center / contain no-repeat;
+  border-radius: 18px;
   translate: -50% -50%;
   pointer-events: none;
 }

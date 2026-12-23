@@ -1115,40 +1115,80 @@
     "no_data": "Nessun dato ancora disponibile dal fornitore"
   },
   "fundamentals": {
-    "load": "Carica dalla SEC",
+    "load": "Carica dalla {{source}}",
     "loading": "Caricamento…",
     "retry": "Riprova",
-    "error": "Impossibile raggiungere la SEC. Riprova più tardi.",
+    "error": "Impossibile raggiungere la {{source}}. Riprova più tardi.",
     "intro": "Carica i documenti pubblici di {{symbol}} da SEC EDGAR. Si richiede solo il numero della società.",
-    "not_found": "La SEC non ha documenti US GAAP per questo simbolo.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "La {{source}} non ha bilanci per questo codice.",
+    "source": "{{company}} · {{source}}",
     "annual": "Annuale",
     "quarterly": "Trimestrale",
-    "income": "Conto economico e cassa",
-    "balance": "Stato patrimoniale",
-    "indicators": "Indicatori",
     "valuation_note": "Prezzo attuale sull'ultimo esercizio completo. Controlla il bilancio ufficiale prima di decidere.",
     "tabs": {
-      "statements": "Bilanci",
-      "kpis": "Indicatori",
+      "statements": "Tabella",
+      "pillars": "Pilastri",
       "valuation": "Valutazione"
     },
     "rows": {
-      "revenue": "Ricavi",
-      "operatingIncome": "Utile operativo",
-      "netIncome": "Utile netto",
-      "epsDiluted": "EPS diluito",
-      "operatingCashFlow": "Flusso di cassa operativo",
-      "assets": "Attivo totale",
-      "liabilities": "Passivo totale",
-      "equity": "Patrimonio netto",
-      "revenueGrowth": "Crescita dei ricavi",
-      "operatingMargin": "Margine operativo",
-      "netMargin": "Margine netto",
-      "returnOnEquity": "Redditività del patrimonio",
-      "liabilitiesToEquity": "Passivo / patrimonio",
       "marketCap": "Capitalizzazione"
     },
-    "not_configured": "Questa installazione non ha un contatto per la SEC (FRUCTUS_SEC_USER_AGENT), quindi non è stato richiesto nulla."
+    "not_configured": "Questa installazione non ha un contatto per la SEC (FRUCTUS_SEC_USER_AGENT), quindi non è stato richiesto nulla.",
+    "year": "Anno",
+    "quarter": "Trimestre",
+    "trailing": "12 mesi",
+    "unit": "{{currency}} (milioni)",
+    "growth": {
+      "gain": "Guadagno",
+      "change": "Variazione",
+      "yearly": "Annuo"
+    },
+    "columns": {
+      "revenue": "Ricavi",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "Mrg EBITDA",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Ris. fin.",
+      "incomeTaxes": "Imposte",
+      "discontinued": "Att. cessate",
+      "netIncome": "Utile netto",
+      "netMargin": "Mrg netto",
+      "equity": "Patrimonio",
+      "returnOnEquity": "ROE",
+      "cash": "Cassa",
+      "debt": "Debito",
+      "netDebt": "Debito netto",
+      "netDebtToEbitda": "Debito netto/EBITDA"
+    },
+    "pillars": {
+      "title": "Cinque pilastri: {{passed}} su {{total}}",
+      "no_filings": "I bilanci di questa azione non sono ancora disponibili.",
+      "status": {
+        "pass": "Superato",
+        "fail": "Non superato",
+        "unknown": "Senza dati"
+      },
+      "rules": {
+        "steady": "5 anni: senza chiudere sotto né calare oltre {{drop}}",
+        "atLeast": "{{value}} o più",
+        "atMost": "Al massimo {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividendo",
+      "intro": "Carica i dividendi pagati da {{symbol}} dalla fonte delle quotazioni.",
+      "load": "Carica dividendi",
+      "error": "Impossibile caricare i dividendi.",
+      "perShare": "Dividendo per azione ({{currency}})",
+      "average": "Media di {{years}} anni",
+      "lastYear": "Ultimi 12 mesi",
+      "yield": "Rendimento attuale",
+      "price": "a {{price}}",
+      "reached": "Prezzo pari o sotto questo tetto",
+      "above": "Prezzo sopra questo tetto",
+      "note": "Prezzo massimo = dividendo ÷ rendimento. I dividendi passati non garantiscono quelli futuri."
+    },
+    "intro_cvm": "Carica i bilanci annuali di {{symbol}} dalla CVM. La prima volta si scaricano circa 140 MB con tutte le società."
   }
 }

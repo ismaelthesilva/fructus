@@ -1099,40 +1099,80 @@
     "no_data": "데이터 제공업체의 데이터가 아직 없습니다"
   },
   "fundamentals": {
-    "load": "SEC에서 불러오기",
+    "load": "{{source}}에서 불러오기",
     "loading": "불러오는 중…",
     "retry": "다시 시도",
-    "error": "SEC에 연결할 수 없습니다. 나중에 다시 시도하세요.",
+    "error": "{{source}}에 연결할 수 없습니다. 나중에 다시 시도하세요.",
     "intro": "SEC EDGAR에서 {{symbol}}의 공시를 불러옵니다. 회사 번호만 요청합니다.",
-    "not_found": "이 종목의 US GAAP 공시가 SEC에 없습니다.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "{{source}}에 이 종목의 재무제표가 없습니다.",
+    "source": "{{company}} · {{source}}",
     "annual": "연간",
     "quarterly": "분기",
-    "income": "손익 및 현금흐름",
-    "balance": "재무상태표",
-    "indicators": "지표",
     "valuation_note": "마지막 회계연도 대비 현재 주가입니다. 결정하기 전에 공식 보고서를 확인하세요.",
     "tabs": {
-      "statements": "재무제표",
-      "kpis": "지표",
+      "statements": "표",
+      "pillars": "5대 기준",
       "valuation": "가치평가"
     },
     "rows": {
-      "revenue": "매출",
-      "operatingIncome": "영업이익",
-      "netIncome": "순이익",
-      "epsDiluted": "희석 EPS",
-      "operatingCashFlow": "영업현금흐름",
-      "assets": "총자산",
-      "liabilities": "총부채",
-      "equity": "자본",
-      "revenueGrowth": "매출 성장률",
-      "operatingMargin": "영업이익률",
-      "netMargin": "순이익률",
-      "returnOnEquity": "자기자본이익률",
-      "liabilitiesToEquity": "부채/자본",
       "marketCap": "시가총액"
     },
-    "not_configured": "SEC 연락처(FRUCTUS_SEC_USER_AGENT)가 설정되지 않아 아무것도 요청하지 않았습니다."
+    "not_configured": "SEC 연락처(FRUCTUS_SEC_USER_AGENT)가 설정되지 않아 아무것도 요청하지 않았습니다.",
+    "year": "연도",
+    "quarter": "분기",
+    "trailing": "최근 12개월",
+    "unit": "{{currency}} (백만)",
+    "growth": {
+      "gain": "증가액",
+      "change": "변동률",
+      "yearly": "연평균"
+    },
+    "columns": {
+      "revenue": "매출",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA 마진",
+      "depreciation": "감가상각",
+      "ebit": "EBIT",
+      "financialResult": "금융손익",
+      "incomeTaxes": "법인세",
+      "discontinued": "중단영업",
+      "netIncome": "순이익",
+      "netMargin": "순이익률",
+      "equity": "자본",
+      "returnOnEquity": "ROE",
+      "cash": "현금",
+      "debt": "부채",
+      "netDebt": "순부채",
+      "netDebtToEbitda": "순부채/EBITDA"
+    },
+    "pillars": {
+      "title": "5대 기준: {{total}}개 중 {{passed}}개",
+      "no_filings": "이 종목의 재무제표는 아직 제공되지 않습니다.",
+      "status": {
+        "pass": "통과",
+        "fail": "미달",
+        "unknown": "데이터 없음"
+      },
+      "rules": {
+        "steady": "5년: 시작보다 낮지 않고 {{drop}} 넘는 하락 없음",
+        "atLeast": "{{value}} 이상",
+        "atMost": "{{value}} 이하"
+      }
+    },
+    "dividend": {
+      "title": "배당",
+      "intro": "시세 제공처에서 {{symbol}}의 배당을 불러옵니다.",
+      "load": "배당 불러오기",
+      "error": "배당을 불러올 수 없습니다.",
+      "perShare": "주당 배당금 ({{currency}})",
+      "average": "{{years}}년 평균",
+      "lastYear": "최근 12개월",
+      "yield": "현재 배당수익률",
+      "price": "주가 {{price}}",
+      "reached": "주가가 이 상한 이하입니다",
+      "above": "주가가 이 상한보다 높습니다",
+      "note": "수익률별 상한가 = 배당 ÷ 수익률. 과거 배당이 미래를 보장하지 않습니다."
+    },
+    "intro_cvm": "CVM에서 {{symbol}}의 연간 재무제표를 불러옵니다. 처음에는 전체 상장사가 담긴 약 140MB를 내려받아 시간이 걸립니다."
   }
 }

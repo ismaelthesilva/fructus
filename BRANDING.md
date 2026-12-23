@@ -26,9 +26,9 @@ In this repository that includes, among others:
 - the banner image at the top of `README.md`
 
 These files may not be used, copied, modified or distributed by anyone, for any
-purpose, without prior written permission from Ismael Silva. Nothing in the
-AGPL grants those rights; as GNU AGPL-3.0 section 7(e) allows, no rights are
-granted under trademark law to use the Fructus name, logos or service marks.
+purpose, without prior written permission from Ismael Silva. Nothing in the AGPL
+grants those rights; as GNU AGPL-3.0 section 7(e) allows, no rights are granted
+under trademark law to use the Fructus name, logos or service marks.
 
 ## What the AGPL still covers
 

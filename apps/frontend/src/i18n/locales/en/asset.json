@@ -1099,40 +1099,80 @@
     "no_data": "No data available from provider yet"
   },
   "fundamentals": {
-    "load": "Load from SEC",
+    "load": "Load from {{source}}",
     "loading": "Loading…",
     "retry": "Try again",
-    "error": "Could not reach the SEC. Try again later.",
+    "error": "Could not reach the {{source}}. Try again later.",
     "intro": "Load the public filings of {{symbol}} from SEC EDGAR. Only the symbol's company number is requested.",
-    "not_found": "The SEC has no US GAAP filings for this symbol.",
-    "source": "{{company}} · SEC EDGAR",
+    "not_found": "The {{source}} has no statements for this code.",
+    "source": "{{company}} · {{source}}",
     "annual": "Annual",
     "quarterly": "Quarterly",
-    "income": "Income and cash flow",
-    "balance": "Balance sheet",
-    "indicators": "Indicators",
     "valuation_note": "Latest price over the last full fiscal year. Check the official report before deciding.",
     "tabs": {
-      "statements": "Statements",
-      "kpis": "KPIs",
+      "statements": "Table",
+      "pillars": "Pillars",
       "valuation": "Valuation"
     },
     "rows": {
-      "revenue": "Revenue",
-      "operatingIncome": "Operating income",
-      "netIncome": "Net income",
-      "epsDiluted": "Diluted EPS",
-      "operatingCashFlow": "Operating cash flow",
-      "assets": "Total assets",
-      "liabilities": "Total liabilities",
-      "equity": "Equity",
-      "revenueGrowth": "Revenue growth",
-      "operatingMargin": "Operating margin",
-      "netMargin": "Net margin",
-      "returnOnEquity": "Return on equity",
-      "liabilitiesToEquity": "Liabilities / equity",
       "marketCap": "Market cap"
     },
-    "not_configured": "This installation has no SEC contact set (FRUCTUS_SEC_USER_AGENT), so nothing was requested."
+    "not_configured": "This installation has no SEC contact set (FRUCTUS_SEC_USER_AGENT), so nothing was requested.",
+    "year": "Year",
+    "quarter": "Quarter",
+    "trailing": "12 months",
+    "unit": "{{currency}} (millions)",
+    "growth": {
+      "gain": "Gain",
+      "change": "Change",
+      "yearly": "Per year"
+    },
+    "columns": {
+      "revenue": "Net revenue",
+      "ebitda": "EBITDA",
+      "ebitdaMargin": "EBITDA mrg",
+      "depreciation": "D&A",
+      "ebit": "EBIT",
+      "financialResult": "Fin. result",
+      "incomeTaxes": "Taxes",
+      "discontinued": "Disc. ops",
+      "netIncome": "Net income",
+      "netMargin": "Net mrg",
+      "equity": "Equity",
+      "returnOnEquity": "ROE",
+      "cash": "Cash",
+      "debt": "Debt",
+      "netDebt": "Net debt",
+      "netDebtToEbitda": "Net debt/EBITDA"
+    },
+    "pillars": {
+      "title": "Five pillars: {{passed}} of {{total}}",
+      "no_filings": "Company statements are not available for this listing yet.",
+      "status": {
+        "pass": "Passes",
+        "fail": "Fails",
+        "unknown": "No data"
+      },
+      "rules": {
+        "steady": "5 years: no lower, no fall over {{drop}}",
+        "atLeast": "{{value}} or more",
+        "atMost": "At most {{value}}"
+      }
+    },
+    "dividend": {
+      "title": "Dividend",
+      "intro": "Load the dividends {{symbol}} paid from the market data provider.",
+      "load": "Load dividends",
+      "error": "Could not load the dividends.",
+      "perShare": "Dividend per share ({{currency}})",
+      "average": "{{years}}-year average",
+      "lastYear": "Last 12 months",
+      "yield": "Current yield",
+      "price": "at {{price}}",
+      "reached": "Price is at or below this ceiling",
+      "above": "Price is above this ceiling",
+      "note": "Ceiling price for each yield = dividend ÷ yield. Past dividends do not guarantee future ones."
+    },
+    "intro_cvm": "Load the annual statements of {{symbol}} from the CVM. The first time downloads about 140 MB with every listed company, so it takes a while."
   }
 }
