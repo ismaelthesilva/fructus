@@ -26,6 +26,9 @@ const DEPRECIATION: &[&str] = &[
     "DepreciationDepletionAndAmortization",
     "DepreciationAndAmortization",
     "DepreciationAmortizationAndAccretionNet",
+    // Microsoft and Alphabet report no combined figure. Leaving amortization out
+    // understates EBITDA, which only makes the debt pillar stricter.
+    "Depreciation",
 ];
 const FINANCIAL_RESULT: &[&str] = &["NonoperatingIncomeExpense"];
 const INCOME_TAXES: &[&str] = &["IncomeTaxExpenseBenefit"];
@@ -488,6 +491,29 @@ mod tests {
 
         let ends: Vec<_> = annual.iter().map(|p| p.end.as_str()).collect();
         assert_eq!(ends, ["2024-12-31"]);
+    }
+
+    #[test]
+    fn depreciation_alone_stands_in_where_no_combined_figure_is_filed() {
+        let year = |year: i32, val: f64| {
+            fact(
+                &format!("{year}-01-01"),
+                &format!("{year}-12-31"),
+                val,
+                "2026-02-01",
+            )
+        };
+        let facts = json!({ "facts": { "us-gaap": {
+            "Revenues": { "units": { "USD": [year(2024, 90.0), year(2025, 100.0)] } },
+            "DepreciationAndAmortization": { "units": { "USD": [year(2024, 8.0)] } },
+            "Depreciation": { "units": { "USD": [year(2024, 6.0), year(2025, 7.0)] } }
+        } } });
+
+        let annual = parse_company_facts(&facts).unwrap().annual;
+
+        let values: Vec<_> = annual.iter().map(|p| p.depreciation).collect();
+        // The combined figure wins where there is one.
+        assert_eq!(values, [Some(7.0), Some(8.0)]);
     }
 
     #[test]
