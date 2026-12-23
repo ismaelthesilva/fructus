@@ -249,7 +249,7 @@ export function AssetsTableMobile({
                           ) : null}
                           <Badge
                             variant="secondary"
-                            className="bg-info/10 text-info text-2xs uppercase"
+                            className="bg-info-subtle text-info-subtle-foreground text-2xs uppercase"
                           >
                             {asset.quoteCcy}
                           </Badge>

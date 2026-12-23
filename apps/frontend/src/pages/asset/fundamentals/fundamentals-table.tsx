@@ -57,11 +57,11 @@ const COLUMNS: Column[] = [
 ];
 
 const HEADER: Record<Tone, string> = {
-  income: "bg-success/10 text-success",
-  addback: "bg-info/10 text-info",
-  balance: "bg-destructive/10 text-destructive",
-  returns: "bg-warning/15 text-warning",
-  cash: "bg-warning/10 text-warning",
+  income: "bg-success-subtle text-success-subtle-foreground",
+  addback: "bg-info-subtle text-info-subtle-foreground",
+  balance: "bg-destructive-subtle text-destructive-subtle-foreground",
+  returns: "bg-warning-subtle text-warning-subtle-foreground",
+  cash: "bg-warning-subtle text-warning-subtle-foreground",
 };
 
 interface FundamentalsTableProps {
@@ -135,7 +135,7 @@ export function FundamentalsTable({ periods, trailing, annual }: FundamentalsTab
   };
 
   const row = (period: FundamentalsPeriod, label: string, highlighted: boolean) => (
-    <tr key={label} className={cn("border-t", highlighted && "bg-warning/10")}>
+    <tr key={label} className={cn("border-t", highlighted && "bg-warning-subtle")}>
       <th scope="row" className="bg-card sticky start-0 z-10 px-3 py-1.5 text-start font-semibold">
         {label}
       </th>
@@ -146,8 +146,8 @@ export function FundamentalsTable({ periods, trailing, annual }: FundamentalsTab
             key={column.key}
             className={cn(
               "px-3 py-1.5 text-end tabular-nums",
-              value != null && value < 0 && "text-destructive",
-              column.key === "netIncome" && "bg-success/5 font-medium",
+              value != null && value < 0 && "text-loss",
+              column.key === "netIncome" && "bg-muted/40 font-medium",
             )}
           >
             {value == null ? "—" : format(column.kind, value)}

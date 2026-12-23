@@ -14,8 +14,8 @@ import {
 } from "./pillars";
 
 const TONE: Record<PillarStatus, string> = {
-  pass: "border-success/40 bg-success/10",
-  fail: "border-destructive/40 bg-destructive/10",
+  pass: "border-success-subtle-border bg-success-subtle",
+  fail: "border-destructive-subtle-border bg-destructive-subtle",
   unknown: "bg-muted/40",
 };
 
@@ -26,10 +26,7 @@ function Bars({ values }: { values: (number | null)[] }) {
       {values.map((value, index) => (
         <span
           key={index}
-          className={cn(
-            "w-full rounded-sm",
-            (value ?? 0) < 0 ? "bg-destructive/60" : "bg-foreground/30",
-          )}
+          className={cn("w-full rounded-sm", (value ?? 0) < 0 ? "bg-loss/60" : "bg-foreground/30")}
           style={{ height: `${Math.max((Math.abs(value ?? 0) / max) * 100, 4)}%` }}
         />
       ))}

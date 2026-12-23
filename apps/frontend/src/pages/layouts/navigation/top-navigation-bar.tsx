@@ -55,7 +55,7 @@ export function TopNavigationBar({ navigation, hasTrafficLights }: TopNavigation
       className={cn(
         "scan-hide-target bg-sidebar border-sidebar-border flex h-16 shrink-0 items-center gap-3 border-b px-4",
         // The window buttons stay on the physical left, so this padding is physical too.
-        hasTrafficLights && "pl-20",
+        hasTrafficLights && "ltr:pl-20 rtl:pl-20",
       )}
     >
       <Link to="/" aria-label={t("common:app_name")} className="shrink-0">

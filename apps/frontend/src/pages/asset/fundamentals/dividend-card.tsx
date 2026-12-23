@@ -106,7 +106,7 @@ export function DividendCard({ symbol, exchangeMic, currency, price }: DividendA
                   key={target}
                   className={cn(
                     "rounded-lg border p-3",
-                    reached ? "border-success/40 bg-success/10" : "bg-muted/40",
+                    reached ? "border-success-subtle-border bg-success-subtle" : "bg-muted/40",
                   )}
                 >
                   <p className="text-sm font-medium">{formatPercent(target, { digits: 0 })}</p>
