@@ -55,6 +55,8 @@ describe("FundamentalsTab", () => {
     expect(screen.queryByRole("button", { name: /load/i })).not.toBeInTheDocument();
     expect(await screen.findByText("Acme Inc. · SEC EDGAR")).toBeInTheDocument();
     expect(mocks.getFundamentals).toHaveBeenCalledWith("ACME", undefined);
+    // The five pillars sit above the table.
+    expect(screen.getByText(/Five pillars:/)).toBeInTheDocument();
     // One row per year, under the column titles.
     expect(screen.getAllByRole("row")).toHaveLength(4);
   });
@@ -64,6 +66,7 @@ describe("FundamentalsTab", () => {
     show("statements");
     await screen.findByText("Acme Inc. · SEC EDGAR");
     expect(screen.getAllByRole("row")).toHaveLength(3);
+    expect(screen.queryByText(/Five pillars:/)).not.toBeInTheDocument();
 
     show("valuation");
     expect(screen.getAllByText("upsell").length).toBeGreaterThan(0);

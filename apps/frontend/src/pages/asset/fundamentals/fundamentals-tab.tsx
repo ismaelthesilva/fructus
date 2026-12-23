@@ -90,6 +90,8 @@ export function FundamentalsTab({
 
     return (
       <div className="space-y-4 pb-4">
+        {view === "statements" && !isFreePlan && <PillarsCards fundamentals={fundamentals} />}
+
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-muted-foreground text-xs">
             {t("asset:fundamentals.source", {
