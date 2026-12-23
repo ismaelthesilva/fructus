@@ -1099,11 +1099,9 @@
     "no_data": "資料來源尚未提供資料"
   },
   "fundamentals": {
-    "load": "從 {{source}} 載入",
     "loading": "載入中…",
     "retry": "重試",
     "error": "無法連線至 {{source}}，請稍後再試。",
-    "intro": "從 SEC EDGAR 載入 {{symbol}} 的公開報告。僅查詢公司編號。",
     "not_found": "{{source}} 沒有此代號的報表。",
     "source": "{{company}} · {{source}}",
     "annual": "年度",
@@ -1173,6 +1171,6 @@
       "above": "股價高於此上限",
       "note": "各殖利率的價格上限 = 股利 ÷ 殖利率。過去的股利不代表未來。"
     },
-    "intro_cvm": "從 CVM 載入 {{symbol}} 的年度報表。首次需下載包含所有上市公司的約 140 MB 資料，耗時較長。"
+    "loading_cvm": "正在從 CVM 載入 {{symbol}} 的報表。首次需下載包含所有上市公司的約 140 MB 資料，耗時較長。"
   }
 }

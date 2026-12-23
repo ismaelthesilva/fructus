@@ -161,7 +161,7 @@ type OverviewSubTab =
   | "activities"
   | "snapshots"
   | "quotes"
-  | FundamentalsView;
+  | Exclude<FundamentalsView, "statements">;
 type AssetHealthContext = "price" | "basis" | "activity";
 
 const REGULAR_SUB_TAB_VALUES: OverviewSubTab[] = [
@@ -170,7 +170,6 @@ const REGULAR_SUB_TAB_VALUES: OverviewSubTab[] = [
   "activities",
   "snapshots",
   "quotes",
-  "statements",
   "pillars",
   "valuation",
 ];
@@ -684,9 +683,6 @@ export const AssetProfilePage = () => {
       items.push({ value: "snapshots", label: t("asset:profile.snapshots") });
     }
     items.push({ value: "quotes", label: t("asset:profile.quotes") });
-    if (filingSymbol) {
-      items.push({ value: "statements", label: t("asset:fundamentals.tabs.statements") });
-    }
     if (hasPillars) {
       items.push({ value: "pillars", label: t("asset:fundamentals.tabs.pillars") });
     }
@@ -900,6 +896,16 @@ export const AssetProfilePage = () => {
     baseCurrency,
   ]);
 
+  // The statements table is part of the page itself, not one of its sections.
+  const statementsTable = filingSymbol ? (
+    <FundamentalsTab
+      symbol={filingSymbol}
+      exchangeMic={isB3 ? "BVMF" : undefined}
+      view="statements"
+      price={Number(profile?.marketPrice ?? 0)}
+    />
+  ) : null;
+
   // Top toggle is only used for alternative assets (Overview | Values).
   const altToggleItems = useMemo(
     () => [
@@ -1067,7 +1073,6 @@ export const AssetProfilePage = () => {
       ) : null;
 
     return {
-      statements: filingContent("statements"),
       pillars: filingContent("pillars"),
       valuation: filingContent("valuation"),
       about: aboutContent,
@@ -1833,6 +1838,8 @@ export const AssetProfilePage = () => {
                 )}
               </div>
             )}
+            {statementsTable}
+
             <AssetSectionTabs
               items={overviewSubTabs}
               value={overviewSubTab}
@@ -1874,6 +1881,8 @@ export const AssetProfilePage = () => {
                 )}
               </div>
             )}
+
+            {statementsTable}
 
             <AssetSectionTabs
               items={overviewSubTabs}

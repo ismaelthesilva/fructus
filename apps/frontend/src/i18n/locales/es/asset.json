@@ -1115,11 +1115,9 @@
     "no_data": "Aún no hay datos disponibles del proveedor"
   },
   "fundamentals": {
-    "load": "Cargar de la {{source}}",
     "loading": "Cargando…",
     "retry": "Reintentar",
     "error": "No se pudo conectar con la {{source}}. Inténtalo más tarde.",
-    "intro": "Carga los informes públicos de {{symbol}} desde SEC EDGAR. Solo se consulta el número de la empresa.",
     "not_found": "La {{source}} no tiene estados para este código.",
     "source": "{{company}} · {{source}}",
     "annual": "Anual",
@@ -1189,6 +1187,6 @@
       "above": "Precio por encima de este techo",
       "note": "Precio techo = dividendo ÷ rentabilidad. Los dividendos pasados no garantizan los futuros."
     },
-    "intro_cvm": "Carga los estados anuales de {{symbol}} desde la CVM. La primera vez se descargan unos 140 MB con todas las empresas, así que tarda."
+    "loading_cvm": "Cargando los estados de {{symbol}} desde la CVM. La primera vez se descargan unos 140 MB con todas las empresas, así que tarda."
   }
 }

@@ -1099,11 +1099,9 @@
     "no_data": "Noch keine Daten vom Anbieter verfügbar"
   },
   "fundamentals": {
-    "load": "Von der {{source}} laden",
     "loading": "Wird geladen…",
     "retry": "Erneut versuchen",
     "error": "Die {{source}} ist nicht erreichbar. Versuchen Sie es später.",
-    "intro": "Laden Sie die öffentlichen Berichte von {{symbol}} aus SEC EDGAR. Abgefragt wird nur die Unternehmensnummer.",
     "not_found": "Die {{source}} hat keine Abschlüsse zu diesem Kürzel.",
     "source": "{{company}} · {{source}}",
     "annual": "Jährlich",
@@ -1173,6 +1171,6 @@
       "above": "Kurs über dieser Grenze",
       "note": "Höchstkurs = Dividende ÷ Rendite. Frühere Dividenden garantieren keine künftigen."
     },
-    "intro_cvm": "Laden Sie die Jahresabschlüsse von {{symbol}} von der CVM. Beim ersten Mal werden etwa 140 MB mit allen Unternehmen heruntergeladen."
+    "loading_cvm": "Die Abschlüsse von {{symbol}} werden von der CVM geladen. Beim ersten Mal werden etwa 140 MB mit allen Unternehmen heruntergeladen."
   }
 }

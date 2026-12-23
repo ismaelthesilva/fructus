@@ -16,7 +16,6 @@ export const ASSET_SECTION_ICONS = {
   activities: Icons.Receipt,
   snapshots: Icons.Calendar,
   quotes: Icons.TrendingUp,
-  statements: Icons.FileText,
   pillars: Icons.CheckCircle,
   valuation: Icons.DollarSign,
 };

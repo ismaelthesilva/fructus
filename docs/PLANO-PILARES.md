@@ -32,7 +32,9 @@ aprovado.
 - Yield atual e preço máximo para render 6%, 7%, 8% e 10% (preço máximo =
   dividendo ÷ yield), marcando os que o preço atual atende.
 - O valor do dividendo pode ser editado, para usar uma média sua.
-- A consulta só acontece quando o usuário pede.
+- O dividendo só é consultado quando o usuário pede.
+- A tabela fica na própria página da ação, abaixo do gráfico e da posição, e os
+  balanços são consultados ao abrir a página.
 
 ## 4. Marca
 

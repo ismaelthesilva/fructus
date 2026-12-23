@@ -1115,11 +1115,9 @@
     "no_data": "Ainda não há dados disponíveis do provedor"
   },
   "fundamentals": {
-    "load": "Carregar da {{source}}",
     "loading": "Carregando…",
     "retry": "Tentar de novo",
     "error": "Não foi possível acessar a {{source}}. Tente mais tarde.",
-    "intro": "Carregue os relatórios públicos de {{symbol}} do SEC EDGAR. Só o número da empresa é consultado.",
     "not_found": "A {{source}} não tem balanços para este código.",
     "source": "{{company}} · {{source}}",
     "annual": "Anual",
@@ -1189,6 +1187,6 @@
       "above": "Preço acima deste teto",
       "note": "Preço-teto de cada yield = dividendo ÷ yield. Dividendos passados não garantem os futuros."
     },
-    "intro_cvm": "Carregue os balanços anuais de {{symbol}} da CVM. Na primeira vez são baixados cerca de 140 MB com todas as empresas, então demora um pouco."
+    "loading_cvm": "Carregando os balanços de {{symbol}} da CVM. Na primeira vez são baixados cerca de 140 MB com todas as empresas, então demora um pouco."
   }
 }
