@@ -50,16 +50,18 @@ retoque no logo principal. Os ícones do app já são os novos.
 
 ## 6. Fonte dos dados
 
-| Mercado        | Fonte     | Situação                             |
-| -------------- | --------- | ------------------------------------ |
-| Estados Unidos | SEC EDGAR | neste plano                          |
-| Brasil         | CVM       | branch `feat/balancos-cvm`, só anual |
+| Mercado        | Fonte     | Situação                   |
+| -------------- | --------- | -------------------------- |
+| Estados Unidos | SEC EDGAR | neste plano                |
+| Brasil         | CVM       | branch `feat/balancos-cvm` |
 
-A CVM publica um arquivo por ano com todas as empresas (cerca de 12 MB). O app
-baixa os 6 últimos e o cadastro de códigos quando o usuário pede, guarda em
-cache por 7 dias e lê só a empresa consultada. Fundos imobiliários e ETFs não
-estão nesses arquivos. Bancos não têm EBITDA nem dívida líquida, e esse pilar
-fica "sem dados". Não há trimestres nem 12 meses: exigiriam os arquivos ITR.
+A CVM publica por ano um arquivo anual (DFP, cerca de 12 MB) e um trimestral
+(ITR, cerca de 30 MB) com todas as empresas. O app baixa os DFP dos 6 últimos
+anos, os ITR deste ano e do anterior e o cadastro de códigos quando o usuário
+pede (cerca de 140 MB), guarda em cache por 7 dias e lê só a empresa consultada.
+Os trimestres e os 12 meses saem por diferença entre os valores acumulados no
+ano. Fundos imobiliários e ETFs não estão nesses arquivos. Bancos não têm EBITDA
+nem dívida líquida, e esse pilar fica "sem dados".
 
 ## 7. Arquitetura
 

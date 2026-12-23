@@ -1173,6 +1173,6 @@
       "above": "Kurs über dieser Grenze",
       "note": "Höchstkurs = Dividende ÷ Rendite. Frühere Dividenden garantieren keine künftigen."
     },
-    "intro_cvm": "Laden Sie die Jahresabschlüsse von {{symbol}} von der CVM. Beim ersten Mal werden etwa 80 MB mit allen Unternehmen heruntergeladen."
+    "intro_cvm": "Laden Sie die Jahresabschlüsse von {{symbol}} von der CVM. Beim ersten Mal werden etwa 140 MB mit allen Unternehmen heruntergeladen."
   }
 }

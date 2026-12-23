@@ -1189,6 +1189,6 @@
       "above": "Cours au-dessus de ce plafond",
       "note": "Cours plafond = dividende ÷ rendement. Les dividendes passés ne garantissent pas les futurs."
     },
-    "intro_cvm": "Chargez les comptes annuels de {{symbol}} depuis la CVM. La première fois, environ 80 Mo avec toutes les sociétés sont téléchargés."
+    "intro_cvm": "Chargez les comptes annuels de {{symbol}} depuis la CVM. La première fois, environ 140 Mo avec toutes les sociétés sont téléchargés."
   }
 }

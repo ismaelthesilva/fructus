@@ -1189,6 +1189,6 @@
       "above": "Precio por encima de este techo",
       "note": "Precio techo = dividendo ÷ rentabilidad. Los dividendos pasados no garantizan los futuros."
     },
-    "intro_cvm": "Carga los estados anuales de {{symbol}} desde la CVM. La primera vez se descargan unos 80 MB con todas las empresas, así que tarda."
+    "intro_cvm": "Carga los estados anuales de {{symbol}} desde la CVM. La primera vez se descargan unos 140 MB con todas las empresas, así que tarda."
   }
 }

@@ -1189,6 +1189,6 @@
       "above": "Preço acima deste teto",
       "note": "Preço-teto de cada yield = dividendo ÷ yield. Dividendos passados não garantem os futuros."
     },
-    "intro_cvm": "Carregue os balanços anuais de {{symbol}} da CVM. Na primeira vez são baixados cerca de 80 MB com todas as empresas, então demora um pouco."
+    "intro_cvm": "Carregue os balanços anuais de {{symbol}} da CVM. Na primeira vez são baixados cerca de 140 MB com todas as empresas, então demora um pouco."
   }
 }

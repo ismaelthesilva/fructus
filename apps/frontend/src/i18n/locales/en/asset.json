@@ -1173,6 +1173,6 @@
       "above": "Price is above this ceiling",
       "note": "Ceiling price for each yield = dividend ÷ yield. Past dividends do not guarantee future ones."
     },
-    "intro_cvm": "Load the annual statements of {{symbol}} from the CVM. The first time downloads about 80 MB with every listed company, so it takes a while."
+    "intro_cvm": "Load the annual statements of {{symbol}} from the CVM. The first time downloads about 140 MB with every listed company, so it takes a while."
   }
 }
