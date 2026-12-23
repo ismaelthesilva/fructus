@@ -1,4 +1,4 @@
-//! Company statements, fetched only when the user asks.
+//! Company statements, fetched when the user opens a company.
 //!
 //! US listings come from SEC EDGAR (US GAAP filers in US dollars): nothing is
 //! stored and the request carries only a company number. Brazilian listings come

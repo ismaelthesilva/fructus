@@ -34,8 +34,6 @@ function show(view: FundamentalsView) {
   );
 }
 
-const load = () => fireEvent.click(screen.getByRole("button", { name: "Load from SEC" }));
-
 beforeEach(() => {
   mocks.freePlan = false;
   mocks.getFundamentals.mockReset().mockResolvedValue({
@@ -52,12 +50,13 @@ beforeEach(() => {
 });
 
 describe("FundamentalsTab", () => {
-  it("asks the SEC only after the user does", async () => {
+  it("shows the statements without being asked", async () => {
     show("statements");
-    expect(mocks.getFundamentals).not.toHaveBeenCalled();
-    load();
+    expect(screen.queryByRole("button", { name: /load/i })).not.toBeInTheDocument();
     expect(await screen.findByText("Acme Inc. · SEC EDGAR")).toBeInTheDocument();
     expect(mocks.getFundamentals).toHaveBeenCalledWith("ACME", undefined);
+    // The five pillars sit above the table.
+    expect(screen.getByText(/Five pillars:/)).toBeInTheDocument();
     // One row per year, under the column titles.
     expect(screen.getAllByRole("row")).toHaveLength(4);
   });
@@ -65,9 +64,9 @@ describe("FundamentalsTab", () => {
   it("shows two years of statements on Free and keeps the indicators for Pro", async () => {
     mocks.freePlan = true;
     show("statements");
-    load();
     await screen.findByText("Acme Inc. · SEC EDGAR");
     expect(screen.getAllByRole("row")).toHaveLength(3);
+    expect(screen.queryByText(/Five pillars:/)).not.toBeInTheDocument();
 
     show("valuation");
     expect(screen.getAllByText("upsell").length).toBeGreaterThan(0);
@@ -76,7 +75,6 @@ describe("FundamentalsTab", () => {
   it("says when no contact for the SEC is set", async () => {
     mocks.getFundamentals.mockResolvedValue({ configured: false, fundamentals: null });
     show("valuation");
-    load();
     expect(await screen.findByText(/no SEC contact set/)).toBeInTheDocument();
   });
 

@@ -2,7 +2,7 @@
 //!
 //! The CVM publishes, for each year, an archive of annual statements (DFP) and
 //! one of quarterly statements (ITR) with every listed company. They are
-//! downloaded when the user asks, kept in a cache directory and read for one
+//! downloaded when first needed, kept in a cache directory and read for one
 //! company at a time. Nothing about the user is sent: the files are the same for
 //! everyone.
 

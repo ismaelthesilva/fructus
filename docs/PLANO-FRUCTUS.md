@@ -151,8 +151,8 @@ O repositório `fructus-accounts` segue as mesmas regras de commit.
 ### Mudanças de arquitetura
 
 - O app pode falar com dois serviços novos, ambos desligados sem configuração: o
-  de contas (e-mail, senha e códigos) e o SEC EDGAR (número da empresa, só
-  quando o usuário pede).
+  de contas (e-mail, senha e códigos) e o SEC EDGAR (número da empresa, ao abrir
+  a página de uma ação).
 - A sessão da conta fica no `SecretStore` do perfil, fora da API genérica de
   segredos.
 - Sem mudança no banco SQLite, no motor de carteira, nas cotações e no Connect.

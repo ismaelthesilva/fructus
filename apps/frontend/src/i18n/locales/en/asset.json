@@ -1099,11 +1099,9 @@
     "no_data": "No data available from provider yet"
   },
   "fundamentals": {
-    "load": "Load from {{source}}",
     "loading": "Loading…",
     "retry": "Try again",
     "error": "Could not reach the {{source}}. Try again later.",
-    "intro": "Load the public filings of {{symbol}} from SEC EDGAR. Only the symbol's company number is requested.",
     "not_found": "The {{source}} has no statements for this code.",
     "source": "{{company}} · {{source}}",
     "annual": "Annual",
@@ -1173,6 +1171,6 @@
       "above": "Price is above this ceiling",
       "note": "Ceiling price for each yield = dividend ÷ yield. Past dividends do not guarantee future ones."
     },
-    "intro_cvm": "Load the annual statements of {{symbol}} from the CVM. The first time downloads about 140 MB with every listed company, so it takes a while."
+    "loading_cvm": "Loading the statements of {{symbol}} from the CVM. The first time downloads about 140 MB with every listed company, so it takes a while."
   }
 }

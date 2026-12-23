@@ -1115,11 +1115,9 @@
     "no_data": "Nessun dato ancora disponibile dal fornitore"
   },
   "fundamentals": {
-    "load": "Carica dalla {{source}}",
     "loading": "Caricamento…",
     "retry": "Riprova",
     "error": "Impossibile raggiungere la {{source}}. Riprova più tardi.",
-    "intro": "Carica i documenti pubblici di {{symbol}} da SEC EDGAR. Si richiede solo il numero della società.",
     "not_found": "La {{source}} non ha bilanci per questo codice.",
     "source": "{{company}} · {{source}}",
     "annual": "Annuale",
@@ -1189,6 +1187,6 @@
       "above": "Prezzo sopra questo tetto",
       "note": "Prezzo massimo = dividendo ÷ rendimento. I dividendi passati non garantiscono quelli futuri."
     },
-    "intro_cvm": "Carica i bilanci annuali di {{symbol}} dalla CVM. La prima volta si scaricano circa 140 MB con tutte le società."
+    "loading_cvm": "Caricamento dei bilanci di {{symbol}} dalla CVM. La prima volta si scaricano circa 140 MB con tutte le società."
   }
 }

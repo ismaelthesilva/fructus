@@ -43,11 +43,11 @@ export function FundamentalsTab({
   const { formatCompactAmount } = useAmountFormatting();
   const { formatDecimal } = useNumberFormatting();
   const [frequency, setFrequency] = useState<"annual" | "quarterly">("annual");
-  // Asking the SEC is the user's choice, never a side effect of opening the page.
+  // Loaded as soon as the listing is opened, then kept for the session.
   const query = useQuery({
     queryKey: ["fundamentals", symbol, exchangeMic],
     queryFn: () => getFundamentals(symbol ?? "", exchangeMic),
-    enabled: false,
+    enabled: Boolean(symbol),
     staleTime: Infinity,
     gcTime: 60 * 60 * 1000,
     retry: false,
@@ -60,21 +60,20 @@ export function FundamentalsTab({
         {action}
       </div>
     );
-    const load = (label: string) => (
-      <Button onClick={() => void query.refetch()} disabled={query.isFetching}>
-        {query.isFetching ? t("asset:fundamentals.loading") : label}
-      </Button>
-    );
-
     if (query.data === undefined) {
-      return query.isError
-        ? note(t("asset:fundamentals.error", { source }), load(t("asset:fundamentals.retry")))
-        : note(
-            t(source === "CVM" ? "asset:fundamentals.intro_cvm" : "asset:fundamentals.intro", {
-              symbol,
-            }),
-            load(t("asset:fundamentals.load", { source })),
-          );
+      if (query.isError) {
+        return note(
+          t("asset:fundamentals.error", { source }),
+          <Button onClick={() => void query.refetch()} disabled={query.isFetching}>
+            {query.isFetching ? t("asset:fundamentals.loading") : t("asset:fundamentals.retry")}
+          </Button>,
+        );
+      }
+      return note(
+        source === "CVM"
+          ? t("asset:fundamentals.loading_cvm", { symbol })
+          : t("asset:fundamentals.loading"),
+      );
     }
     if (!query.data.configured) return note(t("asset:fundamentals.not_configured"));
 
@@ -91,6 +90,8 @@ export function FundamentalsTab({
 
     return (
       <div className="space-y-4 pb-4">
+        {view === "statements" && !isFreePlan && <PillarsCards fundamentals={fundamentals} />}
+
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-muted-foreground text-xs">
             {t("asset:fundamentals.source", {
