@@ -126,6 +126,29 @@ fn windows(facts: &[Fact], length: std::ops::RangeInclusive<i64>) -> Series {
         .collect()
 }
 
+/// Closing dates of fiscal years. A quarterly report can also carry a twelve
+/// month window (Amazon's does), which is not a year of its own.
+fn fiscal_year_ends(gaap: &Value) -> BTreeSet<String> {
+    REVENUE
+        .iter()
+        .chain(NET_INCOME)
+        .flat_map(|tag| gaap[tag]["units"]["USD"].as_array().into_iter().flatten())
+        .filter(|fact| {
+            !fact["form"]
+                .as_str()
+                .unwrap_or_default()
+                .starts_with("10-Q")
+        })
+        .filter_map(|fact| {
+            let date = |key: &str| fact[key].as_str()?.parse::<NaiveDate>().ok();
+            let (start, end) = (date("start")?, date("end")?);
+            ANNUAL_DAYS
+                .contains(&(end - start).num_days())
+                .then(|| end.to_string())
+        })
+        .collect()
+}
+
 /// Filers often give cash flow only year to date, and never the fourth quarter:
 /// those quarters are the difference between two cumulative values.
 fn quarters(facts: &[Fact], derive: bool) -> Series {
@@ -327,9 +350,14 @@ fn last_twelve_months(gaap: &Value, balances: &Balances, year_end: &str) -> Opti
 pub fn parse_company_facts(json: &Value) -> Option<Fundamentals> {
     let gaap = &json["facts"]["us-gaap"];
     let balances = Balances::read(gaap);
+    let year_ends = fiscal_year_ends(gaap);
     let annual = periods(
         &balances,
-        |tags, unit| merge(gaap, tags, unit, |facts| windows(facts, ANNUAL_DAYS)),
+        |tags, unit| {
+            let mut series = merge(gaap, tags, unit, |facts| windows(facts, ANNUAL_DAYS));
+            series.retain(|end, _| year_ends.contains(end));
+            series
+        },
         YEARS_KEPT,
     );
     let quarterly = periods(
@@ -444,6 +472,22 @@ mod tests {
         assert_eq!(trailing.debt, Some(58.0));
         assert_eq!(trailing.cash, Some(22.0));
         assert_eq!(trailing.equity, None);
+    }
+
+    #[test]
+    fn a_twelve_month_window_in_a_quarterly_report_is_not_a_year() {
+        let from = |start: &str, end: &str, val: f64, form: &str| json!({ "start": start, "end": end, "val": val, "filed": end, "form": form });
+        let facts = json!({ "facts": { "us-gaap": {
+            "NetIncomeLoss": { "units": { "USD": [
+                from("2024-01-01", "2024-12-31", 10.0, "10-K"),
+                from("2024-07-01", "2025-06-30", 12.0, "10-Q"),
+            ] } }
+        } } });
+
+        let annual = parse_company_facts(&facts).unwrap().annual;
+
+        let ends: Vec<_> = annual.iter().map(|p| p.end.as_str()).collect();
+        assert_eq!(ends, ["2024-12-31"]);
     }
 
     #[test]
